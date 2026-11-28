@@ -150,6 +150,7 @@ ne taitopuukartan sivustolla. Paikallisesti PDF rakennetaan komennolla
 | 3D-peliohjelmointi | [`peliohjelmointi-3d/`](peliohjelmointi-3d/) | [peliohjelmointi-3d.pdf](https://saperant.github.io/tutoriaalit/materiaalit/peliohjelmointi-3d.pdf) |
 | Pelifysiikka | [`pelifysiikka/`](pelifysiikka/) | [pelifysiikka.pdf](https://saperant.github.io/tutoriaalit/materiaalit/pelifysiikka.pdf) |
 | Virtauslaskenta | [`virtauslaskenta/`](virtauslaskenta/) | [virtauslaskenta.pdf](https://saperant.github.io/tutoriaalit/materiaalit/virtauslaskenta.pdf) |
+| Koneoppiminen | [`koneoppiminen/`](koneoppiminen/) | [koneoppiminen.pdf](https://saperant.github.io/tutoriaalit/materiaalit/koneoppiminen.pdf) |
 | Opintopolut (taitopuu) | [`opintopolut/`](opintopolut/) | [opintopolut.pdf](https://saperant.github.io/tutoriaalit/materiaalit/opintopolut.pdf) |
 
 ## Periaatteet

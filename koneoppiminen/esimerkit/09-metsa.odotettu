@@ -1,0 +1,7 @@
+puita  pussitus  + arvotut piirteet   (testi-RMSE)
+    1      3.78                4.05
+    5      2.56                2.68
+   25      2.29                2.25
+  100      2.22                2.17
+kohinan keskihajonta 1.00
+RandomForestRegressor, 100 puuta: 2.1

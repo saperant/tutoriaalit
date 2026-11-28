@@ -1,0 +1,4 @@
+logistinen  osuvuus 0.960 ± 0.032 (150 testinäytettä)
+5 naapuria  osuvuus 0.953 ± 0.034 (150 testinäytettä)
+eron 95 %:n luottamusväli -0.027 ... +0.040
+30 eri jakoa: logistinen parempi 22 kertaa, ero -0.020 ... +0.033

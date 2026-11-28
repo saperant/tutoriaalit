@@ -1,0 +1,4 @@
+kertoimet: ala 94 kWh/m², vuosi -59 kWh/v, lämpö 1012 kWh/°C
+testijoukko: RMSE 1489 kWh, selitysaste 0.92
+scikit-learn: sama ratkaisu (suhteellinen ero < 1e-8: kyllä)
+vakioituina: ala 4062, vuosi -1197, lämpö 1484 kWh keskihajontaa kohden

@@ -1,0 +1,21 @@
+koko aineistolla opetettu malli:
+  0.0-0.1: ennuste 0.04, toteutunut 0.04
+  0.1-0.2: ennuste 0.14, toteutunut 0.15
+  0.2-0.4: ennuste 0.28, toteutunut 0.29
+  0.4-0.6: ennuste 0.48, toteutunut 0.46
+  0.6-0.8: ennuste 0.68, toteutunut 0.65
+  0.8-1.0: ennuste 0.85, toteutunut 0.82
+tasapainotetulla otoksella opetettu malli:
+  0.0-0.1: ennuste 0.06, toteutunut 0.01
+  0.1-0.2: ennuste 0.15, toteutunut 0.03
+  0.2-0.4: ennuste 0.29, toteutunut 0.06
+  0.4-0.6: ennuste 0.50, toteutunut 0.12
+  0.6-0.8: ennuste 0.69, toteutunut 0.25
+  0.8-1.0: ennuste 0.88, toteutunut 0.50
+sama malli, osuus korjattu takaisin:
+  0.0-0.1: ennuste 0.04, toteutunut 0.04
+  0.1-0.2: ennuste 0.14, toteutunut 0.14
+  0.2-0.4: ennuste 0.28, toteutunut 0.28
+  0.4-0.6: ennuste 0.49, toteutunut 0.44
+  0.6-0.8: ennuste 0.69, toteutunut 0.63
+  0.8-1.0: ennuste 0.86, toteutunut 0.81

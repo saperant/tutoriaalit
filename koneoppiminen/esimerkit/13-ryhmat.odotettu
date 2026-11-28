@@ -1,0 +1,7 @@
+opetusdatassa anturin B mittauksia 205 / 4000
+malli                 osuvuus  anturi A  anturi B
+pelkkä lukema           0.904    0.928    0.432
+lukema ja anturimalli   0.933    0.934    0.917
+sama malli, kun anturia B on puolet:
+pelkkä lukema           0.680    0.928    0.434
+lukema ja anturimalli   0.933    0.934    0.932

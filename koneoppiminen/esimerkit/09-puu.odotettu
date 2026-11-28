@@ -1,0 +1,7 @@
+terälehden pituus <= 2.35?
+  kyllä: -> setosa
+  ei:    terälehden pituus <= 4.75?
+    kyllä: -> versicolor
+    ei:    -> virginica
+testijoukon osuvuus 0.92
+scikit-learn, syvyys 2: sama ennuste 50/50 kukalle

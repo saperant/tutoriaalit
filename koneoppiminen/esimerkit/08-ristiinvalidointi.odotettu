@@ -1,0 +1,10 @@
+ lambda   CV-virhe   hajonta   testivirhe
+   0.01       1.51      0.57         1.36
+   1.00       1.48      0.58         1.35
+   3.00       1.45      0.59         1.32
+  10.00       1.43      0.61         1.28
+  30.00       1.69      0.68         1.38
+ 100.00       2.71      0.96         2.03
+1000.00       5.08      1.66         4.17
+ristiinvalidointi valitsee arvon lambda = 10
+scikit-learnin cross_val_score: sama CV-virhe: kyllä

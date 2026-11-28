@@ -1,0 +1,8 @@
+  k  opetus  validointi
+  1   1.000       0.920
+  5   0.980       0.943
+ 15   0.970       0.942
+ 51   0.970       0.937
+151   0.833       0.813
+scikit-learn, k = 15: sama ennuste 100.0% pisteistä
+eri mittakaavat: 0.827, vakioituna: 0.936

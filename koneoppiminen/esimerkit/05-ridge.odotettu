@@ -1,0 +1,8 @@
+lambda    ||w||   opetus-RMSE  validointi-RMSE
+ 0e+00  10691.1        0.104           75.024
+ 1e-06     73.0        0.139            3.212
+ 1e-04     19.3        0.147            1.283
+ 1e-02      3.4        0.172            0.291
+ 1e+00      1.1        0.306            0.399
+ 1e+02      0.1        0.587            0.725
+scikit-learnin Ridge(alpha=0.01): samat kertoimet: kyllä

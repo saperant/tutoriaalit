@@ -1,0 +1,7 @@
+kierroksia  opetus-RMSE  testi-RMSE
+         1        0.810       0.807
+        10        0.714       0.713
+       100        0.478       0.498
+       300        0.396       0.440
+      2000        0.337       0.440
+GradientBoostingRegressor, 300 kantoa: sama ennuste: kyllä

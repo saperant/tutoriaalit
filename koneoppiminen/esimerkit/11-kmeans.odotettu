@@ -1,0 +1,14 @@
+inertia kierroksittain: 2061 1027 905 867 804 597 459 331 286 286
+ryhmien koot: [41, 60, 60, 79]
+50 satunnaista alustusta: paras inertia 286, huonoin 768
+parhaaseen (5 % tarkkuudella) päätyi 45 / 50
+KMeans samasta alustuksesta: inertia 286, sama ryhmittely: kyllä
+ k  inertia  muutos
+ 1     2208
+ 2     1195    -46 %
+ 3      666    -44 %
+ 4      286    -57 %
+ 5      255    -11 %
+ 6      229    -10 %
+ 7      208     -9 %
+ 8      185    -11 %

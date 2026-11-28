@@ -1,0 +1,8 @@
+piirrekuvauksen sisätulot ja ydin: suurin ero < 1e-9: kyllä
+  2 piirrettä, aste 2:         3 termiä piirreavaruudessa, ytimessä 2 tuloa
+100 piirrettä, aste 2:      5050 termiä piirreavaruudessa, ytimessä 100 tuloa
+100 piirrettä, aste 5:  91962520 termiä piirreavaruudessa, ytimessä 100 tuloa
+RBF-ydin kolmelle pisteelle (1 = sama piste):
+  1.00  0.17  0.57
+  0.17  1.00  0.15
+  0.57  0.15  1.00

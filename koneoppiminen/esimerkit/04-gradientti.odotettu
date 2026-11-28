@@ -1,0 +1,7 @@
+vakioidut piirteet: askeleen yläraja 2/L = 1.12
+  askel 0.05 x raja: 597 kierrosta
+  askel 0.50 x raja: 57 kierrosta
+  askel 0.95 x raja: 84 kierrosta
+  askel 1.05 x raja: hajaantuu
+raa'at piirteet  ehtoluku    37898, kierroksia yli 200 000
+vakioidut        ehtoluku        8, kierroksia 57

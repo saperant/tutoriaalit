@@ -1,0 +1,13 @@
+kuvia 1200, piirteitä (pikseleitä) 64
+ 2 komponenttia selittää  29 % varianssista
+10 komponenttia selittää  74 % varianssista
+20 komponenttia selittää  89 % varianssista
+40 komponenttia selittää  99 % varianssista
+90 % varianssista vaatii 21 komponenttia
+komponentteja  osuvuus  palautusvirhe (harmaasävy 0-16)
+            2    0.608      3.69
+            5    0.916      2.95
+           10    0.970      2.25
+           20    0.977      1.44
+           64    0.980      0.00
+sklearn PCA: samat osuudet: kyllä, samat suunnat: kyllä

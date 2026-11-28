@@ -1,0 +1,14 @@
+opetus 426, testi 143, pahanlaatuisia 0.37
+malli                 osuvuus (5 taitosta)
+yleisin luokka        0.627 +- 0.005
+logistinen regressio  0.972 +- 0.012
+5 naapuria            0.962 +- 0.017
+satunnaismetsä        0.951 +- 0.024
+paras C = 0.1, ristiinvalidoitu osuvuus 0.974
+testiosuvuus 0.965, saanti 0.906
+sekaannusmatriisi (rivit: oikea, sarakkeet: ennuste)
+  hyvänlaatuinen   90   0
+  pahanlaatuinen    5  48
+kynnys 0.5: saanti 0.906, vääriä hälytyksiä 0
+kynnys 0.3: saanti 0.981, vääriä hälytyksiä 5
+kynnys 0.1: saanti 1.000, vääriä hälytyksiä 15

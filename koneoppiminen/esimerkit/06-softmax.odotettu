@@ -1,0 +1,6 @@
+sekaannusmatriisi (rivit: oikea laji, sarakkeet: ennuste)
+  setosa       13   0   0
+  versicolor    0  18   2
+  virginica     0   2  15
+osuvuus 0.92, epävarmimman ennusteen todennäköisyys 0.51
+scikit-learn (C=1): sama ennuste 50/50 kukalle, todennäköisyyksissä eroa 0.000

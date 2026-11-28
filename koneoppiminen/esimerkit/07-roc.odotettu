@@ -1,0 +1,7 @@
+AUC puolisuunnikassäännöllä 0.990
+AUC satunnaisista pareista  0.99
+scikit-learnin roc_auc_score 0.990
+väärien hälytysten osuus   1%: saanti 0.81
+väärien hälytysten osuus   5%: saanti 0.95
+väärien hälytysten osuus  20%: saanti 1.00
+satunnaiset pisteet: AUC 0.48

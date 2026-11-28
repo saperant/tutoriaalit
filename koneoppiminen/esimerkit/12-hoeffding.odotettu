@@ -1,0 +1,13 @@
+n = 100 havaintoa, jokaisen hypoteesin todellinen virhe 0.50
+hypoteeseja  parhaan opetusvirhe  suurin ero (95 %)  raja
+          1                 0.50               0.10  0.14
+         10                 0.42               0.14  0.17
+        100                 0.38               0.17  0.20
+       1000                 0.34               0.20  0.23
+      10000                 0.31               0.23  0.25
+M = 1000 hypoteesia, havaintojen määrä kasvaa
+havaintoja  parhaan opetusvirhe  suurin ero (95 %)  raja
+       100                0.339              0.200  0.230
+      1000                0.449              0.064  0.073
+     10000                0.484              0.020  0.023
+    100000                0.495              0.006  0.007

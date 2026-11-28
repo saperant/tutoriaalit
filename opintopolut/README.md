@@ -175,7 +175,7 @@ flowchart LR
   end
   subgraph tekoaly["Tekoäly ja koneoppiminen"]
     tekoalyn_perusteet["Tekoälyn perusteet: haku, päättely ja päätöksenteko"]
-    koneoppiminen["Koneoppiminen"]
+    koneoppiminen["✓ Koneoppiminen"]
     neuroverkot["Neuroverkot ja syväoppiminen"]
   end
   komentorivi --> versionhallinta
@@ -551,6 +551,6 @@ flowchart LR
 
 | Taito | op | Edellyttää | Tila |
 |-------|---:|------------|------|
-| Koneoppiminen | 5 | Differentiaali- ja integraalilaskenta, Todennäköisyys ja tilastot | suunniteltu |
+| Koneoppiminen | 5 | Differentiaali- ja integraalilaskenta, Todennäköisyys ja tilastot | [valmis](../koneoppiminen/) |
 | Neuroverkot ja syväoppiminen | 5 | Koneoppiminen | suunniteltu |
 | Tekoälyn perusteet: haku, päättely ja päätöksenteko | 5 | Algoritmit, Todennäköisyys ja tilastot | suunniteltu |

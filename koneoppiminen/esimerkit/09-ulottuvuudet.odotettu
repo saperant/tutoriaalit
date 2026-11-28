@@ -1,0 +1,10 @@
+ulottuvuus  lähin/kaukaisin  1 %:n naapuruston sivu
+         2             0.02                    0.10
+        10             0.28                    0.63
+       100             0.72                    0.95
+      1000             0.90                    1.00
+kohinapiirteitä  5-NN:n osuvuus
+              0            0.91
+             10            0.89
+            100            0.76
+           1000            0.60

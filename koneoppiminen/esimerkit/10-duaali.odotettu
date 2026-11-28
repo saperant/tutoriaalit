@@ -1,0 +1,6 @@
+w = (1.36, 0.24), b = 0.18, marginaalin leveys 1.45
+tukivektoreita 8 / 40, niistä ylärajalla C 5
+scikit-learnin SVC: sama taso: kyllä, tukivektoreita 8
+renkaat, lineaarinen ydin: osuvuus 0.61, tukivektoreita 78
+renkaat, RBF         ydin: osuvuus 0.99, tukivektoreita 25
+scikit-learnin SVC(kernel='rbf'): sama ennuste 100.0%

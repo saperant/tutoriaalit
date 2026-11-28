@@ -2520,6 +2520,7 @@ laajuus = 5
 testaus = "NumPy-toteutukset ja scikit-learn, kiinteä satunnaissiemen, tulosteiden vertailu"
 roadmap = []
 amk = "Koneoppiminen"
+tutoriaali = "koneoppiminen"
 
 [[taito]]
 id = "neuroverkot"

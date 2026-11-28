@@ -1,0 +1,6 @@
+ristientropia alussa 0.693 (ln 2), lopussa 0.380
+logit = -17.8 + 0.20 x lämpö + 1.05 x tärinä
+testijoukon osuvuus 0.826, vikojen osuus 0.312
+72 °C ja 6,5 mm/s: vian todennäköisyys 0.97
+yksi mm/s lisää tärinää kertoo vetosuhteen luvulla 2.8
+scikit-learn ilman regularisointia: samat kertoimet: kyllä
