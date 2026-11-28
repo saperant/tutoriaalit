@@ -111,8 +111,8 @@ SQL-lauseet käärimällä `DataSource`-pavun:
 ```{.java tiedosto="esimerkit/kauppa/src/test/java/fi/tutoriaalit/kauppa/raportti/NPlusYksiTest.java" osa="nplus1"}
 ```
 
-20 tilauksen lataus aggregaatteina tekee 21 kyselyä: yksi tilauksille
-ja yksi kunkin tilauksen riveille. Sama summa lasketaan
+Tilausten lataus aggregaatteina tekee yhden kyselyn tilauksille ja
+yhden kunkin tilauksen riveille: 20 tilauksella 21 kyselyä. Sama summa lasketaan
 `GROUP BY` -kyselyllä yhdellä. Korjauksia on kolme: kysely, joka
 palauttaa vain tarvittavan (kuten tässä), liitos, joka hakee juuret ja
 lapset kerralla, tai erähaku (`WHERE tilaus IN (...)`).

@@ -39,13 +39,18 @@ lopeta() {
     "${PG_AS[@]}" "$PG_BIN/pg_ctl" -D "$PG_DATA" -m immediate -w stop \
         > /dev/null 2>&1 || true
     if [[ -f $TYO/maria.pid ]]; then
-        kill "$(cat "$TYO/maria.pid")" 2> /dev/null || true
-        for _ in $(seq 50); do
-            [[ -e $MARIA_SOKETTI ]] || break
+        local pid
+        pid=$(cat "$TYO/maria.pid")
+        kill "$pid" 2> /dev/null || true
+        # Odotetaan itse prosessin päättymistä: soketti katoaa ennen kuin
+        # palvelin on kirjoittanut tiedostonsa loppuun, ja hakemiston
+        # poisto kesken kirjoituksen epäonnistuu.
+        for _ in $(seq 300); do
+            kill -0 "$pid" 2> /dev/null || break
             sleep 0.1
         done
     fi
-    rm -rf "$TYO"
+    rm -rf "$TYO" 2> /dev/null || { sleep 1; rm -rf "$TYO" || true; }
 }
 trap lopeta EXIT
 

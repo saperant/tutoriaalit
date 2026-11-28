@@ -38,6 +38,9 @@ class NPlusYksiTest {
                             new TilausRivi(2, 2, 590))));
         }
 
+        // Muut testit ovat voineet jättää kantaan omia tilauksiaan.
+        long tilauksia = tilaukset.count();
+
         laskuri.nollaa();
         long summa = tilaukset.findAll().stream()
                 .mapToLong(Tilaus::summaSentteina).sum();
@@ -49,7 +52,8 @@ class NPlusYksiTest {
         int kyselylla = laskuri.lauseet();
 
         assertThat(summa2).isEqualTo(summa);
-        assertThat(aggregaateilla).isEqualTo(1 + 20);  // juuret + rivit
+        // yksi kysely juurille ja yksi kunkin tilauksen riveille
+        assertThat(aggregaateilla).isEqualTo(1 + tilauksia);
         assertThat(kyselylla).isEqualTo(1);
     }
 }
