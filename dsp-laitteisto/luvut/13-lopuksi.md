@@ -36,6 +36,21 @@ Rakenteet:
 - Laske kellojaksot näytettä kohden ja valitse rinnakkaisuus sen
   mukaan.
 
+Ketjut ja FFT:
+
+- Tee taajuussuunnitelma jokaiselle desimoinnille: mikä laskostuu
+  halutun päälle ja mikä suodin vaimentaa sen sitä ennen.
+- Kirjoita vahvistus- ja leveysbudjetti vaihe vaiheelta. Vahvista
+  vasta, kun häiritsijät on poistettu, äläkä hukkaa desimoinnin tuomia
+  bittejä.
+- Yksi kello, `valid` kellon sallintana. Testaa täydellä nopeudella,
+  ettei sisääntulo pysähdy.
+- FFT: puolitus joka vaiheessa maksaa puoli bittiä vaihetta kohden;
+  rajaa sisääntulon itseisarvo tai saturoi perhosessa.
+- Yksi perhonen ja muisti, kun kellojaksoja on noin $\log_2 N + 2$
+  näytettä kohden; muuten liukuhihna.
+- Viivelinjat ja kehykset lohko-RAMiin tahdistetulla luvulla.
+
 Verifiointi ja toteutus:
 
 - Vertaa jokaista näytettä malliin. Toleranssi kuuluu vain
@@ -61,19 +76,27 @@ Verifiointi ja toteutus:
 | CORDIC | `rtl/cordic_iter.sv`, `rtl/cordic_lh.sv` |
 | NCO | `rtl/nco.sv`, `rtl/nco_sini.hex` |
 | CIC ja polyfaasi | `rtl/cic.sv`, `rtl/polyfaasi.sv` |
+| alasmuunnin mallina ja RTL:nä | `malli/ddc.py`, `rtl/ddc.sv` |
+| desimoiva FIR yhdellä kertojalla | `rtl/fir_desimoiva.sv` |
+| FFT mallina ja RTL:nä | `malli/fft.py`, `rtl/fft_iter.sv` |
+| ketjun ja FFT:n testit | `penkit/test_ddc.py`, `penkit/test_fft.py` |
+| taajuussuunnitelma, FFT:n tarkkuus | `analyysit/ddc.py`, `analyysit/fft_tarkkuus.py` |
+| simuloidut ajoituskaaviot | `kaaviot/*.kaavio` |
 | cocotb-ajuri ja vertailu | `penkit/virta.py`, `penkit/test_*.py` |
 | Verilator-testipenkki | `verilator/paa.cpp` |
 | mallin testit | `testit/test_malli.py` |
 | sanaleveys- ja tarkkuusanalyysit | `analyysit/*.py` |
-| synteesi ja raportit | `tyokalut/vuo.sh`, `tyokalut/raportti.py` |
+| synteesi ja raportit | `tyokalut/vuo.sh`, `tyokalut/raportti.py`, `synteesi/` |
 | istutetut viat | `BUGI_KATKAISU`, `BUGI_KIERTO` |
 
 ## Jatkotaidot
 
-- *Ohjelmistoradio*: NCO, sekoitin, CIC ja polyfaasisuotimet
-  kokonaisena vastaanotinketjuna.
+- *Ohjelmistoradio*: luvun 11 alasmuunninketju ohjelmistona ja
+  radiotekniikka sen ympärillä: näytteistys, modulaatiot ja
+  vastaanottimen rakenne.
 - *Digitaalinen tiedonsiirto*: pulssinmuokkaus, symbolien ajoitus ja
-  kantoaallon synkronointi, joiden laitteistototeutus käyttää tämän
+  kantoaallon synkronointi, jotka jatkavat alasmuuntimen I- ja
+  Q-ulostulosta ja joiden laitteistototeutus käyttää tämän
   tutoriaalin lohkoja.
 - *ASIC-toteutus*: samat rakenteet piirinä, jossa kertoja on vielä
   kalliimpi ja pinta-ala mitataan neliömillimetreinä.
@@ -99,7 +122,11 @@ Kirjat:
   näytetaajuuden muunnos.
 - Oppenheim, Schafer: *Discrete-Time Signal Processing*. 3. painos,
   Pearson, 2010. Luku 6 kvantisoinnin vaikutuksista ja
-  rakenteista.
+  rakenteista; DFT:n laskentaa käsittelevä luku äärellisen
+  sanaleveyden vaikutuksista FFT:ssä.
+- Lyons: *Understanding Digital Signal Processing*. 3. painos,
+  Pearson, 2010. Kvadratuurisignaalit, digitaalinen alasmuunnos ja
+  FFT:n käyttö.
 
 Artikkelit:
 
@@ -116,6 +143,12 @@ Artikkelit:
   vaiheen katkaisun virheet.
 - Lyons: Understanding cascaded integrator-comb filters. *Embedded
   Systems Programming*, 2005. Helppolukuinen johdatus CIC-suotimiin.
+- Welch: A fixed-point fast Fourier transform error analysis. *IEEE
+  Transactions on Audio and Electroacoustics*, 17(2), 1969. FFT:n
+  skaalaus ja pyöristyskohina vaiheittain.
+- He, Torkelson: A new approach to pipeline FFT processor.
+  *Proceedings of IPPS '96*, IEEE, 1996. Liukuhihnoitetut
+  SDF-rakenteet ja niiden kertojien ja muistin määrät.
 
 Valmistajien dokumentaatio:
 

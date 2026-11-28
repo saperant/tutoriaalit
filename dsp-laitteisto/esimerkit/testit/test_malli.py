@@ -11,6 +11,8 @@ import random
 import numpy as np
 import pytest
 
+from malli import ddc as d
+from malli import fft as f
 from malli import kertoimet as k
 from malli.cordic import ROTAATIO, VEKTORI, cordic, nco
 from malli.kiintea import alue, kierra, kvantisoi, pyorista, saturoi, ulostulo
@@ -130,3 +132,108 @@ def test_kvantisointi() -> None:
     assert kvantisoi(0.5, 15, 16) == 16384
     assert kvantisoi(1.0, 15, 16) == 32767  # +1 ei mahdu Q1.15:een
     assert kvantisoi(-1.0, 15, 16) == -32768
+
+
+# @alku ketju
+def test_kosini_on_neljanneksen_edella() -> None:
+    """Vaiheakun alkuarvo 2**(P-2) siirtää siniä neljännesjakson."""
+    sana = 1 << (k.NCO_VAIHE - 6)  # jakso 64 näytettä
+    sini = nco(sana, 80)
+    kosini = nco(sana, 64, alku=1 << (k.NCO_VAIHE - 2))
+    assert kosini == sini[16:]
+
+
+def test_ddc_siirtaa_kantoaallon_nollataajuudelle() -> None:
+    """Puhdas kantoaalto oskillaattorin taajuudella tuottaa vakion:
+    amplitudi säilyy (sekoitin -6 dB, kanavasuodin +6 dB) ja kulma on
+    kantoaallon vaihe."""
+    huippu = (1 << (k.DATA_BITIT - 1)) - 1
+    w = 2 * math.pi * d.KANTOAALTO / d.JAKSO
+    x = [round(0.5 * huippu * math.cos(w * n + 0.7)) for n in range(1024)]
+    ulos = d.ddc(x, d.TAAJUUSSANA)
+    assert len(ulos) == 1024 // 16
+    for i, q in ulos[8:]:  # suotimien asettumisen jälkeen
+        z = complex(i, q) / (1 << (k.DDC_ULOS - 1))
+        assert abs(z) == pytest.approx(0.5, abs=0.002)
+        assert math.atan2(z.imag, z.real) == pytest.approx(0.7, abs=0.01)
+
+
+def test_ddc_palauttaa_verhokayran() -> None:
+    """Testisignaalin AM-verhokäyrä saadaan ulostulon itseisarvosta.
+    Viive on 61,5 sisääntulon näytettä: kanavasuodin 7 x 8, CIC 10,5,
+    integraattorien rekisterit 2, ja CIC antaa näytteen jaksonsa
+    viimeisellä näytteellä (-7)."""
+    v = d.vaiheet(d.testisignaali(2 * d.JAKSO), d.TAAJUUSSANA)
+    viive = 7 * 8 + 10.5 + 2 - 7
+    for m, (i, q) in enumerate(v.ulos[256:], start=256):
+        t = 16 * m - viive
+        verho = 0.2 * (1 + 0.5 * math.cos(2 * math.pi * 4 * t / d.JAKSO))
+        assert math.hypot(i, q) / (1 << 15) == pytest.approx(verho, abs=0.004)
+
+
+def test_ddc_on_vaiheidensa_yhdistelma() -> None:
+    x = d.testisignaali(512)
+    v = d.vaiheet(x, d.TAAJUUSSANA)
+    assert (len(v.sekoitettu), len(v.cic), len(v.ulos)) == (512, 64, 32)
+    assert d.ddc(x, d.TAAJUUSSANA) == v.ulos
+    # @loppu ketju
+
+
+# @alku fft
+def kehys(n: int, bitit: int, siemen: int) -> list[tuple[int, int]]:
+    rng = random.Random(siemen)
+    ala, yla = alue(bitit)
+    return [(rng.randint(ala, yla), rng.randint(ala, yla)) for _ in range(n)]
+
+
+def test_bittikaanto() -> None:
+    assert [f.kaanna_bitit(i, 3) for i in range(8)] == [
+        0,
+        4,
+        2,
+        6,
+        1,
+        5,
+        3,
+        7,
+    ]
+    assert all(
+        f.kaanna_bitit(f.kaanna_bitit(i, 6), 6) == i for i in range(64)
+    )
+
+
+@pytest.mark.parametrize("n", [8, 64, 256])
+def test_fft_vastaa_liukulukua(n: int) -> None:
+    """Puolittava FFT on DFT / n; virhe on muutama LSB lokeroa kohden."""
+    x = kehys(n, k.FFT_BITIT, n)
+    oikea = np.fft.fft([complex(re, im) for re, im in x]) / n
+    saatu = np.array([complex(re, im) for re, im in f.fft(x)])
+    assert np.max(np.abs(saatu - oikea)) < 2 + n.bit_length() / 2
+
+
+def test_fft_kasvava_leveys_ei_skaalaa() -> None:
+    """Bitti lisää joka vaiheessa: impulssi antaa tasaisen spektrin
+    täydellä amplitudilla eikä mikään vuoda yli."""
+    huippu = (1 << (k.FFT_BITIT - 1)) - 1
+    x = [(huippu, 0)] + [(0, 0)] * 63
+    assert f.fft(x, skaalaus="kasvu") == [(huippu, 0)] * 64
+    vakio = [(huippu, 0)] * 64
+    # Kerroin 1,0 ei mahdu Q1.15:een (32767 / 32768), joten jokainen
+    # vaihe vaimentaa hieman: kuuden vaiheen jälkeen noin 0,01 %.
+    re, im = f.fft(vakio, skaalaus="kasvu")[0]
+    assert im == 0
+    assert re == pytest.approx(64 * huippu, rel=1e-4)
+    assert re < 64 * huippu
+    assert f.fft(vakio, skaalaus="puolitus")[0] == (huippu, 0)
+
+
+def test_fft_ilman_skaalausta_vuotaa_yli() -> None:
+    huippu = (1 << (k.FFT_BITIT - 1)) - 1
+    vakio = [(huippu, 0)] * 64
+    assert f.fft(vakio, skaalaus="ei")[0] != (huippu, 0)
+
+
+def test_fft_jaksot() -> None:
+    assert f.jaksot(64) == (64, 6 * 68 + 1, 64)
+    assert sum(f.jaksot(1024)) == 12329
+    # @loppu fft

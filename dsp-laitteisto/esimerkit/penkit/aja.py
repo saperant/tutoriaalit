@@ -22,6 +22,12 @@ from cocotb_tools.runner import get_runner
 
 PENKIT = Path(__file__).resolve().parent
 ESIMERKIT = PENKIT.parent
+# Moduulit, jotka lukevat taulukon tiedostosta: parametri ja tiedosto.
+TAULUKOT = {
+    "nco": {"TAULUKKO": "nco_sini.hex"},
+    "ddc": {"TAULUKKO": "nco_sini.hex"},
+    "fft_iter": {"KERTOIMET": "fft_kertoimet.hex"},
+}
 
 
 def main() -> int:
@@ -58,9 +64,10 @@ def main() -> int:
         defines={a.vika: 1} if a.vika else {},
         # Simulaattori ajetaan rakennushakemistossa: taulukot
         # absoluuttisella polulla.
-        parameters={"TAULUKKO": f'"{ESIMERKIT / "rtl/nco_sini.hex"}"'}
-        if a.top == "nco"
-        else {},
+        parameters={
+            nimi: f'"{ESIMERKIT / "rtl" / tiedosto}"'
+            for nimi, tiedosto in TAULUKOT.get(a.top, {}).items()
+        },
         timescale=("1ns", "1ps"),
         log_file=rakennus / "kaannos.loki",
     )

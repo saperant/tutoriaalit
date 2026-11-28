@@ -1,0 +1,5 @@
+== ddc
+kantoketjun soluja (SB_CARRY): 499
+lohko-RAM (SB_RAM40_4K): 4
+DSP-lohkoja (SB_MAC16): 4
+logiikkasoluja alle 1700: kyllä

@@ -14,17 +14,19 @@ RAKENNUS := rakennus
 VERTAA   := python3 tyokalut/vertaa.py
 COCOTB   := python3 penkit/aja.py
 KAV      := rtl/kavenna.sv
+DDC      := rtl/ddc.sv rtl/nco.sv rtl/cic.sv rtl/fir_desimoiva.sv $(KAV)
 
 # --- Malli, generoidut tiedostot ja koodin laatu --------------------
 ANALYYSIT := suunnittelu bittikasvu sanaleveys cordic_tarkkuus \
-             nco_piikit cic
+             nco_piikit cic ddc fft_tarkkuus
 MUUT := generoidut laatu lint pytest
 
 # --- cocotb (Icarus Verilog) ------------------------------------------
 FIRIT := fir-suora fir-transponoitu fir-symmetrinen fir-jaettu
 COCOTB_KOHTEET := $(addprefix cocotb-,$(FIRIT)) cocotb-polyfaasi \
                   cocotb-sos cocotb-cic cocotb-cordic-iter \
-                  cocotb-cordic-lh cocotb-nco
+                  cocotb-cordic-lh cocotb-nco cocotb-kanava cocotb-ddc \
+                  cocotb-fft
 VIAT := cocotb-fir-suora-katkaisu cocotb-sos-kierto
 
 # --- Verilator ------------------------------------------------------
@@ -33,7 +35,8 @@ VERILATOR_KOHTEET := verilator-fir verilator-fir-katkaisu
 # --- Synteesi (Yosys, nextpnr, iCE40 UP5K) ---------------------------
 SYNTEESIT := $(addprefix synteesi-,$(FIRIT) fir-suora-lut \
                fir-transponoitu-lut fir-symmetrinen-lut fir-jaettu-lut \
-               polyfaasi biquad biquad-lut cic cordic-iter cordic-lh nco)
+               polyfaasi biquad biquad-lut cic cordic-iter cordic-lh nco \
+               ddc ddc-lut fft fft-lut)
 
 # --- Kirjan ajoituskaaviot simulaatiosta ------------------------------
 KAAVIOT := $(patsubst kaaviot/%.kaavio,kaavio-%,$(wildcard kaaviot/*.kaavio))
@@ -70,6 +73,9 @@ lint:
 	@$(LINT) --top-module sos rtl/sos.sv rtl/biquad.sv $(KAV)
 	@for m in cordic_iter cordic_lh nco; do \
 	    $(LINT) --top-module $$m rtl/$$m.sv || exit 1; done
+	@$(LINT) --top-module fir_desimoiva rtl/fir_desimoiva.sv $(KAV)
+	@$(LINT) --top-module ddc $(DDC)
+	@$(LINT) --top-module fft_iter rtl/fft_iter.sv $(KAV)
 	@echo "OK: lint"
 # @loppu lint
 
@@ -115,6 +121,20 @@ cocotb-cordic-iter cocotb-cordic-lh: cocotb-cordic-%:
 cocotb-nco:
 	@$(VERTAA) odotetut/$@.odotettu -- $(COCOTB) --moduuli test_nco \
 	    --top nco --lahde rtl/nco.sv
+
+# Alasmuunninketju: ensin kanavasuodin yksin, sitten koko ketju.
+cocotb-kanava:
+	@$(VERTAA) odotetut/$@.odotettu -- $(COCOTB) --moduuli test_suodin \
+	    --top fir_desimoiva --lahde rtl/fir_desimoiva.sv --lahde $(KAV) \
+	    --asetus SUODIN=kanava
+
+cocotb-ddc:
+	@$(VERTAA) odotetut/$@.odotettu -- $(COCOTB) --moduuli test_ddc \
+	    --top ddc $(addprefix --lahde ,$(DDC))
+
+cocotb-fft:
+	@$(VERTAA) odotetut/$@.odotettu -- $(COCOTB) --moduuli test_fft \
+	    --top fft_iter --lahde rtl/fft_iter.sv --lahde $(KAV)
 
 # @alku verilator
 # Verilator kääntää RTL:n C++:ksi; oma pääohjelma ajaa 100 000 näytettä.
@@ -203,6 +223,21 @@ synteesi-cordic-lh:
 synteesi-nco:
 	$(call synteesi,nco,kaare,$(KAARE),,--solut-alle 200 --fmax-yli 55,\
 	    TOTEUTUS=2)
+
+# Alasmuunninketju ja FFT omassa kääreessään (36 sisääntulobittiä).
+KETJU := synteesi/kaare_ketju.sv $(DDC) rtl/fft_iter.sv
+synteesi-ddc:
+	$(call synteesi,ddc,kaare_ketju,$(KETJU),-dsp,--solut-alle 1700,\
+	    TOTEUTUS=0)
+synteesi-ddc-lut:
+	$(call synteesi,ddc-lut,kaare_ketju,$(KETJU),,\
+	    --solut-yli 2000 --fmax-yli 11 --fmax-alle 40,TOTEUTUS=0)
+synteesi-fft:
+	$(call synteesi,fft,kaare_ketju,$(KETJU),-dsp,--solut-alle 1200,\
+	    TOTEUTUS=1)
+synteesi-fft-lut:
+	$(call synteesi,fft-lut,kaare_ketju,$(KETJU),,\
+	    --solut-yli 3000 --fmax-yli 13 --fmax-alle 32,TOTEUTUS=1)
 
 # Kirjan ajoituskaaviot (kaaviot/*.json) simuloidaan Verilatorilla
 # tiedoston kaaviot/<nimi>.kaavio kääreestä ja verrataan tallennettuun.

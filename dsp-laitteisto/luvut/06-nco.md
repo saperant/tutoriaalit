@@ -85,6 +85,10 @@ jää väliin:
 ```{.systemverilog tiedosto="esimerkit/rtl/nco.sv" osa="liukuhihna"}
 ```
 
+Parametri `ALKU` on vaiheen arvo nollauksen jälkeen. Oletus on nolla;
+neljänneskierros $2^{P-2}$ tekee sinistä kosinin, mitä luvun 11
+sekoitin käyttää.
+
 ## Vaiheen katkaisu ja kannuspiikit
 
 Vaiheesta pudotetaan $P - A - 2$ alinta bittiä. Pudotettu osa on

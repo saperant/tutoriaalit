@@ -1,0 +1,6 @@
+== ddc-lut
+kantoketjun soluja (SB_CARRY): 510
+lohko-RAM (SB_RAM40_4K): 4
+logiikkasoluja yli 2000: kyllä
+Fmax clk yli 11 MHz: kyllä
+Fmax clk alle 40 MHz: kyllä

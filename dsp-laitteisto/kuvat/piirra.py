@@ -21,7 +21,10 @@ from scipy.signal import windows
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "esimerkit"))
 
 from analyysit import cic as cic_analyysi
-from analyysit import cordic_tarkkuus, nco_piikit
+from analyysit import cordic_tarkkuus, fft_tarkkuus, nco_piikit
+from analyysit import ddc as ddc_analyysi
+from malli import ddc as ddc_malli
+from malli import fft as fft_malli
 from malli import kertoimet as k
 from malli.cordic import ROTAATIO, esikierto, iteraatio, nco
 from malli.kiintea import kierra
@@ -327,12 +330,200 @@ def mitattu_vaste(polku: Path) -> None:
     tallenna(fig, polku)
 
 
+# --- Luku 11: alasmuunninketju -------------------------------------------
+
+def ddc_vaiheet() -> tuple[np.ndarray, ddc_malli.Vaiheet]:
+    """Testisignaalin jälkimmäinen jakso (asettunut) ja ketjun vaiheet:
+    sama data, jonka testi ja analyysi tarkistavat."""
+    x = ddc_malli.testisignaali(2 * ddc_malli.JAKSO)
+    v = ddc_malli.vaiheet(x, ddc_malli.TAAJUUSSANA)
+    return np.array(x[ddc_malli.JAKSO:], dtype=float), v
+
+
+def kompleksit(parit: list[tuple[int, int]], skaala: int) -> np.ndarray:
+    puoli = parit[len(parit) // 2:]
+    return np.array([complex(i, q) for i, q in puoli]) / skaala
+
+
+def dbfs(z: np.ndarray) -> np.ndarray:
+    return 20 * np.log10(np.abs(z) + 1e-7)
+
+
+def ddc_spektrit(polku: Path) -> None:
+    """Spektri ketjun jokaisen vaiheen jälkeen, taajuudet sisääntulon
+    näytetaajuuden osina. Tasot ovat analyysin (analyysit/ddc.py)
+    tulostamat."""
+    x, v = ddc_vaiheet()
+    m = ddc_malli
+    huippu = 1 << (k.DATA_BITIT - 1)
+    r, n = k.CIC_DESIMOINTI, k.CIC_ASTEET
+    f0 = m.KANTOAALTO / m.JAKSO
+    fig = uusi(6.4, 4.7)
+    akselit = fig.subplots(2, 2, sharey=True)
+
+    ax = akselit[0][0]
+    s = np.fft.rfft(x / huippu) / len(x) * 2
+    f = np.fft.rfftfreq(len(x))
+    ax.plot(f, dbfs(s), color=KOROSTUS, linewidth=0.6)
+    # Kaistat, jotka CIC laskostaa halutun kanavan päälle: f0 + i fs/8.
+    # Reaalisen signaalin negatiiviset taajuudet näkyvät peilattuina.
+    for i in range(-r // 2, r // 2 + 1):
+        keski = abs(f0 + i / r)
+        keski = 1 - keski if keski > 0.5 else keski
+        if i != 0:
+            ax.axvspan(keski - 1 / 64, keski + 1 / 64, color=HAALEA)
+    for nimi, lokero, dx, ha in (("haluttu", m.KANTOAALTO, -3, "right"),
+                                 ("naapuri", m.VIEREINEN, 3, "left"),
+                                 ("laskostuva", m.LASKOSTUVA, 3, "left")):
+        taso = float(dbfs(s)[lokero])
+        ax.annotate(nimi, (lokero / m.JAKSO, taso), (dx, 3),
+                    textcoords="offset points", ha=ha, fontsize=7)
+    ax.set_title("sisääntulo (reaalinen, $f_s$)", fontsize=8)
+    ax.set(xlim=(0, 0.5), ylim=(-125, 12))
+
+    def kompleksinen(ax: Axes, z: np.ndarray, osa: int, nimi: str) -> None:
+        s = np.fft.fftshift(np.fft.fft(z)) / len(z)
+        f = np.fft.fftshift(np.fft.fftfreq(len(z))) / osa
+        ax.plot(f, dbfs(s), color=KOROSTUS, linewidth=0.6)
+        ax.set_title(nimi, fontsize=8)
+        ax.set(xlim=(-0.5 / osa, 0.5 / osa))
+
+    ax = akselit[0][1]
+    kompleksinen(ax, kompleksit(v.sekoitettu, huippu), 1,
+                 "sekoittimen jälkeen ($f_s$)")
+    f = np.linspace(-0.5, 0.5, 1601)
+    ax.plot(f, [ddc_analyysi.db(cic_analyysi.vaste(abs(t), n, r)) for t in f],
+            color=HARMAA, linewidth=0.8, label="CIC:n vaste")
+    ax.legend(frameon=False, fontsize=7, loc="upper right")
+
+    ax = akselit[1][0]
+    kompleksinen(ax, kompleksit(v.cic, 1 << 15), r,
+                 "CIC:n jälkeen ($f_s/8$)")
+    f = np.linspace(-0.5, 0.5, 801)
+    ax.plot(f / r, [6.02 + ddc_analyysi.db(ddc_analyysi.kanavan_vaste(abs(t)))
+                    for t in f],
+            color=HARMAA, linewidth=0.8, label="kanavasuotimen vaste")
+    ax.legend(frameon=False, fontsize=7, loc="upper left")
+    z = np.fft.fft(kompleksit(v.cic, 1 << 15)) / (m.JAKSO // r)
+    # Naapurin peilikuva -f - f0 laskostuu CIC:ssä taajuudelle 159 / 4096.
+    peili = (-m.VIEREINEN - m.KANTOAALTO) % (m.JAKSO // r)
+    nuoli = {"arrowstyle": "-", "color": HARMAA, "linewidth": 0.6}
+    for nimi, lokero, paikka in (
+            ("naapuri", m.VIEREINEN - m.KANTOAALTO, (0.0585, -18)),
+            ("naapurin\npeilikuva", peili, (0.036, -52)),
+            ("laskostunut", (m.LASKOSTUVA - m.KANTOAALTO) % (m.JAKSO // r),
+             (0.017, -68))):
+        ax.annotate(nimi, (lokero / m.JAKSO, float(dbfs(z)[lokero])),
+                    paikka, ha="center", fontsize=6.5, arrowprops=nuoli)
+
+    kompleksinen(akselit[1][1], kompleksit(v.ulos, 1 << 15),
+                 r * k.KANAVA_DESIMOINTI,
+                 "kanavasuotimen jälkeen ($f_s/16$)")
+
+    for ax in akselit.flat:
+        ax.grid(alpha=0.3)
+        pilkku(ax)
+    for rivi in akselit:
+        rivi[0].set_ylabel("taso (dBFS)")
+    for ax in akselit[1]:
+        ax.set_xlabel("taajuus / $f_s$")
+    tallenna(fig, polku)
+
+
+def ddc_kantataajuus(polku: Path) -> None:
+    """Ketjun ulostulo aikatasossa: I, Q ja verhokäyrä sekä lähetteen
+    moduloiva signaali ketjun viiveellä siirrettynä."""
+    _, v = ddc_vaiheet()
+    m = ddc_malli
+    z = kompleksit(v.ulos, 1 << 15)
+    osa = k.CIC_DESIMOINTI * k.KANAVA_DESIMOINTI
+    t = np.arange(len(z))
+    # Viive sisääntulon näytteinä: kanavasuotimen ja CIC:n ryhmäviiveet
+    # ja integraattorien rekisterit; CIC antaa näytteen jakson lopussa.
+    viive = ((len(k.KANAVA) - 1) / 2 * k.CIC_DESIMOINTI
+             + k.CIC_ASTEET * (k.CIC_DESIMOINTI - 1) / 2
+             + (k.CIC_ASTEET - 1) - (k.CIC_DESIMOINTI - 1))
+    verho = 0.2 * (1 + 0.5 * np.cos(
+        2 * math.pi * m.MODULOIVA * (t * osa - viive) / m.JAKSO))
+    assert np.max(np.abs(np.abs(z) - verho)) < 0.004
+    fig = uusi(6.4, 2.5)
+    ax = fig.add_subplot()
+    ax.plot(t, verho, color=VAALEA, linewidth=3.2,
+            label="lähetteen verhokäyrä (viivästettynä)")
+    ax.plot(t, np.abs(z), color=MUSTE, linewidth=0.9,
+            label="$\\sqrt{I^2 + Q^2}$")
+    ax.plot(t, z.real, color=KOROSTUS, linewidth=1.0, label="I")
+    ax.plot(t, z.imag, color=TOINEN, linewidth=1.0, label="Q")
+    ax.set(xlabel="ulostulon näyte ($f_s/16$)",
+           ylabel="arvo (täysi asteikko 1)", xlim=(0, 160), ylim=(0, 0.42))
+    ax.grid(alpha=0.3)
+    ax.legend(frameon=False, fontsize=7.5, ncols=4, loc="upper center")
+    pilkku(ax, x=False, y=True)
+    tallenna(fig, polku)
+
+
+# --- Luku 12: FFT -----------------------------------------------------------
+
+def fft_sqnr(polku: Path) -> None:
+    """SQNR sanaleveyden funktiona (sama mittaus kuin analyysissä)."""
+    bitit = list(range(8, 21, 2))
+    fig = uusi(5.4, 2.6)
+    ax = fig.add_subplot()
+    ax.plot(bitit, [6.02 * b - 24 for b in bitit], color=VAALEA,
+            linewidth=1.3, label="6 dB bittiä kohden")
+    for pituus, vari in ((64, KOROSTUS), (1024, TOINEN)):
+        for tapa, tyyli, nimi in (("puolitus", "o-", "puolitus"),
+                                  ("kasvu", "s--", "kasvava leveys")):
+            mitattu = [
+                fft_tarkkuus.sqnr(
+                    fft_tarkkuus.kohina(pituus, b, random.Random(1)), b,
+                    tapa)                                  # type: ignore
+                for b in bitit]
+            ax.plot(bitit, mitattu, tyyli, color=vari, markersize=3.2,
+                    linewidth=1.0, label=f"N = {pituus}, {nimi}")
+    ax.set(xlabel="näytteen sanaleveys (bittiä)", ylabel="SQNR (dB)",
+           xticks=bitit, ylim=(0, 100))
+    ax.grid(alpha=0.3)
+    ax.legend(frameon=False, fontsize=7, loc="lower right")
+    tallenna(fig, polku)
+
+
+def fft_ikkuna(polku: Path) -> None:
+    """Lokeroiden väliin osuvan kosinin spektri ilman ikkunaa ja
+    Hann-ikkunalla: kiinteän pilkun FFT (pisteet) ja liukuluku (viiva)."""
+    n = k.FFT_N
+    x = fft_tarkkuus.kosini(n, 5.5, 0.9, k.FFT_BITIT)
+    fig = uusi(6.4, 2.5)
+    akselit = fig.subplots(1, 2, sharey=True)
+    for ax, kehys, nimi in ((akselit[0], x, "ei ikkunaa"),
+                            (akselit[1], fft_tarkkuus.ikkunoi(x),
+                             "Hann-ikkuna")):
+        kiintea = np.abs(fft_tarkkuus.kompleksi(fft_malli.fft(kehys)))
+        liuku = np.abs(np.fft.fft(fft_tarkkuus.kompleksi(kehys))) / n
+        taysi = 1 << (k.FFT_BITIT - 1)
+        lokerot = np.arange(n // 2)
+        ax.plot(lokerot, 20 * np.log10(liuku[:n // 2] / taysi + 1e-9),
+                color=VAALEA, linewidth=1.6, label="liukuluku-FFT")
+        ax.plot(lokerot,
+                20 * np.log10(np.maximum(kiintea[:n // 2], 0.5) / taysi),
+                "o", color=KOROSTUS, markersize=2.6,
+                label="16-bittinen FFT (malli = RTL)")
+        ax.set_title(nimi, fontsize=8)
+        ax.set(xlabel="lokero", xlim=(0, n // 2 - 1), ylim=(-105, 0))
+        ax.grid(alpha=0.3)
+    akselit[0].set_ylabel("taso (dBFS)")
+    akselit[1].legend(frameon=False, fontsize=7.5, loc="upper right")
+    tallenna(fig, polku)
+
+
 KUVAT = {
     "iir-askel": iir_askel, "iir-kuollut": iir_kuollut,
     "cordic-kierto": cordic_kierto, "nco-spektri": nco_spektri,
     "nco-sfdr": nco_sfdr, "cic-vaste": cic_vaste,
     "cic-integraattorit": cic_integraattorit,
     "mitattu-vaste": mitattu_vaste,
+    "ddc-spektrit": ddc_spektrit, "ddc-kantataajuus": ddc_kantataajuus,
+    "fft-sqnr": fft_sqnr, "fft-ikkuna": fft_ikkuna,
 }
 
 

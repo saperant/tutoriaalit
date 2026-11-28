@@ -77,13 +77,15 @@ def nco(
     vaihe: int = NCO_VAIHE,
     osoite: int = NCO_OSOITE,
     bitit: int = NCO_BITIT,
+    alku: int = 0,
 ) -> list[int]:
     """n näytettä sinistä, jonka taajuus on taajuussana / 2**vaihe
     näytetaajuudesta. Vaiheesta käytetään osoite + 2 ylintä bittiä:
-    kaksi valitsee neljänneksen, loput osoittavat taulukkoon."""
+    kaksi valitsee neljänneksen, loput osoittavat taulukkoon. alku on
+    vaiheen alkuarvo: neljänneskierros tekee sinistä kosinin."""
     taulukko = nco_taulukko(osoite, bitit)
     maski = (1 << osoite) - 1
-    akku = 0
+    akku = alku
     y = []
     for _ in range(n):
         p = akku >> (vaihe - osoite - 2)  # vaiheen katkaisu

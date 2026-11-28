@@ -1,0 +1,9 @@
+perustapaukset: 192 näytettä bittitarkasti
+  impulssi: lokerot 512..512; tasavirta: lokero 0 = 32767
+  kosini: lokerot 5 ja 59 = 14745 ja 14745
+satunnaiset: 512 näytettä bittitarkasti
+  SQNR liukuluku-FFT:hen nähden 71.1..72.4 dB
+täysi alue: 128 näytettä bittitarkasti
+  kanttiaalto: lokero 8 = (32767, 16384), tarkka reaaliosa 39554 (saturoitu)
+kesto: lataus 64 + laskenta 409 + purku 64 = 537 jaksoa kehystä kohden
+läpi 4, kaatui 0

@@ -99,3 +99,39 @@ CIC_SISAAN = 12
 CIC_SISAINEN = CIC_SISAAN + CIC_ASTEET * 3  # Bin + N log2(R M) = 21
 CIC_ULOS = 16
 # @loppu cic
+
+
+# @alku ddc
+# Alasmuunninketjun kanavasuodin: signal.remez(13, ...) konvoloituna
+# CIC:n kolmen kertoimen kompensaattorilla (analyysit/cic.py), Q2.14.
+# Tasavirtavahvistus on 2: se palauttaa sekoittimen puolittaman tason.
+KANAVA_MURTO = 14
+KANAVA = [
+    -24, 163, 589, -439, -2704, 108, 10335, 16710,
+    10335, 108, -2704, -439, 589, 163, -24,
+]  # fmt: skip
+KANAVA_DESIMOINTI = 2
+DDC_ULOS = 16  # I ja Q Q1.15
+# @loppu ddc
+
+# @alku fft
+FFT_N = 64
+FFT_BITIT = 16  # reaali- ja imaginaariosa Q1.15
+FFT_KERROIN = 16  # kiertokertoimet Q1.15
+
+
+def fft_kertoimet(
+    n: int = FFT_N, bitit: int = FFT_KERROIN
+) -> list[tuple[int, int]]:
+    """Kiertokertoimet w_k = exp(-2 pi j k / n), k = 0..n/2-1, pareina
+    (reaaliosa, imaginaariosa). Arvo 1,0 ei mahdu Q1-muotoon, joten se
+    saturoituu suurimpaan koodiin."""
+    huippu = (1 << (bitit - 1)) - 1
+    tulos = []
+    for i in range(n // 2):
+        kulma = -2 * math.pi * i / n
+        re = math.floor(math.cos(kulma) * (1 << (bitit - 1)) + 0.5)
+        im = math.floor(math.sin(kulma) * (1 << (bitit - 1)) + 0.5)
+        tulos.append((min(re, huippu), min(im, huippu)))
+    return tulos
+    # @loppu fft

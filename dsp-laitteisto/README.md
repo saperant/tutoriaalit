@@ -4,8 +4,9 @@ Signaalinkäsittelyalgoritmien toteutus laitteistoksi bittitarkasta
 mallista RTL:ään: kiinteän pilkun bittitarkka malli Pythonilla, FIR-
 ja IIR-rakenteet, CORDIC, numeerisesti ohjattu oskillaattori,
 CIC- ja polyfaasidesimaattorit, liukuhihnoitus ja resurssien
-jakaminen, verifiointi cocotb:llä ja Verilatorilla sekä resurssit ja
-ajoitus iCE40-FPGA:lla. Valmis dokumentti:
+jakaminen, verifiointi cocotb:llä ja Verilatorilla, resurssit ja
+ajoitus iCE40-FPGA:lla sekä lohkoista koottu alasmuunninketju (DDC) ja
+FFT:n laitteistototeutus. Valmis dokumentti:
 [dsp-laitteisto.pdf](https://saperant.github.io/tutoriaalit/materiaalit/dsp-laitteisto.pdf),
 pikaopas:
 [dsp-laitteisto-pikaopas.pdf](https://saperant.github.io/tutoriaalit/materiaalit/dsp-laitteisto-pikaopas.pdf).
@@ -34,7 +35,12 @@ ja kiinteän pilkun aritmetiikka*, *Laitteiston verifiointi* ja
    taajuusvaste, istutettu vika, Verilator, mallin testit
 10. Resurssit ja ajoitus FPGA:lla – DSP-lohkot, rakenteiden
     vertailu, ajoitusraportin rajat
-11. Lopuksi – nyrkkisäännöt, lähteet
+11. Alasmuunninketju – taajuussuunnitelma, vahvistus- ja
+    leveysbudjetti, näytetaajuuden vaihtuminen, resurssit
+12. FFT laitteistona – perhonen kiinteällä pilkulla, skaalaus ja
+    ylivuoto, iteratiivinen rakenne, vertailu liukuhihnoitettuun,
+    ikkunointi
+13. Lopuksi – nyrkkisäännöt, lähteet
 
 ## Esimerkit
 
@@ -47,6 +53,7 @@ hakemistojen `odotetut/` ja `raportit/` tiedostoihin.
 ```text
 make -C esimerkit                     # kaikki esimerkit
 make -C esimerkit cocotb-fir-suora    # yksi kohde
+make -C esimerkit cocotb-ddc cocotb-fft   # alasmuunnin ja FFT
 make -C esimerkit siivoa              # poistaa rakennus/-hakemiston
 PAIVITA=1 make -C esimerkit ...       # kirjoittaa odotetut uudelleen
 make kuvat                            # kuvaajat malleista (Matplotlib)

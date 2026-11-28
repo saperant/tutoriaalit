@@ -1,0 +1,6 @@
+== fft-lut
+kantoketjun soluja (SB_CARRY): 353
+lohko-RAM (SB_RAM40_4K): 2
+logiikkasoluja yli 3000: kyllä
+Fmax clk yli 13 MHz: kyllä
+Fmax clk alle 32 MHz: kyllä

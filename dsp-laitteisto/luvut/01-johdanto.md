@@ -16,7 +16,8 @@ summa kasvaa, missä pyöristetään ja mitä tapahtuu ylivuodossa. Hän
 päättää myös rakenteen: kuinka monta kertojaa on ja kuinka monta
 kellojaksoa näytteeseen saa kulua. Samat päätökset tehdään jokaiselle
 lohkolle, joten luvut etenevät lohko kerrallaan: FIR, IIR, CORDIC,
-numeerisesti ohjattu oskillaattori, CIC ja polyfaasisuodin.
+numeerisesti ohjattu oskillaattori, CIC ja polyfaasisuodin. Lopuksi
+lohkoista kootaan vastaanottimen alasmuunninketju ja toteutetaan FFT.
 
 ## Työnkulku
 
@@ -47,8 +48,9 @@ huomaa sen ensimmäisessä näytteessä.
 Tutoriaali olettaa seuraavat taidot:
 
 - *Digitaalinen signaalinkäsittely*: FIR- ja IIR-suunnittelu,
-  toisen asteen lohkot, polyfaasihajotelma, Q15-laskenta C:llä.
-  Suunnittelumenetelmiä ei toisteta.
+  toisen asteen lohkot, polyfaasihajotelma, diskreetti
+  Fourier-muunnos ja ikkunat, Q15-laskenta C:llä.
+  Suunnittelumenetelmiä ja muunnoksen teoriaa ei toisteta.
 - *Lukujen esitys ja kiinteän pilkun aritmetiikka*: Q-merkintä, bittikasvu,
   pyöristystavat, saturaatio ja SQNR. Tässä käytetään samaa
   merkintää: **Qm.n** on etumerkillinen luku, jossa on $m$
@@ -65,13 +67,14 @@ työ tehtynä C++:sta työkalun avulla) ja *Korkean tason mallinnus
 (SystemC/TLM)* (SystemC:n `sc_fixed`-tyypit vastaavat tämän tutoriaalin
 Python-malleja).
 
-Tutoriaali rajautuu yksittäisiin lohkoihin, joista vastaanottimen
-datapolku kootaan. Lohkoja ei kytketä tässä kokonaiseksi ketjuksi
-(digitaalinen alassekoitin on taidon *Ohjelmistoradio* aihe
-ohjelmistona), eikä FFT:tä käsitellä: sen rakenteet (iteratiivinen ja
-liukuhihnoitettu perhonen, vaiheittainen skaalaus) ansaitsisivat oman
-lukunsa, ja samat periaatteet (bittikasvu, liukuhihna vastaan jaettu
-kertoja, lohko-RAM) opitaan tämän tutoriaalin lohkoista.
+Tutoriaali rakentaa lohkot yksi kerrallaan ja kokoaa niistä luvussa
+11 vastaanottimen alasmuunninketjun. Radiotekniikka ketjun ympärillä
+ja sama ketju ohjelmistona ovat taidon *Ohjelmistoradio* aihetta.
+FFT:stä toteutetaan luvussa 12 iteratiivinen rakenne, ja
+liukuhihnoitettua verrataan siihen resurssien tasolla. Pois rajataan
+monikanavaiset rakenteet (polyfaasikanavointi) sekä synkronointi- ja
+vahvistuksensäätösilmukat, jotka kuuluvat taitoon *Digitaalinen
+tiedonsiirto*.
 
 ## Esimerkit
 
@@ -114,7 +117,8 @@ testi todella vie suotimen ylivuotoon: 30 ulostulossa saturoiva ja
 kiertävä toteutus antaisivat eri tuloksen. Taajuusvasteen rivit
 näyttävät mallin ja RTL:n vahvistuksen neljällä taajuudella.
 
-Sama tulostemuoto toistuu jokaisen lohkon kohdalla luvuissa 3–8, ja
+Sama tulostemuoto toistuu jokaisen lohkon kohdalla luvuissa 3–8, 11
+ja 12, ja
 sen lukemiseen riittää tämä kuvaus: "bittitarkasti" tarkoittaa, että
 jokainen RTL:n ulostulo oli sama kokonaisluku kuin mallin. Testipenkin
 rakenne (ajuri, vastaanottaja ja vertailu) avataan luvussa 9.
@@ -144,7 +148,9 @@ Luku 2 rakentaa bittitarkan mallin ja valitsee sanaleveydet. Luvut
 oskillaattorin, ja luku 7 monitaajuusrakenteet. Luku 8 käsittelee
 liukuhihnoitusta, vastapainetta ja resurssien jakamista, luku 9
 verifiointia ja luku 10 FPGA-toteutuksen resursseja ja ajoitusta.
-Luku 11 kokoaa nyrkkisäännöt ja lähteet.
+Luku 11 kokoaa lohkoista alasmuunninketjun, ja luku 12 toteuttaa
+FFT:n. Luku 13 kokoaa nyrkkisäännöt ja lähteet.
 
 Kokenut lukija voi aloittaa luvuista 2 ja 9 ja lukea lohkoluvuista
-ne, joita tarvitsee. Jokaisen luvun lopussa on itsearviointi.
+ne, joita tarvitsee. Luku 11 nojaa lukuihin 6–8 ja luku 12 lukuihin 2
+ja 8. Jokaisen luvun lopussa on itsearviointi.

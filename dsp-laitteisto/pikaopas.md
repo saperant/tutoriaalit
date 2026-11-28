@@ -1,6 +1,6 @@
 ---
 title: DSP-algoritmien laitteistototeutus
-subtitle: Pikaopas · sanaleveydet, rakenteet, CORDIC, NCO, CIC, polyfaasi, verifiointi
+subtitle: Pikaopas · sanaleveydet, rakenteet, CORDIC, NCO, CIC, alasmuunnin, FFT, verifiointi
 ---
 
 # Sanaleveydet
@@ -101,6 +101,33 @@ $C$ = kellojaksoja näytettä kohden.
   kertojia $N/R$.
 - Malli määritelmästä (suodin + valinta), ei toteutuksen kopiona.
 
+# Alasmuunnin (DDC)
+
+- Ketju: NCO (cos, −sin) → sekoitin → CIC ↓$R$ → kanavasuodin ↓2 → I, Q.
+- Taajuussuunnitelma: jokaiselle desimoinnille laskostuvat kaistat ja
+  suodin, joka vaimentaa ne *ennen* desimointia.
+- Budjetti: sekoitin −6 dB, CIC $2^{N \log_2 R}$ (ulos ylimmät bitit),
+  vahvistus vasta kanavasuotimessa. Desimointi tuo 0,5 bittiä /
+  puolitus.
+- Yksi kello, `valid` kellon sallintana; sisääntulo ei saa pysähtyä:
+  jaettu suodin tarvitsee $N + 1$ jaksoa ulostuloa kohden.
+
+# FFT
+
+| Skaalaus | Leveys | Tulos | SQNR |
+|----------|--------|-------|------|
+| puolitus / vaihe | vakio | DFT / $N$ | −3 dB / vaihe |
+| kasvu 1 b. / vaihe | $+\log_2 N$ | DFT | kertoimien leveys rajaa |
+
+| Rakenne | Kertojia | Muisti | Jaksoja / näyte |
+|---------|----------|--------|-----------------|
+| iteratiivinen | 4 | $N$ | $\approx \log_2 N + 2$ |
+| liukuhihna (R2SDF) | $4(\log_2 N - 2)$ | $N - 1$ | 1 |
+
+- Lataus bittikäänteisesti; parin osoitteet eroavat bitissä $s$.
+- Ylivuotovarma vain, kun $\lvert x \rvert \le 1$ (ei pelkät
+  komponentit); muuten saturaatio perhosessa.
+
 # Verifiointi
 
 | Testi | Löytää |
@@ -117,6 +144,7 @@ make -C esimerkit                        # kaikki
 make -C esimerkit cocotb-fir-suora       # yksi cocotb-ajo
 make -C esimerkit cocotb-fir-suora-katkaisu   # istutettu vika
 make -C esimerkit verilator-fir          # 100 000 näytettä
+make -C esimerkit cocotb-ddc cocotb-fft  # alasmuunnin ja FFT
 make -C esimerkit synteesi-fir-suora-lut # resurssit ja Fmax
 PAIVITA=1 make -C esimerkit ...          # odotetut uudelleen
 ```

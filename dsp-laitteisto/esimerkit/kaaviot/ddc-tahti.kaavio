@@ -1,0 +1,30 @@
+// lahde: rtl/ddc.sv rtl/nco.sv rtl/cic.sv rtl/fir_desimoiva.sv rtl/kavenna.sv
+// vcd: --kello clk --signaalit s_valid,s_ready,sekoitettu,cic_valid,laskee,m_valid --alku 26 --jaksot 36 --hscale 0.62
+// Alasmuunninketjun kolme näytetaajuutta samassa kellossa. Näyte tulee
+// joka jaksolla, CIC antaa näytteen joka kahdeksannella ja kanavasuodin
+// joka kuudennellatoista. Signaali laskee kertoo, milloin kanavasuotimen
+// kertoja on käytössä.
+module kaavio;
+  logic clk = 1'b0, nollaus = 1'b1, s_valid = 1'b0, m_ready = 1'b1;
+  logic signed [11:0] s_data = '0;
+  wire s_ready, m_valid;
+  wire signed [15:0] m_i, m_q;
+  ddc #(.TAULUKKO("../../rtl/nco_sini.hex")) dut (
+    .taajuussana(24'h340000), .*);
+  wire sekoitettu = dut.mix_valid;
+  wire cic_valid  = dut.cic_valid;
+  wire laskee     = dut.u_kanava_i.laskee;
+  always #5 clk = ~clk;
+  initial begin
+    $dumpfile("kaavio.vcd");
+    $dumpvars(1, kaavio);
+    repeat (2) @(posedge clk);
+    nollaus <= 1'b0;
+    s_valid <= 1'b1;
+    repeat (80) begin
+      @(posedge clk);
+      if (s_ready) s_data <= s_data + 12'sd37;
+    end
+    $finish;
+  end
+endmodule

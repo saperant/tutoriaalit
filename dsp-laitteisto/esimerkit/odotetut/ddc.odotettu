@@ -1,0 +1,26 @@
+kanavasuodin: 15 kerrointa Q2.14:
+  -24 163 589 -439 -2704 108 10335 16710 ...
+  summa 32766 = 1.9999, itseisarvojen summa 45434
+  päästökaista CIC:n kanssa -0.05..+0.01 dB, estokaista enintään -65 dB
+
+taajuussuunnitelma, oskillaattori 0.2031 fs (fs1 = fs / 8):
+signaali        sekoitettuna    CIC   laskostuu  kanava  yhteensä
+kaistan reuna    +0.0156 fs   -0.7  +0.125 fs1   +0.6    +0.0 dB
+naapurikanava    +0.0549 fs   -8.7  +0.439 fs1  -69.6   -78.3 dB
+laskostuva       +0.1370 fs  -63.1  +0.096 fs1   +0.4   -62.7 dB
+peilikuva        -0.4062 fs  -62.1  -0.250 fs1   -6.6   -68.7 dB
+
+leveydet ja vahvistus:
+vaihe         sisään  sisäinen  ulos  vahvistus
+sekoitin          12        24    12   -6.0 dB (puolet summataajuudelle)
+CIC               12        21    16    0.0 dB (kasvu 512 = 2**9)
+kanavasuodin      16        36    16   +6.0 dB (kertoimien summa 2)
+
+tasot vaiheittain (dBFS):   kantoaalto  naapuri  laskostuva
+  sisääntulo                   -14.0     -8.0       -16.5
+  sekoitin                     -20.0    -14.0       -22.5
+  CIC                          -20.0    -22.7       -84.1
+  kanavasuodin                 -14.0    -80.6       -77.3
+
+kanavasuodin: 15 tuloa ulostuloa kohden, ulostulo joka 16. jakso
+kertojia: sekoitin 2 + kanavasuotimet 2 x 1 = 4 (rinnakkaisina 2 + 2 x 8 = 18)

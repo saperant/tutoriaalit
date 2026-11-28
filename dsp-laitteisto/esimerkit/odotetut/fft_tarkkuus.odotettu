@@ -1,0 +1,28 @@
+kosini lokerossa 5, amplitudi 0.9, N = 64, 16 bittiä
+(väärä lokero: virhe yli prosentin huipusta):
+  ei skaalausta               lokero 5 =  -14548, 16 bittiä, vääriä 32
+  puolitus joka vaiheessa     lokero 5 =   14746, 16 bittiä, vääriä 0
+  bitti lisää joka vaiheessa  lokero 5 =  943706, 22 bittiä, vääriä 0
+
+SQNR (dB) satunnaiselle kompleksiselle kehykselle:
+bittejä   N = 64             N = 1024
+          puolitus  kasvu    puolitus  kasvu
+      8       23.0   53.6        11.5   52.6
+     10       35.1   64.8        24.0   64.9
+     12       46.6   78.3        36.1   76.8
+     14       58.9   88.8        48.1   87.1
+     16       72.2   86.6        59.8   85.5
+     18       83.1   87.3        71.9   86.1
+     20       87.3   87.4        82.0   86.2
+
+kosini lokeroiden 5 ja 6 välissä, vuoto lokeroon 20:
+  suorakaide kiinteä  -23.9 dB, liukuluku  -23.9 dB
+  Hann       kiinteä  -75.9 dB, liukuluku  -77.7 dB
+
+rakenteet:      N  kertojia  muistia  jaksoja/kehys  näytteitä/jakso
+iteratiivinen    64        4       64           537       0.119
+liukuhihna       64       16       63            64       1.000
+iteratiivinen  1024        4     1024         12329       0.083
+liukuhihna     1024       32     1023          1024       1.000
+iteratiivinen  4096        4     4096         57393       0.071
+liukuhihna     4096       40     4095          4096       1.000

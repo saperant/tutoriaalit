@@ -3,11 +3,13 @@
 // neljännesjakson sinitaulukko lohko-RAMissa. Taajuus on
 // taajuussana / 2**PW näytetaajuudesta. Vaiheesta käytetään AW + 2
 // ylintä bittiä; loput katkaistaan. Ulostulo Q1.11, latenssi neljä
-// jaksoa. Vastapaine pysäyttää myös vaiheen.
+// jaksoa. Vastapaine pysäyttää myös vaiheen. ALKU on vaiheen arvo
+// nollauksen jälkeen: neljänneskierros tekee sinistä kosinin.
 module nco #(
   parameter int PW = 24,                     // vaiheakkumulaattori
   parameter int AW = 8,                      // taulukon osoite
   parameter int OW = 12,                     // ulostulo
+  parameter logic [PW-1:0] ALKU = '0,        // vaihe nollauksessa
   parameter     TAULUKKO = "rtl/nco_sini.hex"
 ) (
   input  logic                 clk,
@@ -37,7 +39,7 @@ module nco #(
 
   always_ff @(posedge clk)
     if (nollaus) begin
-      akku <= '0;
+      akku <= ALKU;
       v    <= '0;
     end else if (eteen) begin
       akku   <= akku + taajuussana;           // 1: vaihe

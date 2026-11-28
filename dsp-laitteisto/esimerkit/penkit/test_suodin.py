@@ -1,6 +1,6 @@
 """Suodinten cocotb-testit: sama testisarja kaikille virtaliitännän
 suotimille. Ympäristömuuttuja SUODIN valitsee bittitarkan mallin
-(fir, polyfaasi, sos tai cic); RTL:n valitsee ajaja (--top).
+(fir, polyfaasi, kanava, sos tai cic); RTL:n valitsee ajaja (--top).
 
 Jokainen testi syöttää näytteet satunnaisin tauoin ja vastapaineella
 ja vertaa ulostuloa malliin bitilleen. Taajuusvastetesti mittaa
@@ -78,6 +78,20 @@ SUOTIMET = {
         k.IIR_BITIT,
         b=_sos_ba()[0],
         a=_sos_ba()[1],
+    ),
+    "kanava": Suodin(
+        lambda x, s: desimoi(
+            x,
+            k.KANAVA,
+            k.KANAVA_DESIMOINTI,
+            k.KANAVA_MURTO,
+            k.DDC_ULOS,
+            s,
+        ),
+        k.DDC_ULOS,
+        k.DDC_ULOS,
+        desimointi=k.KANAVA_DESIMOINTI,
+        kertoimet=tuple(k.KANAVA),
     ),
     "cic": Suodin(
         lambda x, _: cic(

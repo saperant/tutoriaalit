@@ -1,6 +1,6 @@
 ---
 title: DSP-algoritmien laitteistototeutus
-subtitle: Bittitarkka malli, FIR- ja IIR-rakenteet, CORDIC, NCO, CIC ja polyfaasi RTL:nä
+subtitle: Bittitarkka malli, suotimet, CORDIC, NCO, CIC, alasmuunnin ja FFT RTL:nä
 date: Marraskuu 2026
 lang: fi
 rights: >

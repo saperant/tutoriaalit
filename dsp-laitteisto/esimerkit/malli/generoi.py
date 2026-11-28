@@ -4,7 +4,8 @@ Käyttö: python3 -m malli.generoi [--tarkista]
 
 Tuottaa tiedostot rtl/kertoimet.svh (kertoimet pakattuina vakioina),
 rtl/cordic_kulmat.svh (CORDICin kulmataulukko funktiona) ja
-rtl/nco_sini.hex ($readmemh-muotoinen sinitaulukko). Valitsimella
+rtl/nco_sini.hex ($readmemh-muotoinen sinitaulukko) ja
+rtl/fft_kertoimet.hex (FFT:n kiertokertoimet). Valitsimella
 --tarkista tiedostoja ei kirjoiteta, vaan paluuarvo on 1, jos ne
 poikkeavat generoidusta.
 Generoidut tiedostot ovat versionhallinnassa, jotta RTL:n voi lukea ja
@@ -19,12 +20,15 @@ from pathlib import Path
 
 from malli.kertoimet import (
     CORDIC_ZW,
+    FFT_KERROIN,
     FIR,
+    KANAVA,
     KERROIN_BITIT,
     NCO_BITIT,
     POLYFAASI,
     SOS,
     cordic_kulmat,
+    fft_kertoimet,
     nco_taulukko,
 )
 
@@ -63,6 +67,8 @@ def kertoimet_svh() -> str:
         "",
         *rivita("POLYFAASI_KERTOIMET", pakkaa(POLYFAASI, KERROIN_BITIT)),
         "",
+        *rivita("KANAVA_KERTOIMET", pakkaa(KANAVA, KERROIN_BITIT)),
+        "",
     ]
     for i, lohko in enumerate(SOS):
         rivit += [f"`define SOS{i}_KERTOIMET {pakkaa(lohko, 16)}"]
@@ -95,6 +101,17 @@ def sini_hex() -> str:
     return "".join(f"{v:0{leveys}x}\n" for v in nco_taulukko())
 
 
+def fft_hex() -> str:
+    """Kiertokertoimet $readmemh-muodossa: rivillä reaaliosa ylempinä
+    ja imaginaariosa alempina bitteinä."""
+    maski = (1 << FFT_KERROIN) - 1
+    leveys = (FFT_KERROIN + 3) // 4
+    return "".join(
+        f"{re & maski:0{leveys}x}{im & maski:0{leveys}x}\n"
+        for re, im in fft_kertoimet()
+    )
+
+
 def main() -> int:
     tarkista = "--tarkista" in sys.argv[1:]
     virheita = 0
@@ -102,6 +119,7 @@ def main() -> int:
         ("kertoimet.svh", kertoimet_svh()),
         ("cordic_kulmat.svh", cordic_svh()),
         ("nco_sini.hex", sini_hex()),
+        ("fft_kertoimet.hex", fft_hex()),
     ):
         polku = RTL / nimi
         if not tarkista:

@@ -15,6 +15,13 @@
   16'hfea0, 16'hfe6a, 16'hff4f, 16'hffd6 \
 }
 
+`define KANAVA_KERTOIMET { \
+  16'hffe8, 16'h00a3, 16'h024d, 16'hfe49, \
+  16'hf570, 16'h006c, 16'h285f, 16'h4146, \
+  16'h285f, 16'h006c, 16'hf570, 16'hfe49, \
+  16'h024d, 16'h00a3, 16'hffe8 \
+}
+
 `define SOS0_KERTOIMET {16'h2393, 16'ha14d, 16'h0138, 16'h0270, 16'h0138}
 `define SOS1_KERTOIMET {16'h3277, 16'h9323, 16'h0167, 16'h02cd, 16'h0167}
 
