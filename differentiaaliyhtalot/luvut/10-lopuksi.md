@@ -44,6 +44,9 @@ tässä tutoriaalissa, koska se ei kuulu Octaven peruspakettiin.
 
 ## Jatkotaidot
 
+- *Säätötekniikka* rakentaa tämän tutoriaalin siirtofunktioiden,
+  napojen ja tilaesityksen päälle: takaisinkytkentä, PID-säädin,
+  stabiilisuusvarat ja tilasäätö.
 - *Numeeriset menetelmät* analysoi ratkaisijoiden virheet,
   kertaluvut, vakausalueet ja adaptiivisen askeleen.
 - *Fysikaalinen mallinnus ja simulointi* siirtyy tavallisista
