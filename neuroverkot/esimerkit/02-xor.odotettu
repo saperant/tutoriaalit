@@ -1,0 +1,9 @@
+paras lineaarinen luokitin: osuvuus 0.75
+
+x1 x2 | h1 h2 | verkko  xor
+ 0  0 |  0  0 |      0    0
+ 0  1 |  1  0 |      1    1
+ 1  0 |  1  0 |      1    1
+ 1  1 |  2  1 |      0    0
+
+kaksi lineaarista kerrosta = yksi lineaarinen kerros: kyllä

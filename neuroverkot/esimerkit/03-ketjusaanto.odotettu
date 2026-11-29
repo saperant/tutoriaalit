@@ -1,0 +1,8 @@
+solmu     arvo  dL/d(solmu)
+z       1.0000       0.2197
+a       0.7616       0.5232
+e       0.2616       0.5232
+L       0.0684       1.0000
+
+dL/dw: takaisinlevitys 0.329589, differenssi 0.329589
+dL/db: takaisinlevitys 0.219726, differenssi 0.219726

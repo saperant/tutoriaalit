@@ -1,0 +1,13 @@
+kerroksia  rakenne          gradientti  häiriön kasvu  häviö   osuvuus
+        3  sellaisenaan          3e-01            1.0   0.57      0.88
+        3  normalisointi         8e-01            1.2   0.25      0.94
+        3  jäännöskytkentä       2e+00            0.9   0.20      0.95
+        3  molemmat              3e+00            1.0   0.13      0.96
+       30  sellaisenaan          5e-02            0.9   1.00      0.64
+       30  normalisointi         2e+00           23.4  yli 2  alle 0.2
+       30  jäännöskytkentä       1e+01            3.3   0.26      0.91
+       30  molemmat              9e+00            1.4   0.07      0.98
+
+30 kerrosta, normalisointi, askel 0.0002 ja 15 epookkia:
+  häviö alle 1.6: kyllä
+  osuvuus yli 0.5: kyllä

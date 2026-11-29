@@ -1,0 +1,13 @@
+aktivointi  varianssi    hajonta kerroksessa     gradientti: kerros 1
+                           1       10       30  suhteessa kerrokseen 30
+tanh        0.5/n         0.52  1.9e-02  1.7e-05                   3e-05
+tanh        1/n (Xavier)  0.62  2.3e-01  1.2e-01                   2e-01
+tanh        4/n           0.79  7.3e-01  7.3e-01                   8e+01
+relu        1/n           0.58  2.9e-02  3.1e-05                   4e-05
+relu        2/n (He)      0.82  9.3e-01  1.0e+00                   1e+00
+relu        4/n           1.15  3.0e+01  3.3e+04                   2e+04
+
+alustus          erilaisia piiloneuroneita  häviö
+kaikki nollia                            1  0.44
+kaikki 0.5                               1  0.33
+satunnainen                              8  0.01

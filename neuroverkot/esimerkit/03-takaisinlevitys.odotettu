@@ -1,0 +1,9 @@
+parametreja: 354
+gradientin suurin suhteellinen virhe alle 1e-6: kyllä
+
+epookki  häviö (opetus)
+      1  0.36
+     10  0.28
+     50  0.05
+    200  0.02
+osuvuus: opetus 0.99, testi 0.98

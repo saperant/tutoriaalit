@@ -1,0 +1,6 @@
+syöte:   3 1 4 1 5 2 6 7
+ennuste: 7 6 2 5 1 4 1 3
+osuvuus paikkatiedolla yli 0.99: kyllä
+paikka, jota kukin tulosteen paikka katsoo eniten: 7 6 5 4 3 2 1 0
+pienin näistä painoista yli 0.9: kyllä
+osuvuus ilman paikkatietoa alle 0.5: kyllä

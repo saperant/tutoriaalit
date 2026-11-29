@@ -1,0 +1,26 @@
+# Esimerkkien tarkistusasetukset (ruff ja mypy --strict).
+[project]
+name = "neuroverkot-esimerkit"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2.0", "scikit-learn==1.9.1", "matplotlib>=3.8",
+]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "UP", "SIM", "NPY"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+# Oma pieni verkkokirjasto (luku 4) ja kielimalli (luku 11), joita
+# myöhemmät esimerkit käyttävät.
+mypy_path = "esimerkit/04-pienverkko:esimerkit/11-kielimalli"
+
+# scikit-learn ei julkaise tyyppitietoja: sen funktiot ovat Any-tyyppisiä.
+[[tool.mypy.overrides]]
+module = ["sklearn.*"]
+ignore_missing_imports = true

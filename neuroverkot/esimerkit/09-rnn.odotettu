@@ -1,0 +1,9 @@
+gradientin normi tilan suhteen ennen opetusta (jono 30)
+malli             askel 1   askel 15   askel 30
+takaisinkytketty    4e-07      1e-04      9e-02
+portitettu (GRU)    4e-03      2e-02      8e-02
+
+osuvuus opetuksen jälkeen (arvaus 0.25)
+malli             jono 5     jono 30
+takaisinkytketty  yli 0.99   alle 0.35
+portitettu (GRU)  yli 0.99   yli 0.99

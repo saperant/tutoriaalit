@@ -1,0 +1,11 @@
+verkko                 parametreja  kertolaskuja / syöte
+softmax-regressio              650                   640
+verkko 64-32-10               2410                  2368
+konvoluutioverkko              810                  3312
+
+oma malli: kaava 15352, laskettu mallista 15352
+
+sanasto      d  lohkoja  konteksti  parametreja  muisti (4 t)  kertolaskuja
+     24     32        1         32  15.4 tuhatta        0.1 Mt  483.3 tuhatta
+  50000    768       12       1024  162.7 milj.      650.8 Mt    145.6 mrd.
+  50000   4096       48       8192    10.1 mrd.       40.4 Gt   107.2 bilj.

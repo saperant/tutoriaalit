@@ -2558,6 +2558,7 @@ laajuus = 5
 testaus = "NumPy: oma automaattinen derivointi ja pienet verkot, gradientit tarkistetaan numeerisesti"
 roadmap = []
 amk = "Syväoppiminen"
+tutoriaali = "neuroverkot"
 
 [[rooli]]
 id = "laitteistoarkkitehti"

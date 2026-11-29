@@ -1,0 +1,6 @@
+keino                   osuvuus: opetus  testi
+ei regularisointia                 1.00   0.72
+painojen vaimennus                 0.76   0.86
+dropout 0.5                        0.99   0.80
+datan lisäys                       0.76   0.83
+kaikki kolme                       0.64   0.79

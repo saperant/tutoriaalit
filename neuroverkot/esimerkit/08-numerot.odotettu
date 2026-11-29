@@ -1,0 +1,5 @@
+malli                parametreja  osuvuus (testi)  siirretty
+softmax-regressio            650             0.98       0.47
+verkko 64-32-10             2410             0.98       0.54
+konvoluutioverkko            810             0.98       0.59
+kaksi konv.kerrosta         1418             0.98       0.80

@@ -1,0 +1,21 @@
+f = 0.7616
+df/da = 0.2100, df/db = 0.8399
+solmuja graafissa: 5
+
+summa ja yleislähetys  ok
+tulo                   ok
+matriisitulo           ok
+jako ja potenssi       ok
+tanh                   ok
+sigmoidi               ok
+relu                   ok
+exp ja log             ok
+keskiarvo akselilla    ok
+poiminta               ok
+softmax                ok
+ristientropia          ok
+kerrosnormalisointi    ok
+konvoluutio            ok
+poolaus                ok
+
+häviö (opetus) 0.02, osuvuus (testi) 0.98

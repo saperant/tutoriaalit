@@ -1,0 +1,20 @@
+kuva (6 x 7)
+   0  0  0  1  1  1  1
+   0  0  0  1  1  1  1
+   0  0  0  1  1  1  1
+   0  0  0  1  1  1  1
+   0  0  0  0  0  0  0
+   0  0  0  0  0  0  0
+piirrekartta (4 x 5)
+   0  3  3  0  0
+   0  3  3  0  0
+   0  2  2  0  0
+   0  1  1  0  0
+poolattu (2 x 2)
+   3  3
+   2  2
+kuvan siirto siirtää piirrekarttaa saman verran: kyllä
+
+parametreja 8 x 8 -kuvalle, 8 piirrettä:
+  täysin kytketty kerros (64 -> 8 x 6 x 6): 18720
+  konvoluutiokerros (8 suodinta, 3 x 3):   80
