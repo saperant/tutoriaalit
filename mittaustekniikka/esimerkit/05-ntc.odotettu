@@ -1,0 +1,9 @@
+ t [°C]   R [ohm]   herkkyys
+      0     33621     -5.3 %/°C
+     25     10000     -4.4 %/°C
+     50      3588     -3.8 %/°C
+    100       698     -2.8 %/°C
+ sarjavastus  epälineaarisuus  herkkyys 25 °C
+    1000 ohm           11.8 %        0.37 %/°C
+   10000 ohm            3.9 %        1.11 %/°C
+  100000 ohm           19.0 %        0.37 %/°C

@@ -1,0 +1,8 @@
+suora: jäännösten keskihajonta 22.0 mbar
+   5.0 bar: virhe  -22.1 mbar, sovitteen u  5.2 mbar
+  10.0 bar: virhe  +26.6 mbar, sovitteen u  9.2 mbar
+  12.0 bar: virhe  +73.6 mbar, sovitteen u 11.9 mbar  (alueen ulkopuolella)
+toisen asteen polynomi: jäännösten keskihajonta 6.9 mbar
+   5.0 bar: virhe   +1.1 mbar, sovitteen u  2.5 mbar
+  10.0 bar: virhe   +0.1 mbar, sovitteen u  3.6 mbar
+  12.0 bar: virhe   -1.7 mbar, sovitteen u  7.3 mbar  (alueen ulkopuolella)

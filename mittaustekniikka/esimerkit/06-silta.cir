@@ -1,0 +1,17 @@
+* Neljännessilta: venymäliuska Rg ja kolme kiinteää 350 ohmin vastusta.
+* Liuskan resistanssia kasvatetaan silmukassa ja sillan lähtö tulostetaan.
+Vex ex 0 DC 5
+R1 ex a 350
+Rg a 0 350
+R2 ex b 350
+R3 b 0 350
+.control
+foreach lisa 0 0.07 0.35 0.7 3.5 35
+  let uusi = 350 + $lisa
+  alter Rg = $&uusi
+  op
+  let ulos = v(a) - v(b)
+  print ulos
+end
+.endc
+.end

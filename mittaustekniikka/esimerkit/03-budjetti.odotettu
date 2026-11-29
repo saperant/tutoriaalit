@@ -1,0 +1,9 @@
+  suure                        u(x)      c*u [°C]   osuus
+  jännite U [V]            3.89e-06        0.0104    0.1%
+  mittarin virhe g         0.000115        0.0486    2.8%
+  virta I [A]              2.89e-07        0.1216   17.4%
+  anturin poikkeama [°C]       0.26        0.2598   79.4%
+  itselämpö [°C]             0.0173        0.0173    0.4%
+  yhdistetty u_c                           0.2917
+tulos: t = (150.00 ± 0.58) °C, k = 2
+teholliset vapausasteet: 1.2e+07

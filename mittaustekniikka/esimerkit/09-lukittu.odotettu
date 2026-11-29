@@ -1,0 +1,6 @@
+signaali 1,000 mV; tehollisarvo ilman lukitusta 40.8 mV
+ integrointi   amplitudi    vaihe   odotettu hajonta
+       0.1 s    0.795 mV     1.83           0.632 mV
+       1.0 s    1.182 mV     0.93           0.200 mV
+      10.0 s    0.919 mV     0.68           0.063 mV
+     100.0 s    0.987 mV     0.61           0.020 mV

@@ -1,0 +1,4 @@
+summa R1 + R2 [ohm]: 14700
+  riippumattomina 11.1, yhteinen k 14.7, Monte Carlo 14.8
+suhde R2 / (R1 + R2): 0.319728
+  riippumattomina 0.000309, yhteinen k 3.08e-05, Monte Carlo 3.07e-05

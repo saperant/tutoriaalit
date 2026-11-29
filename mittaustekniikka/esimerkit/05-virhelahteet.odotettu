@@ -1,0 +1,11 @@
+  virta      teho  lämpenemä    kohina
+  0.1 mA  0.001 mW   0.000 °C  0.053 °C
+  1.0 mA  0.139 mW   0.028 °C  0.005 °C
+  5.0 mA  3.463 mW   0.693 °C  0.001 °C
+ 10.0 mA 13.851 mW   2.770 °C  0.001 °C
+       lähde     mittari     virhe
+    0.1 kohm   10.0 Mohm  -0.001 %
+   10.0 kohm   10.0 Mohm  -0.100 %
+ 1000.0 kohm   10.0 Mohm  -9.091 %
+   10.0 kohm    0.1 Mohm  -9.091 %
+50 %:n kohdalla noustessa 49.80 %, laskiessa 50.20 %, ero 0.40 %

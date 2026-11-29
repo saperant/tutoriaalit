@@ -1157,11 +1157,14 @@ aiheet = [
   "kalibrointi ja linearisointi",
   "häiriöt, maadoitus ja suojaus",
   "datankeruu ja tulosten esittäminen",
+  "dynaaminen mittaus sekä ajan ja taajuuden mittaus",
+  "mittalaitteiden erittelyjen lukeminen",
 ]
 laajuus = 5
 testaus = "Python ja NumPy, ngspice mittausketjuille, epävarmuuslaskelmat verrataan Monte Carlo -simulointiin"
 roadmap = []
 amk = "Mittaustekniikka"
+tutoriaali = "mittaustekniikka"
 
 [[taito]]
 id = "saatotekniikka"

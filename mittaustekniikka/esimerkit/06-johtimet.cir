@@ -1,0 +1,35 @@
+* Pt100 lämpötilassa 100 °C (138,5055 ohm) kolmella kytkennällä.
+* Johtimien resistanssi on 0,5 ohm; kolmijohdinkytkennässä paluujohdin
+* poikkeaa menojohtimesta 0,02 ohm. Mittausvirta 1 mA.
+
+* Kaksijohdin: jännite mitataan virtalähteen navoista.
+I2 0 s2 DC 1m
+Ra2 s2 p2 0.5
+Rpt2 p2 n2 138.5055
+Rb2 n2 0 0.5
+
+* Kolmijohdin: kolmas johdin (Rc3) tuo anturin navan jännitteen
+* mittarille lähes virrattomana.
+I3 0 s3 DC 1m
+Ra3 s3 p3 0.5
+Rpt3 p3 n3 138.5055
+Rb3 n3 0 0.52
+Rc3 p3 m3 0.5
+Rm3 m3 0 10Meg
+
+* Nelijohdin: virta ja jännite omissa johdinpareissaan.
+I4 0 s4 DC 1m
+Ra4 s4 p4 0.5
+Rpt4 p4 n4 138.5055
+Rb4 n4 0 0.5
+Rc4 p4 ma 0.5
+Rd4 n4 mb 0.5
+Rm4 ma mb 10Meg
+
+.control
+op
+print v(s2) v(s3) v(m3)
+let nelja = v(ma) - v(mb)
+print nelja
+.endc
+.end

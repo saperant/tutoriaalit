@@ -1,0 +1,5 @@
+kytkentä                 A_ero     A_yht     CMRR   1 V hurina näkyy kuin
+sovitetut vastukset     10.000   0.00000  > 120 dB             0.00 mV ero
+R4 +1 %                 10.009   0.00901     61 dB             0.90 mV ero
+lähteessä 100 ohm        9.910   0.00900     61 dB             0.91 mV ero
+nyrkkisääntö (1 + G) / toleranssi: 61 dB

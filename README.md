@@ -151,6 +151,7 @@ ne taitopuukartan sivustolla. Paikallisesti PDF rakennetaan komennolla
 | Pelifysiikka | [`pelifysiikka/`](pelifysiikka/) | [pelifysiikka.pdf](https://saperant.github.io/tutoriaalit/materiaalit/pelifysiikka.pdf) |
 | Virtauslaskenta | [`virtauslaskenta/`](virtauslaskenta/) | [virtauslaskenta.pdf](https://saperant.github.io/tutoriaalit/materiaalit/virtauslaskenta.pdf) |
 | Koneoppiminen | [`koneoppiminen/`](koneoppiminen/) | [koneoppiminen.pdf](https://saperant.github.io/tutoriaalit/materiaalit/koneoppiminen.pdf) |
+| Mittaustekniikka | [`mittaustekniikka/`](mittaustekniikka/) | [mittaustekniikka.pdf](https://saperant.github.io/tutoriaalit/materiaalit/mittaustekniikka.pdf) |
 | Opintopolut (taitopuu) | [`opintopolut/`](opintopolut/) | [opintopolut.pdf](https://saperant.github.io/tutoriaalit/materiaalit/opintopolut.pdf) |
 
 ## Periaatteet

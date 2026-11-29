@@ -1,0 +1,12 @@
+neljännessilta, simuloitu ja laskettu:
+  dR 0.07 ohm  simuloitu     250 uV   laskettu     250 uV   ok
+  dR 0.35 ohm  simuloitu    1.25 mV   laskettu    1.25 mV   ok
+  dR 0.7 ohm   simuloitu    2.50 mV   laskettu    2.50 mV   ok
+  dR 3.5 ohm   simuloitu    12.4 mV   laskettu    12.4 mV   ok
+  dR 35 ohm    simuloitu     119 mV   laskettu     119 mV   ok
+    dR/R   neljännes  lin. likiarvo   virhe     puoli      koko
+  0.02 %    0.250 mV       0.250 mV   0.01%   0.50 mV   1.00 mV
+  0.10 %    1.249 mV       1.250 mV   0.05%   2.50 mV   5.00 mV
+  0.20 %    2.498 mV       2.500 mV   0.10%   5.00 mV  10.00 mV
+  1.00 %   12.438 mV      12.500 mV   0.50%  25.00 mV  50.00 mV
+ 10.00 %  119.048 mV     125.000 mV   5.00% 250.00 mV 500.00 mV

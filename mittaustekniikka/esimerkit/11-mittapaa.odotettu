@@ -1,0 +1,15 @@
+kanttiaallon reuna 10:1-mittapäällä (tulo 1 V):
+  C1 8 pF      simuloitu    68.4 mV   laskettu    67.8 mV   ok
+    reunan jälkeen 68 mV, lopuksi 100 mV: alikompensoitu
+  C1 12.22 pF  simuloitu     100 mV   laskettu     100 mV   ok
+    reunan jälkeen 100 mV, lopuksi 100 mV: oikein
+  C1 16 pF     simuloitu     127 mV   laskettu     127 mV   ok
+    reunan jälkeen 127 mV, lopuksi 100 mV: ylikompensoitu
+mittapään kuorma 10 kohm:n lähteelle:
+    1:1: 1 Mohm ja 110.0 pF, kaista    145 kHz, nousuaika  2.42 us
+   10:1: 10 Mohm ja  11.0 pF, kaista   1447 kHz, nousuaika  0.24 us
+näytetty nousuaika 100 MHz:n oskilloskoopilla (oma 3,5 ns):
+  signaali   1.0 ns -> näyttö   3.6 ns (+264 %)
+  signaali   3.5 ns -> näyttö   4.9 ns (+41 %)
+  signaali  10.0 ns -> näyttö  10.6 ns (+6 %)
+  signaali  35.0 ns -> näyttö  35.2 ns (+0 %)

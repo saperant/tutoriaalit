@@ -1,0 +1,9 @@
+kapasitiivinen kytkeytyminen, 230 V ja 10 pF:
+  Rs 100 ohm   simuloitu    72.3 uV   laskettu    72.3 uV   ok
+  Rs 10.0 kohm simuloitu    7.22 mV   laskettu    7.22 mV   ok
+  Rs 1.00 Mohm simuloitu     657 mV   laskettu     657 mV   ok
+  Rs 100 Mohm  simuloitu     6.27 V   laskettu     6.27 V   ok
+suojatulla kaapelilla, Rs 1 Mohm: 6.57 mV
+induktiivinen kytkeytyminen, 10 A:n virta 10 cm:n päässä:
+  johtimet 1 cm erillään, 1 m    62.8 uV
+  kierretty pari, jäännös 1 %    628 nV

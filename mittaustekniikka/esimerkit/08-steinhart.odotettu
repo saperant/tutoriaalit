@@ -1,0 +1,5 @@
+R(25 °C) = 10000 ohm
+beeta-malli pisteistä 25 ja 85 °C: B = 4222 K
+  virhe 0...100 °C: -0.17 ... +0.48 °C
+Steinhart–Hart pisteistä 0, 50 ja 100 °C: a = 1.2221e-03, b = 2.2725e-04, c = 4.994e-08
+  virhe 0...100 °C: -0.015 ... +0.013 °C

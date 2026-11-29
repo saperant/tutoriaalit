@@ -1,0 +1,9 @@
+Pt100  -50.0 °C:  80.306 ohm ->  -50.00 °C
+Pt100    0.0 °C: 100.000 ohm ->    0.00 °C
+Pt100  100.0 °C: 138.505 ohm ->  100.00 °C
+Pt100  200.0 °C: 175.856 ohm ->  200.00 °C
+NTC      0.0 °C:   33621 ohm ->    0.00 °C
+NTC     25.0 °C:   10000 ohm ->   25.00 °C
+NTC     85.0 °C:    1087 ohm ->   85.00 °C
+termopari 300 °C, kylmäliitos 25 °C: 11.28 mV -> 300.0 °C
+liuska 1000 ustr: dR/R = 2000 ppm, 350 ohm muuttuu 0.70 ohm

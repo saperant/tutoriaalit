@@ -1,0 +1,11 @@
+NTC ja jännitteenjako, lineaarinen interpolointi:
+    5 pistettä: suurin virhe  7.860 °C
+    9 pistettä: suurin virhe  3.554 °C
+   17 pistettä: suurin virhe  1.348 °C
+   33 pistettä: suurin virhe  0.439 °C
+   65 pistettä: suurin virhe  0.128 °C
+Pt100, taulukko resistanssista lämpötilaan:
+  askel   100 °C: suurin virhe  0.419 °C
+  askel    50 °C: suurin virhe  0.104 °C
+  askel    10 °C: suurin virhe  0.004 °C
+  käänteiskaava: suurin virhe alle 1e-9 °C

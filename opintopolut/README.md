@@ -100,7 +100,7 @@ flowchart LR
     dsp["✓ Digitaalinen signaalinkäsittely"]
     tiedonsiirto["✓ Digitaalinen tiedonsiirto"]
     sdr["✓ Ohjelmistoradio"]
-    mittaustekniikka["Mittaustekniikka"]
+    mittaustekniikka["✓ Mittaustekniikka"]
     saatotekniikka["Säätötekniikka"]
   end
   subgraph sulautetut["Sulautetut järjestelmät"]
@@ -449,7 +449,7 @@ flowchart LR
 
 | Taito | op | Edellyttää | Tila |
 |-------|---:|------------|------|
-| Mittaustekniikka | 5 | Elektroniikan perusteet ja SPICE, Todennäköisyys ja tilastot | suunniteltu |
+| Mittaustekniikka | 5 | Elektroniikan perusteet ja SPICE, Todennäköisyys ja tilastot | [valmis](../mittaustekniikka/) |
 | Signaalit ja järjestelmät | 5 | Kompleksiluvut ja Fourier-analyysi, Python työkaluohjelmointiin | [valmis](../signaalit-ja-jarjestelmat/) |
 | Digitaalinen signaalinkäsittely | 5 | C-kieli, Signaalit ja järjestelmät | [valmis](../dsp/) |
 | Säätötekniikka | 5 | Differentiaaliyhtälöt ja Laplace-muunnos, Signaalit ja järjestelmät | suunniteltu |

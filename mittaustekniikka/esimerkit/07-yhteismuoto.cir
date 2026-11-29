@@ -1,0 +1,40 @@
+* Erovahvistin (vahvistus 10) kolmena kappaleena: vastukset tasan,
+* yksi vastus 1 % pielessä ja lähteen toisessa johtimessa 100 ohm.
+* Operaatiovahvistin on ihanteellinen (jänniteohjattu lähde).
+Vcm cm 0 DC 0
+Vd p cm DC 0
+Vn n cm DC 0
+
+* 1: sovitetut vastukset
+R1a n m1 10k
+R2a m1 u1 100k
+R3a p q1 10k
+R4a q1 0 100k
+E1 u1 0 q1 m1 1e6
+
+* 2: R4 on 1 % liian suuri
+R1b n m2 10k
+R2b m2 u2 100k
+R3b p q2 10k
+R4b q2 0 101k
+E2 u2 0 q2 m2 1e6
+
+* 3: sovitetut vastukset, mutta n-johtimessa 100 ohmin lähderesistanssi
+Rs n s3 100
+R1c s3 m3 10k
+R2c m3 u3 100k
+R3c p q3 10k
+R4c q3 0 100k
+E3 u3 0 q3 m3 1e6
+
+.control
+* Ensin eromuotoinen 10 mV, sitten yhteismuotoinen 1 V.
+alter Vd dc = 10m
+op
+print v(u1) v(u2) v(u3)
+alter Vd dc = 0
+alter Vcm dc = 1
+op
+print v(u1) v(u2) v(u3)
+.endc
+.end

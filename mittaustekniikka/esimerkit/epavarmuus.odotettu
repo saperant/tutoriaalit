@@ -1,0 +1,6 @@
+  suure                        u(x)     c*u [ohm]   osuus
+  jännite U [V]               0.004        0.3992   17.6%
+  virta I [A]              1.73e-05        0.8646   82.4%
+  yhdistetty u_c                           0.9523
+tulos: (500.2 ± 1.9) ohm (k = 2)
+Monte Carlo: keskiarvo 500.20, hajonta 0.95

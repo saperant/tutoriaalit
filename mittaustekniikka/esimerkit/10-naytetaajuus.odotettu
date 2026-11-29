@@ -1,0 +1,7 @@
+                               keskiarvon   vaihtelun  vaihtelun
+                                    virhe   amplitudi    taajuus
+  verkko 50,00 Hz               +12.88 mV     0.00 mV    0.00 Hz
+  verkko 50,05 Hz                +0.00 mV    20.00 mV    0.05 Hz
+  50,05 Hz, RC-suodin 1,6 Hz     +0.00 mV     0.64 mV    0.05 Hz
+  50,05 Hz, integrointi 20 ms    +0.00 mV     0.02 mV    0.05 Hz
+  50,05 Hz, molemmat             +0.00 mV     0.00 mV    0.00 Hz

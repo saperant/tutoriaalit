@@ -1,0 +1,24 @@
+datalehtien arvoilla:
+  suure                        u(x)       c*u [g]   osuus
+  anturin herkkyys          0.00144        7.2169   19.5%
+  vahvistus                 0.00289       14.4338   78.1%
+  herkkyyden ryömintä      0.000115        0.5774    0.1%
+  epälineaarisuus          0.000173        1.7321    1.1%
+  nollan ryömintä          0.000173        1.7321    1.1%
+  kohina                      5e-06        0.0500    0.0%
+  kalibrointipunnus               0        0.0000    0.0%
+  yhdistetty u_c                          16.3326
+  tulos: m = (5000 ± 33) g, k = 2
+
+kalibroituna:
+  suure                        u(x)       c*u [g]   osuus
+  anturin herkkyys                0        0.0000    0.0%
+  vahvistus                       0        0.0000    0.0%
+  herkkyyden ryömintä      0.000115        0.5774    5.2%
+  epälineaarisuus          0.000173        1.7321   47.2%
+  nollan ryömintä          0.000173        1.7321   47.2%
+  kohina                      5e-06        0.0500    0.0%
+  kalibrointipunnus        2.89e-05        0.1443    0.3%
+  yhdistetty u_c                           2.5212
+  tulos: m = (5000.0 ± 5.0) g, k = 2
+

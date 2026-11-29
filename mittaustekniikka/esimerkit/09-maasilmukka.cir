@@ -1,0 +1,37 @@
+* Maasilmukka: anturi on maadoitettu omassa päässään (ga, gb) ja
+* mittalaite omassaan (0). Maiden välillä on häiriöjännite Vg, jonka
+* sisäinen resistanssi on 1 ohm. Anturin signaali 10 mV tuodaan
+* kaapelilla, jonka johtimet ovat 0,5 ohm.
+Vg g 0 DC 0
+Rga g ga 1
+Rgb g gb 1
+
+* a) Yksipäinen mittaus, paluujohdin yhdistää maat: silmukka sulkeutuu.
+Vsa sa ga DC 0
+Rwa sa ina 0.5
+Rra ga 0 0.5
+Rina ina 0 1Meg
+
+* b) Sama, mutta mittaus tehdään erovahvistimella (vahvistus 1, vastusten
+*    sovitus 0,1 %); paluujohdin ei ole enää maiden välissä.
+Vsb sb gb DC 0
+Rwb sb pb 0.5
+Rrb gb nb 0.5
+R1b nb mb 100k
+R2b mb ub 100k
+R3b pb qb 100k
+R4b qb 0 100.1k
+Eb ub 0 qb mb 1e6
+
+.control
+alter Vsa dc = 10m
+alter Vsb dc = 10m
+op
+print v(ina) v(ub)
+alter Vsa dc = 0
+alter Vsb dc = 0
+alter Vg dc = 100m
+op
+print v(ina) v(ub)
+.endc
+.end

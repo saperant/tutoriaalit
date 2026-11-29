@@ -1,0 +1,6 @@
+    paine   ei kalibrointia   yksi piste   kaksi pistettä
+  0.0 bar        +0.100 bar   +0.000 bar       +0.000 bar
+  2.5 bar        +0.100 bar   +0.000 bar       -0.037 bar
+  5.0 bar        +0.125 bar   +0.025 bar       -0.049 bar
+  7.5 bar        +0.175 bar   +0.075 bar       -0.037 bar
+ 10.0 bar        +0.250 bar   +0.150 bar       +0.000 bar

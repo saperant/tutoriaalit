@@ -1,0 +1,18 @@
+* 10:1-mittapää: 9 Mohm ja kompensointikondensaattori C1 sarjassa,
+* oskilloskoopin tulo 1 Mohm ja kaapelin kanssa 110 pF. Tulossa on
+* 1 kHz:n kanttiaalto 0–1 V.
+Vs s 0 PULSE(0 1 0 10n 10n 0.5m 1m)
+R1 s o 9Meg
+C1 s o 12.22p
+R2 o 0 1Meg
+C2 o 0 110p
+.control
+foreach c 8p 12.22p 16p
+  alter C1 = $c
+  tran 1u 0.5m
+  meas tran heti find v(o) at=2u
+  meas tran lopuksi find v(o) at=0.49m
+  wrdata aalto{$c}.dat v(o)
+end
+.endc
+.end

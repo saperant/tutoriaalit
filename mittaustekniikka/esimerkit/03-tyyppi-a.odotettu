@@ -1,0 +1,9 @@
+lukemia 20
+keskiarvo        157.3357 mV
+keskihajonta s   17.4 uV
+u(keskiarvo)     3.9 uV  (s / sqrt(n))
+n =   3: kattavuuskerroin 95 %:lle 4.30
+n =   5: kattavuuskerroin 95 %:lle 2.78
+n =  10: kattavuuskerroin 95 %:lle 2.26
+n =  20: kattavuuskerroin 95 %:lle 2.09
+n = 100: kattavuuskerroin 95 %:lle 1.98

@@ -1,0 +1,14 @@
+askel 20 -> 100 °C, asettuminen:
+   63.2 % muutoksesta:   5.0 s = 1.0 tau, jäljellä 29.44 °C
+   90.0 % muutoksesta:  11.5 s = 2.3 tau, jäljellä  8.00 °C
+   99.0 % muutoksesta:  23.0 s = 4.6 tau, jäljellä  0.80 °C
+   99.9 % muutoksesta:  34.5 s = 6.9 tau, jäljellä  0.08 °C
+ramppi 0,5 °C/s: anturi jää jälkeen 2.53 °C (tau * nopeus = 2.50 °C)
+kaistanleveys 1 / (2 pi tau) = 0.032 Hz
+   jakso   amplitudi    viive
+ 300.0 s      99.5 %    5.0 s
+  60.0 s      88.6 %    4.6 s
+  31.4 s      70.7 %    3.9 s
+  10.0 s      30.3 %    2.0 s
+   2.0 s       6.4 %    0.5 s
+askelvasteesta sovitettu aikavakio: 5.01 s

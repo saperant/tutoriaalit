@@ -1,0 +1,23 @@
+* Kapasitiivinen kytkeytyminen: verkkojohdin (230 V, 50 Hz) kytkeytyy
+* hajakapasitanssin Ck kautta signaalijohtimeen, jonka impedanssi
+* maahan on Rs. Mittarin tulo on 10 Mohm ja 100 pF.
+Vverkko v 0 AC 230
+Ck v s 10p
+Rs s 0 100
+Rin s 0 10Meg
+Cin s 0 100p
+.control
+foreach r 100 10k 1Meg 100Meg
+  alter Rs = $r
+  ac lin 1 50 50
+  let hurina = vm(s)
+  print hurina
+end
+* Suojattu kaapeli: vaippa maadoittaa kentän, jäljelle jää 0,1 pF.
+alter Ck = 0.1p
+alter Rs = 1Meg
+ac lin 1 50 50
+let suojattu = vm(s)
+print suojattu
+.endc
+.end

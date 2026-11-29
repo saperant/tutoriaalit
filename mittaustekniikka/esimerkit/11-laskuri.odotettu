@@ -1,0 +1,12 @@
+portti  0.1 s: lukemat 1230.0 tai 1240.0 Hz, erottelu 10 Hz
+portti  1.0 s: lukemat 1234.0 tai 1235.0 Hz, erottelu 1 Hz
+portti 10.0 s: lukemat 1234.5 tai 1234.6 Hz, erottelu 0.1 Hz
+      taajuus    suora, 1 s   käänteinen, 1 s
+    10.470 Hz   50620.8 ppm         0.065 ppm
+  1234.567 Hz     459.3 ppm         0.070 ppm
+999983.400 Hz       0.6 ppm         0.100 ppm
+käänteisen laskennan raja 1 / (kello * portti) = 0.1 ppm
+aikakannan virhe siirtyy tulokseen sellaisenaan:
+  tavallinen kide               20 ppm -> 10 MHz:n mittauksessa 200 Hz
+  lämpökompensoitu (TCXO)        1 ppm -> 10 MHz:n mittauksessa 10 Hz
+  uunikide (OCXO)             0.01 ppm -> 10 MHz:n mittauksessa 0.1 Hz
