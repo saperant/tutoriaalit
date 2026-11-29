@@ -1,0 +1,31 @@
+politiikkaiteraatio: 5 parannuskierrosta
+arvoiteraatio:       46 päivityskierrosta
+sama politiikka: True, arvojen suurin ero 5.8e-11
+
+askelpalkkio -0.01: alkuruudun arvo 0.88
+> > > > > > +
+^ # # ^ # < -
+^ > > ^ # v v
+^ # ^ ^ < < <
+
+askelpalkkio -0.04: alkuruudun arvo 0.55
+> > > > > > +
+^ # # ^ # ^ -
+^ > > ^ # ^ v
+^ # ^ ^ < < <
+
+askelpalkkio -0.3: alkuruudun arvo -2.20
+> > > > > > +
+^ # # ^ # ^ -
+^ > > ^ # ^ <
+^ # > ^ > ^ ^
+
+askelpalkkio -2.0: alkuruudun arvo -20.09
+> > > > > > +
+^ # # ^ # > -
+^ > > ^ # ^ ^
+^ # > > > ^ ^
+
+liukkaus 0.0: alkuruudun arvo 0.680, kuilun vieressä pohjoinen
+liukkaus 0.2: alkuruudun arvo 0.550, kuilun vieressä pohjoinen
+liukkaus 0.5: alkuruudun arvo 0.091, kuilun vieressä länsi

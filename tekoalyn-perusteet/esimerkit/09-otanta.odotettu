@@ -1,0 +1,12 @@
+tarkka P(levyvika | hälytys, lokivirhe) = 0.8280
+ näytteitä   hylkäys  kelpasi  painotettu
+       100    1.0000        2      0.8139
+      1000    0.8571       14      0.8190
+     10000    0.8658      149      0.8508
+    100000    0.8378     1455      0.8264
+
+keskimääräinen virhe 40 toistossa
+ näytteitä   hylkäys  painotettu
+       100    0.2958      0.2115
+      1000    0.0753      0.0339
+     10000    0.0241      0.0090

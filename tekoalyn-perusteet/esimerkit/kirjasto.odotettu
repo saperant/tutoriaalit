@@ -1,0 +1,6 @@
+haku:     A* ratkaisi kahdeksan palan pelin siirroin 24
+pelit:    ristinollan arvo +0, UCT avaa ruutuun 4
+csp:      kartta värittyi 4 värillä
+logiikka: märkä seuraa kannasta: True
+bayes:    P(levyvika | hälytys) = 0.145
+mdp:      alkuruudun arvo 0.884

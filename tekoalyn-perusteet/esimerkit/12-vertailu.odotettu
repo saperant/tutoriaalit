@@ -1,0 +1,9 @@
+  n  peruutus  FC + MRV  paikallinen   lausekkeita      DPLL
+  3        18         5     ei löydä            31 ei ratkea
+  4        26         8           23            80   ratkeaa
+  6       171        27           69           296   ratkeaa
+  8       876        75           17           736   ratkeaa
+ 10       975        35          147          1480   ratkeaa
+
+n = 20: FC + MRV 145 sijoitusta, paikallinen haku 28 askelta
+n = 40: FC + MRV 123 sijoitusta, paikallinen haku 92 askelta

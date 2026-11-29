@@ -1,0 +1,29 @@
+digraph {
+  nodesep=0.25; ranksep=0.5;
+  node [shape=box, width=0.5, height=0.35];
+  l00 [label="5"];
+  min0 -> l00;
+  l01 [label="8"];
+  min0 -> l01;
+  l02 [label="6"];
+  min0 -> l02;
+  min0 [label="MIN = 5", shape=invtriangle, width=0.9, height=0.6];
+  max -> min0;
+  l10 [label="3"];
+  min1 -> l10;
+  l11 [label="9", style="dashed", fontcolor="#8A9499", color="#8A9499"];
+  min1 -> l11 [style=dashed, color="#8A9499"];
+  l12 [label="7", style="dashed", fontcolor="#8A9499", color="#8A9499"];
+  min1 -> l12 [style=dashed, color="#8A9499"];
+  min1 [label="MIN ≤ 3", shape=invtriangle, width=0.9, height=0.6];
+  max -> min1;
+  l20 [label="6"];
+  min2 -> l20;
+  l21 [label="4"];
+  min2 -> l21;
+  l22 [label="2", style="dashed", fontcolor="#8A9499", color="#8A9499"];
+  min2 -> l22 [style=dashed, color="#8A9499"];
+  min2 [label="MIN ≤ 4", shape=invtriangle, width=0.9, height=0.6];
+  max -> min2;
+  max [label="MAX = 5", shape=triangle, width=0.9, height=0.6];
+}

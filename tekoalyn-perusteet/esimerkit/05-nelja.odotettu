@@ -1,0 +1,9 @@
+syvyys  minimax  huonoin ensin  vasemmalta  lupaavin ensin
+     2       31             15          15              15
+     4      781            193          96              93
+     6    19401           3064        1431             973
+     8   459009          23699       11674            6178
+syvyys  voitot  tasapelit  tappiot  (60 peliä satunnaista vastaan)
+     1      49          6        5
+     2      55          4        1
+     4      57          2        1

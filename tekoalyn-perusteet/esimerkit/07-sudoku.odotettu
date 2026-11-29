@@ -1,0 +1,19 @@
+AC-3: arvoja 473 -> 81, yksiarvoisia ruutuja 81/81
+haku                          sijoituksia  peruutuksia  tarkistuksia
+peruutus                            96733        23890        587824
++ eteenpäin tarkistus                 879          480         31254
++ pienin arvoalue (MRV)                81            0          3935
++ kaarikonsistenssi (MAC)              81            0         51654
+2 8 3 5 7 9 4 6 1
+9 5 4 1 8 6 3 2 7
+1 7 6 3 4 2 8 5 9
+5 9 8 2 3 7 6 1 4
+6 4 1 9 5 8 2 7 3
+3 2 7 6 1 4 5 9 8
+4 6 5 8 9 1 7 3 2
+8 3 9 7 2 5 1 4 6
+7 1 2 4 6 3 9 8 5
+vaikeampi tehtävä, AC-3: yksiarvoisia ruutuja 27/81
+eteenpäin tarkistus + MRV             138           46          6154
+MAC + MRV                              99            7        124022
+MAC + MRV + LCV                        93            5        119926

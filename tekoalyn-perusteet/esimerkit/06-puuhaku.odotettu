@@ -1,0 +1,13 @@
+kierroksia  käynnit sarakkeittain          sarakkeen 2 osuus
+        20      5     3     3     5     4       15%
+       100     18    16    35    20    11       35%
+      1000    106    96   617   100    81       62%
+      5000    226   200  4211   199   164       84%
+puuhaku vastaan satunnainen pelaaja, 40 peliä:
+     10 kierrosta:  32 voittoa   3 tasan   5 tappiota
+     50 kierrosta:  38 voittoa   2 tasan   0 tappiota
+    200 kierrosta:  40 voittoa   0 tasan   0 tappiota
+tutkimisvakion vaikutus (100 kierrosta, vastassa c = 1,4), 60 peliä:
+  c = 0.0:   9 voittoa  15 tasan  36 tappiota
+  c = 1.4:  18 voittoa  21 tasan  21 tappiota
+  c = 5.0:  10 voittoa  22 tasan  28 tappiota

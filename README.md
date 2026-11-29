@@ -152,6 +152,7 @@ ne taitopuukartan sivustolla. Paikallisesti PDF rakennetaan komennolla
 | Virtauslaskenta | [`virtauslaskenta/`](virtauslaskenta/) | [virtauslaskenta.pdf](https://saperant.github.io/tutoriaalit/materiaalit/virtauslaskenta.pdf) |
 | Koneoppiminen | [`koneoppiminen/`](koneoppiminen/) | [koneoppiminen.pdf](https://saperant.github.io/tutoriaalit/materiaalit/koneoppiminen.pdf) |
 | Mittaustekniikka | [`mittaustekniikka/`](mittaustekniikka/) | [mittaustekniikka.pdf](https://saperant.github.io/tutoriaalit/materiaalit/mittaustekniikka.pdf) |
+| Tekoälyn perusteet: haku, päättely ja päätöksenteko | [`tekoalyn-perusteet/`](tekoalyn-perusteet/) | [tekoalyn-perusteet.pdf](https://saperant.github.io/tutoriaalit/materiaalit/tekoalyn-perusteet.pdf) |
 | Opintopolut (taitopuu) | [`opintopolut/`](opintopolut/) | [opintopolut.pdf](https://saperant.github.io/tutoriaalit/materiaalit/opintopolut.pdf) |
 
 ## Periaatteet

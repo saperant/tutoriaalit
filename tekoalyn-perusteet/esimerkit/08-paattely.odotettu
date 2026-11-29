@@ -1,0 +1,14 @@
+virta            havainto
+kaapeli          havainto
+dhcp_vastaa      havainto
+reititin_vastaa  havainto
+linkki           koska kaapeli ja virta
+ip_osoite        koska dhcp_vastaa ja linkki
+yhdyskaytava     koska ip_osoite ja reititin_vastaa
+verkko toimii: False
+tietämyskannassa 8 lauseketta
+ruutu a: varmasti miina
+ruutu b: varmasti turvallinen
+ruutu c: varmasti miina
+vain vasen numero: ei voi päätellä
+ristiriitainen kanta: True

@@ -1,0 +1,17 @@
+syvyys   h=0    h1     h2   (laajennetut solmut)
+     8    261     10      9
+    14   5684    347    158
+    20  42198   3287    464
+    24 139316  17129    907
+tiloja 181440
+h1 (väärät palat): yliarvioi 0 tilassa, johdonmukaisuusrikkeitä 0
+h2 (Manhattan): yliarvioi 0 tilassa, johdonmukaisuusrikkeitä 0
+2 x h2: yliarvioi 157176 tilassa, johdonmukaisuusrikkeitä 241920
+paino  hinta  laajennettu
+  1.0     24          907
+  1.5     26          326
+  2.0     26           96
+  5.0     26           70
+haku   hinta  laajennettu  muistissa
+A*        24          907       1404
+IDA*      24         1326         25

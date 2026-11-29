@@ -2503,7 +2503,7 @@ kuvaus = "Klassiset tekoälymenetelmät: ongelman esittäminen hakuna, päättel
 edellyttaa = ["algoritmit", "todennakoisyys"]
 aiheet = [
   "ongelman esittäminen: tilat, toiminnot ja tavoitteet",
-  "tilahaku ja heuristiikat",
+  "tilahaku, heuristiikat ja paikallinen haku",
   "pelipuut: minimax, alfa–beeta-karsinta ja Monte Carlo -puuhaku",
   "rajoitteiden tyydyttäminen",
   "logiikka ja automaattinen päättely",
@@ -2514,6 +2514,7 @@ laajuus = 5
 testaus = "Python, deterministiset haut ja simulaatiot (kiinteä satunnaissiemen), tulosteiden vertailu"
 roadmap = []
 amk = "Tekoälyn perusteet"
+tutoriaali = "tekoalyn-perusteet"
 
 [[taito]]
 id = "koneoppiminen"

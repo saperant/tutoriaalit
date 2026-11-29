@@ -1,0 +1,19 @@
+optimaalinen politiikka: arvo 0.550, simuloitu keskituotto 0.554
+
+tutkiminen            oppiessa  lopussa  opittu  samoja
+epsilon 0.0              0.487    0.514   0.515   16/21
+epsilon 0.1              0.389    0.406   0.526   15/21
+epsilon 0.5             -0.147   -0.118   0.546   19/21
+epsilon 0.5 -> 0.01      0.270    0.509   0.554   19/21
+
+opittu politiikka (epsilon 0.5 -> 0.01):
+> > > > > > +
+^ # # ^ # ^ -
+^ > > ^ # ^ <
+^ # ^ ^ < ^ <
+
+alkuruudun Q-arvot ja tarkat arvot:
+  pohjoinen   0.566  0.550
+  itä         0.514  0.515
+  etelä       0.506  0.510
+  länsi       0.508  0.515

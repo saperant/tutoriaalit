@@ -1,0 +1,17 @@
+alkutila:
+1 2 3
+4 . 8
+5 7 6
+toiminnot ja seuraajatilat:
+  ylös   -> 103428576  hinta 1
+  alas   -> 123478506  hinta 1
+  vasen  -> 123048576  hinta 1
+  oikea  -> 123480576  hinta 1
+lyhin ratkaisu: 14 siirtoa
+oikea ylös vasen vasen alas alas oikea ylös vasen ylös oikea oikea alas alas
+syvyys  laajennettu  muistissa
+     8          261        406
+    14         5684       8673
+    20        42198      59436
+    24       139316     155293
+tila-avaruus: 181440 tilaa, vaikein vaatii 31 siirtoa

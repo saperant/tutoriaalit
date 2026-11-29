@@ -1,0 +1,11 @@
+leveyshaku: 9 toimintoa, laajennettu 37
+A*:         9 toimintoa, laajennettu 34
+  1. siirry(B,A)
+  2. nosta(k1,A)
+  3. siirry(A,B)
+  4. siirry(B,C)
+  5. laske(k1,C)
+  6. nosta(k2,C)
+  7. siirry(C,B)
+  8. siirry(B,A)
+  9. laske(k2,A)

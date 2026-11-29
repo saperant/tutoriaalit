@@ -1,0 +1,10 @@
+vanhempi(?x, liisa)  ja  vanhempi(matti, ?y)
+  ?x = matti, ?y = liisa  ->  vanhempi(matti, liisa)
+vanhempi(?x, ?y)  ja  vanhempi(?y, anna)
+  ?x = anna, ?y = anna  ->  vanhempi(anna, anna)
+vanhempi(matti, ?y)  ja  sisar(matti, ?y)
+  ei yhdisty
+tietaa(?x, aiti(?x))  ja  tietaa(olli, ?z)
+  ?x = olli, ?z = aiti(olli)  ->  tietaa(olli, aiti(olli))
+?x  ja  seuraaja(?x)
+  ei yhdisty

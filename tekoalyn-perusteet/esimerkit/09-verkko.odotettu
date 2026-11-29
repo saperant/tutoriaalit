@@ -1,0 +1,14 @@
+verkon parametreja 10, täydessä taulussa 31
+P(ei kuormaa, levyvika, hidas, hälytys, lokivirhe) = 0.011016
+havainnot                           P(kuorma)  P(levyvika)
+ei havaintoja                           0.100        0.020
+hälytys                                 0.630        0.145
+hälytys ja lokivirhe                    0.220        0.828
+hälytys, ei lokivirhettä                0.701        0.026
+hälytys ja kuormapiikki                 1.000        0.027
+
+P(levyvika | kuorma)          = 0.020
+P(levyvika | hidas)           = 0.159
+P(levyvika | hidas, kuorma)   = 0.027
+P(hälytys | hidas)            = 0.900
+P(hälytys | hidas, levyvika)  = 0.900

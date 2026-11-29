@@ -1,0 +1,33 @@
+graph {
+  layout=neato; overlap=false; splines=true;
+  node [shape=ellipse, style=filled, fontsize=13];
+  "Latvia" [fillcolor="#D98880"];
+  "Liettua" [fillcolor="#85C1E9"];
+  "Norja" [fillcolor="#D98880"];
+  "Puola" [fillcolor="#D98880"];
+  "Ruotsi" [fillcolor="#85C1E9"];
+  "Saksa" [fillcolor="#85C1E9"];
+  "Suomi" [fillcolor="#A9DFBF"];
+  "Tanska" [fillcolor="#D98880"];
+  "Valko-Venäjä" [fillcolor="#A9DFBF"];
+  "Venäjä" [fillcolor="#F7DC6F"];
+  "Viro" [fillcolor="#85C1E9"];
+  "Norja" -- "Ruotsi";
+  "Norja" -- "Suomi";
+  "Norja" -- "Venäjä";
+  "Ruotsi" -- "Suomi";
+  "Suomi" -- "Venäjä";
+  "Viro" -- "Venäjä";
+  "Viro" -- "Latvia";
+  "Latvia" -- "Venäjä";
+  "Latvia" -- "Liettua";
+  "Latvia" -- "Valko-Venäjä";
+  "Liettua" -- "Valko-Venäjä";
+  "Liettua" -- "Puola";
+  "Liettua" -- "Venäjä";
+  "Puola" -- "Venäjä";
+  "Puola" -- "Valko-Venäjä";
+  "Valko-Venäjä" -- "Venäjä";
+  "Puola" -- "Saksa";
+  "Saksa" -- "Tanska";
+}

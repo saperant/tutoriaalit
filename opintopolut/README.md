@@ -174,7 +174,7 @@ flowchart LR
     tiimit_ja_organisaatiot["✓ Tiimit ja organisaatiomallit"]
   end
   subgraph tekoaly["Tekoäly ja koneoppiminen"]
-    tekoalyn_perusteet["Tekoälyn perusteet: haku, päättely ja päätöksenteko"]
+    tekoalyn_perusteet["✓ Tekoälyn perusteet: haku, päättely ja päätöksenteko"]
     koneoppiminen["✓ Koneoppiminen"]
     neuroverkot["Neuroverkot ja syväoppiminen"]
   end
@@ -553,4 +553,4 @@ flowchart LR
 |-------|---:|------------|------|
 | Koneoppiminen | 5 | Differentiaali- ja integraalilaskenta, Todennäköisyys ja tilastot | [valmis](../koneoppiminen/) |
 | Neuroverkot ja syväoppiminen | 5 | Koneoppiminen | suunniteltu |
-| Tekoälyn perusteet: haku, päättely ja päätöksenteko | 5 | Algoritmit, Todennäköisyys ja tilastot | suunniteltu |
+| Tekoälyn perusteet: haku, päättely ja päätöksenteko | 5 | Algoritmit, Todennäköisyys ja tilastot | [valmis](../tekoalyn-perusteet/) |
