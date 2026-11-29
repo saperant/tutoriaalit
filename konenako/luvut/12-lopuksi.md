@@ -34,6 +34,9 @@ kuviin: tunnettu testikuva, mitattu virhe ja tulos, joka toistuu.
 
 ## Jatkotaidot
 
+- *Koneoppiminen* ja *Neuroverkot ja syväoppiminen* opettavat mallit,
+  joita tässä käytettiin valmiina: luokittimen koulutuksen, arvioinnin
+  ja konvoluutioverkon toiminnan.
 - *Signaalit ja järjestelmät* ja *Digitaalinen signaalinkäsittely*
   antavat suodatukselle ja näytteistykselle teorian, jota tässä
   sovellettiin kahteen ulottuvuuteen.

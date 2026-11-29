@@ -25,6 +25,9 @@
 
 ## Jatkotaidot
 
+- *Koneoppiminen* käyttää pienimmän neliösumman sovitusta,
+  ominaisarvoja ja singulaariarvohajotelmaa mallien sovittamiseen ja
+  piirteiden tiivistämiseen.
 - *Numeeriset menetelmät* jatkaa siitä, mihin luku *Numeeriset
   näkökohdat* jää: virherajat ehtoluvusta ja jäännöksestä, harvojen
   matriisien iteratiiviset ratkaisijat, interpolointi ja

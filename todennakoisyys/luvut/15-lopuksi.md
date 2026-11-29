@@ -41,6 +41,10 @@
 
 ## Jatkotaidot
 
+- *Koneoppiminen*: regressio ja luokittelu yleistettynä häviön
+  minimoinniksi, mallin valinta ja arviointi; *Tekoälyn perusteet:
+  haku, päättely ja päätöksenteko*: Bayes-verkot ja päätöksenteko
+  epävarmuudessa.
 - *Digitaalinen tiedonsiirto*: kohina, signaali-kohinasuhde ja
   bittivirhesuhde digitaalisissa modulaatioissa.
 - *Lineaarialgebra* ja *Numeeriset menetelmät*: pienimmän neliösumman

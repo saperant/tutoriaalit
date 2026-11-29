@@ -605,12 +605,14 @@ aiheet = [
   "selaus ja jäsennys (rekursiivinen laskeutuminen)",
   "abstrakti syntaksipuu ja semanttinen analyysi",
   "välikieli ja datavuoanalyysi",
-  "optimoinnit ja SSA-muoto",
+  "paikalliset optimoinnit ja SSA-muoto",
+  "optimoinnit SSA-muodossa: vakioiden eteneminen, arvonumerointi ja kuolleen koodin poisto",
+  "SSA-muodosta poistuminen ja kopioiden sulautus",
   "koodingenerointi RISC-V:lle",
   "rekisterien varaus",
 ]
 laajuus = 5
-testaus = "C++, käännetyt ohjelmat ajetaan QEMU-emulaattorissa"
+testaus = "C++, käännetyt ohjelmat ajetaan QEMU-emulaattorissa; passien yksikkötestit ja optimointitasojen differentiaalitesti"
 roadmap = ["computer-science"]
 amk = "Kääntäjätekniikka"
 tutoriaali = "kaantajatekniikka"
@@ -896,6 +898,7 @@ aiheet = [
   "virtuaaliprototyypit ja ohjelmiston ajaminen mallissa",
   "bittitarkat tietotyypit",
   "mallin ja RTL:n vastaavuuden tarkistus",
+  "keskeytykset löyhästi ajoitetussa mallissa: linja, wfi ja kvantin vaikutus",
 ]
 laajuus = 5
 testaus = "SystemC-kirjasto, C++-testit"
@@ -957,6 +960,7 @@ aiheet = [
   "muistirajapinnat ja taulukoiden jako",
   "rajapintaprotokollat",
   "C++-mallin ja tuotetun RTL:n verifiointi",
+  "bittileveydet: tyyppisäännöt, arvoalueanalyysi ja vaikutus resursseihin",
 ]
 laajuus = 5
 testaus = "oma opetustyökalu minihls, Verilator ja Yosys"
@@ -976,9 +980,11 @@ aiheet = [
   "monitaajuusrakenteet (CIC, polyfaasi)",
   "liukuhihnoitus ja resurssien jakaminen",
   "bittitarkka malli referenssinä",
+  "alasmuunninketju (DDC): taajuussuunnitelma ja vahvistusbudjetti",
+  "FFT:n laitteistototeutus ja skaalaus",
 ]
 laajuus = 5
-testaus = "Python-referenssi, cocotb ja Verilator"
+testaus = "Python-referenssi, cocotb, Verilator ja synteesiraportit"
 roadmap = []
 amk = "Digitaalinen signaalinkäsittely"
 tutoriaali = "dsp-laitteisto"
@@ -1019,6 +1025,7 @@ aiheet = [
   "kohina ja signaalin eheys",
   "differentiaalipari",
   "vertailija ja hystereesi",
+  "jännitteensäätimet: LDO, pudotusjännite, vaihevara ja lähtökondensaattori, PSRR ja buck-muuntimen periaate",
 ]
 laajuus = 5
 testaus = "ngspice eräajona, taajuusvasteet ja transientit verrataan malleihin"
@@ -1122,11 +1129,11 @@ aiheet = [
   "sekoitus, NCO ja kanavan valinta",
   "FM-radiovastaanotin alusta loppuun",
   "digitaalisen signaalin vastaanotin",
-  "GNU Radio",
+  "GNU Radio: lohkokaavio, oma lohko ja vertailu omaan toteutukseen",
   "laitteet (RTL-SDR, HackRF, PlutoSDR) ja radiolupasäännöt",
 ]
 laajuus = 5
-testaus = "tallennetut ja simuloidut IQ-tiedostot, Python ja C++"
+testaus = "tallennetut ja simuloidut IQ-tiedostot, Python ja C++; GNU Radio -lohkokaavio tiedostosta tiedostoon"
 roadmap = []
 amk = "Radiotekniikka"
 tutoriaali = "sdr"
@@ -1275,6 +1282,8 @@ aiheet = [
   "I2C- ja SPI-ajurit",
   "sysfs, debugfs ja ytimen debuggaus",
   "mmap merkkilaitteessa",
+  "kellot, jännitesäätimet ja GPIO-linjat",
+  "virranhallinta: ajonaikainen ja järjestelmän lepotila",
 ]
 laajuus = 5
 testaus = "QEMU: ajurit ladataan ja testataan käynnistetyssä järjestelmässä"
@@ -2044,9 +2053,11 @@ aiheet = [
   "virtualisointialustat ja Kubernetes-klusterin ylläpito",
   "valvonta, SLA ja SLO",
   "kokonaiskustannukset (TCO) ja kapasiteetin suunnittelu",
+  "palvelujen hallinta systemd:llä: yksiköt, rajaaminen, journald ja ajastimet",
+  "ajan tahdistus (NTP)",
 ]
 laajuus = 5
-testaus = "Ansible ja Linux-palvelut konteissa, OpenLDAP; tallennuksen ja palvelutasojen laskelmat Pythonilla"
+testaus = "Ansible ja Linux-palvelut konteissa, OpenLDAP, systemd-analyze; yksiköt oikean systemd:n alla CI:ssä"
 roadmap = ["devops", "linux"]
 amk = "Palvelinympäristöt"
 tutoriaali = "palvelinymparistot"
@@ -2515,6 +2526,7 @@ aiheet = [
   "lähimmät naapurit, päätöspuut ja metsät, tukivektorikone",
   "ohjaamaton oppiminen: klusterointi ja pääkomponenttianalyysi",
   "arviointi: mittarit, datavuodot ja jakauman muutos",
+  "oppimisen teoria: yleistäminen, kapasiteetti ja ei ilmaista lounasta",
 ]
 laajuus = 5
 testaus = "NumPy-toteutukset ja scikit-learn, kiinteä satunnaissiemen, tulosteiden vertailu"
