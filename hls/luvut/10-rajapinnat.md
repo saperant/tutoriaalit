@@ -96,7 +96,7 @@ joka jaksolla. Viivelinja `z` on jaettu kokonaan rekistereiksi, ja
 kertoimet ovat vakiotaulukossa, joten kertolaskut ovat vakiolla
 kertomisia:
 
-```{.cpp tiedosto="esimerkit/09-fir/fir.cpp" osa="ydin"}
+```{.cpp tiedosto="esimerkit/10-fir/fir.cpp" osa="ydin"}
 ```
 
 Liukuhihnoitetun silmukan sisäsilmukat avataan: siirto
@@ -104,7 +104,7 @@ Liukuhihnoitetun silmukan sisäsilmukat avataan: siirto
 kahdeksaksi kertolaskuksi ja seitsemäksi yhteenlaskuksi. Tuotetun
 ytimen portit ovat pelkät virrat ja lohkotason ohjaus:
 
-```{.verilog tiedosto="esimerkit/09-fir/fir.v" osa="portit"}
+```{.verilog tiedosto="esimerkit/10-fir/fir.v" osa="portit"}
 ```
 
 ## Pysäytys
@@ -115,10 +115,10 @@ vastaanottaja ei ole valmis. minihls laskee jokaiselle virralle
 sallintasignaalin `en`, joka on tosi, kun kaikki tarvitut virrat ovat
 valmiita:
 
-```{.verilog tiedosto="esimerkit/09-fir/fir.v" osa="virrat"}
+```{.verilog tiedosto="esimerkit/10-fir/fir.v" osa="virrat"}
 ```
 
-```{.verilog tiedosto="esimerkit/09-fir/fir.v" osa="kytkennat"}
+```{.verilog tiedosto="esimerkit/10-fir/fir.v" osa="kytkennat"}
 ```
 
 Kun `en` on 0, tilakone, kaikki rekisterit ja muistien
@@ -132,7 +132,7 @@ sitten valitsin `--paine` lisää satunnaisen vastapaineen. Silloin
 testipenkin lähettäjä pitää `TVALID`:n alhaalla ja vastaanottaja
 `TREADY`:n alhaalla näennäissatunnaisesti:
 
-```{.tuloste tiedosto="esimerkit/09-fir/odotettu"}
+```{.tuloste tiedosto="esimerkit/10-fir/odotettu"}
 ```
 
 ```{.ajoituskaavio tiedosto="esimerkit/kaaviot/fir-virta.json" otsikko="Suotimen virrat vastapaineella RTL-simulaatiosta. Lähettäjä pitää taukoja (x_TVALID) ja vastaanottaja ei aina ole valmis (y_TREADY). Kun jompikumpi puuttuu, koko piiri pysähtyy: x_TREADY laskee, x_TDATA ei vaihdu eikä y_nro kasva. Yhtään näytettä ei katoa eikä toistu."}

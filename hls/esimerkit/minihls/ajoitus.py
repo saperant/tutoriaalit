@@ -29,11 +29,39 @@ VIRTA_SISAAN = 1.0      # tulevan virran data jakson alusta
 # @loppu viiveet
 
 
+# @alku leveysviive
+KETJUT = {"+", "-", "*", "<", "<=", ">", ">="}     # muistibitti etenee
+PUUT = {"==", "!=", "<<", ">>"}                     # log2(w) tasoa
+
+
+def leveyskerroin(s: Solmu) -> float:
+    """Viiveen suhde 32-bittiseen operaatioon. Summaimessa ja vertailussa
+    muistibitti kulkee koko sanan läpi, joten viive kasvaa lineaarisesti
+    leveyden mukana. Kertojassa summataan osatuloja, ja viive kasvaa
+    operandien leveyksien keskiarvon mukana. Yhtäsuuruus ja siirto ovat
+    puita, joiden syvyys on log2(w)."""
+    if not s.syoteleveydet:
+        return 1.0
+    w: float = max(s.syoteleveydet)         # vertailut: operandien leveys
+    if s.laji in ("+", "-"):
+        w = min(s.leveys, w + 1)
+    elif s.laji == "*":
+        w = min(s.leveys, sum(s.syoteleveydet) / 2)
+    elif s.laji in ("<<", ">>"):
+        w = s.leveys
+    if s.laji in KETJUT:
+        return 0.2 + 0.8 * min(w, 64) / 32
+    if s.laji in PUUT:
+        return math.log2(max(w, 2)) / 5
+    return 1.0
+
+
 def viive(s: Solmu) -> float:
     vakio_operandi = any(isinstance(o, Vakio) for o in s.syotteet)
     if s.laji in ("<<", ">>", "&", "|", "^") and vakio_operandi:
         return 0.0                  # johdotusta tai vakiobittejä
-    return VIIVEET.get(s.laji, 0.0)
+    return round(VIIVEET.get(s.laji, 0.0) * leveyskerroin(s), 2)
+# @loppu leveysviive
 
 
 # @alku resurssit
@@ -171,7 +199,7 @@ def sijoita(g: Dfg, t: Ajoitus, s: Solmu, jakso: int, kello: float,
     for r in reunat:
         if r.lahto not in t.jakso or jakso < t.jakso[r.lahto] + r.viive:
             return False
-    loppu = alku + viive(s)
+    loppu = round(alku + viive(s), 4)
     if loppu > kello:
         if alku > 0:
             return False            # ei mahdu tähän jaksoon ketjutettuna

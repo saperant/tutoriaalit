@@ -4,7 +4,7 @@ Tiivis suomenkielinen tutoriaali laitteiston tuottamisesta C++-kuvauksesta:
 HLS-työkalun vaiheet (jäsennys, tietovuograafi, ajoitus, sidonta ja
 tilakoneen tuottaminen), silmukoiden avaaminen ja liukuhihnoitus,
 muistirajapinnat ja taulukoiden jako, riippuvuudet muistin kautta,
-rajapintaprotokollat (`ap_ctrl_hs`, `ap_memory`, AXI-Stream) sekä C++-mallin
+bittileveydet ja niiden vaikutus laitteistoon, rajapintaprotokollat (`ap_ctrl_hs`, `ap_memory`, AXI-Stream) sekä C++-mallin
 ja tuotetun RTL:n verifiointi. Esimerkit käyttävät tätä tutoriaalia varten
 kirjoitettua opetustyökalua **minihls**, jonka pragmat ja porttien nimet
 noudattavat Vitis HLS:ää. Valmis dokumentti:
@@ -27,11 +27,13 @@ pikaopas
 7. Muistit ja taulukoiden jako – portit, syklinen ja lohkojako
 8. Riippuvuudet muistin kautta – histogrammi, `dependence`,
    osahistogrammit
-9. Rajapintaprotokollat – `ap_ctrl_hs`, `ap_memory`, AXI-Stream,
-   pysäytys
-10. Verifiointi – C-testipenkki, sanitoijat, yhteissimulaatio,
+9. Bittileveydet – `luku<N>` ja `uluku<N>` (`ap_int`), tyyppisäännöt,
+   leveys ja resurssit, arvoalueanalyysi, ylivuoto
+10. Rajapintaprotokollat – `ap_ctrl_hs`, `ap_memory`, AXI-Stream,
+    pysäytys
+11. Verifiointi – C-testipenkki, sanitoijat, yhteissimulaatio,
     formaali ekvivalenssi
-11. Lopuksi – työnkulku, nyrkkisäännöt, pragmat eri työkaluissa,
+12. Lopuksi – työnkulku, nyrkkisäännöt, pragmat eri työkaluissa,
     lähteet
 
 ## Rakentaminen
@@ -46,7 +48,8 @@ ja mypyn), GCC 14:n (`g++-14`), Verilator 5:n, Yosysin ja ShellCheckin.
 Jokainen esimerkki on hakemisto `esimerkit/NN-nimi/`: tiedoston
 `asetukset` rivit ovat minihls-ajoja, `testi.cpp` on C-testipenkki ja
 `odotettu` vuon odotettu tuloste. `esimerkit/testaa.sh` ajaa C-simulaation,
-synteesin, Verilatorin lintin ja C/RTL-yhteissimulaation. Kehityskontti on
+synteesin, Verilatorin lintin ja C/RTL-yhteissimulaation. Bittileveyksien
+tyypit C-simulaatiota varten ovat tiedostossa `esimerkit/yhteinen/luku.hpp`. Kehityskontti on
 hakemistossa `.devcontainer/hls`.
 
 Esimerkkien avaaminen kehityskontissa ja ajaminen: ks.

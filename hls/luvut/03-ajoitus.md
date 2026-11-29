@@ -71,8 +71,9 @@ kellojaksoon. minihls käyttää seuraavia viiveitä:
 ```{.python tiedosto="esimerkit/minihls/ajoitus.py" osa="viiveet"}
 ```
 
-Luvut ovat FPGA:n suuruusluokkaa mutta eivät minkään piirin mittauksia.
-Oikea työkalu lukee viiveet kohdepiirin ja bittileveyden mukaan
+Luvut ovat FPGA:n suuruusluokkaa mutta eivät minkään piirin mittauksia,
+ja ne pätevät 32-bittisille operaatioille (leveyden vaikutus on luvussa
+9). Oikea työkalu lukee viiveet kohdepiirin ja bittileveyden mukaan
 karakterisoidusta kirjastosta, ja sama 32-bittinen kertolasku voi viedä
 DSP-lohkossa 3 ns ja LUT-logiikassa 10 ns.
 

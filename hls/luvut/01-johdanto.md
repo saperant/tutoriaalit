@@ -85,7 +85,7 @@ HLS-projektin vaiheet ovat samat työkalusta riippumatta:
 Ubuntun pakettivarastossa ei ole HLS-työkalua, ja avoimet työkalut ovat
 suuria: esimerkiksi Bambu jaetaan satojen megatavujen AppImage-pakettina,
 ja sen sisäiset vaiheet ovat vaikeita seurata. Siksi esimerkit käyttävät tätä tutoriaalia varten
-kirjoitettua opetustyökalua **minihls**, joka on alle 3 000 riviä
+kirjoitettua opetustyökalua **minihls**, joka on noin 3 700 riviä
 Pythonia hakemistossa `esimerkit/minihls/`. Jokainen vaihe on luettavissa
 ja kokeiltavissa, ja tutoriaali näyttää vaiheiden koodia sitä mukaa,
 kun aiheet tulevat vastaan.
@@ -99,7 +99,7 @@ protokollat ovat samat (`ap_start`, `ap_done`, `a_address0`,
 
 | Lähdekieli | minihls | Oikeat työkalut |
 |------------------------|------------------------------|------------------------------|
-| tietotyypit | vain 32-bittinen `int` | mielivaltaiset leveydet (`ap_int<W>`, `ac_fixed`) |
+| tietotyypit | `int` sekä `luku<N>` ja `uluku<N>`, enintään 64 bittiä | mielivaltaiset leveydet (`ap_int<W>`), kiinteä pilkku (`ap_fixed`, `ac_fixed`) |
 | silmukat | `for`, vakiokierrosmäärä | myös muuttuva kierrosmäärä ja `while` |
 | ehtolauseet | `if`, `?:` | myös `switch` |
 | taulukot | yksiulotteiset, vakiokoko | moniulotteiset, rakenteet |
@@ -107,8 +107,8 @@ protokollat ovat samat (`ap_start`, `ap_done`, `a_address0`,
 | operaatiot | yhteen-, vähennys- ja kertolasku, bittioperaatiot, siirrot, vertailut | myös jako, liukuluvut, matematiikkakirjasto |
 | osoittimet | ei | rajoitetusti |
 
-minihls ei tee liukulukuja, ajoitusta usean kellojakson operaatioille
-eikä tietovuo-optimointia. Sen raportoimat viiveet ovat suuntaa-antavia
+minihls ei tee liukulukuja, kiinteän pilkun tyyppejä, ajoitusta usean
+kellojakson operaatioille eikä tietovuo-optimointia. Sen raportoimat viiveet ovat suuntaa-antavia
 FPGA:n luokkaa, eivät minkään piirin mittauksia.
 
 ## Ensimmäinen ydin
@@ -186,9 +186,10 @@ Kehityskontti on hakemistossa `.devcontainer/hls`.
 | 6 | Liukuhihnoitus | aloitusväli, vaiherekisterit, takaisinkytkentä |
 | 7 | Muistit ja taulukoiden jako | portit, syklinen ja lohkojako |
 | 8 | Riippuvuudet muistin kautta | histogrammi, `dependence` |
-| 9 | Rajapintaprotokollat | `ap_ctrl_hs`, `ap_memory`, AXI-Stream |
-| 10 | Verifiointi | C-simulaatio, yhteissimulaatio, sanitoijat |
-| 11 | Lopuksi | nyrkkisäännöt, työkalujen vastaavuudet, lähteet |
+| 9 | Bittileveydet | tyyppisäännöt, leveys ja resurssit, arvoalueanalyysi, ylivuoto |
+| 10 | Rajapintaprotokollat | `ap_ctrl_hs`, `ap_memory`, AXI-Stream |
+| 11 | Verifiointi | C-simulaatio, yhteissimulaatio, sanitoijat |
+| 12 | Lopuksi | nyrkkisäännöt, työkalujen vastaavuudet, lähteet |
 
 ## Esitiedot ja rajaus
 
@@ -203,8 +204,8 @@ HLS-työkalulla, joten oikean työkalun raportteja, varoituksia ja
 laatua ei tässä nähdä; ajoituksen, sidonnan, liukuhihnoituksen ja
 rajapintojen periaatteet ovat samat, yksityiskohdat luetaan työkalun
 ohjeesta. Kaksi oikeassa työssä keskeistä asiaa jää maininnan
-varaan: mielivaltaiset bittileveydet (`ap_int`, `ap_fixed`), jotka
-määräävät kertojien koon ja ketjutuksen pituuden (leveyksien valinta
-on taidossa *Lukujen esitys ja kiinteän pilkun aritmetiikka*), ja
-tietovuo-optimointi (`dataflow`), jossa useita ytimiä ketjutetaan
-virroilla.
+varaan: kiinteän pilkun tyypit (`ap_fixed`), joiden esitysmuodon,
+pyöristyksen ja saturaation valinta on taidossa *Lukujen esitys ja
+kiinteän pilkun aritmetiikka* (luku 9 käsittelee kokonaislukujen
+bittileveydet, joiden varaan ne rakentuvat), ja tietovuo-optimointi
+(`dataflow`), jossa useita ytimiä ketjutetaan virroilla.

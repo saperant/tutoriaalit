@@ -1,0 +1,53 @@
+# @alku ajo1
+$ minihls tyypit.cpp --top tyypit --leveydet lohko1
+== leveydet: lohko1
+operaatio               tyyppi     arvoalue                        johto
+t0 = a + b              luku<9>    -256 ... 254                  luku<9>
+t3 = a * b              luku<16>   -16256 ... 16384             luku<16>
+t6 = u - v              luku<9>    -255 ... 255                  luku<9>
+t9 = a + u              luku<10>   -128 ... 382                 luku<10>
+t12 = 0 - a             luku<9>    -127 ... 128                  luku<9>
+t15 = luku<8>(t0)       luku<8>    -128 ... 127                  luku<8>
+t18 = uluku<8>(a)       uluku<8>   0 ... 255                    uluku<8>
+t21 = u << 4            uluku<8>   0 ... 255                    uluku<8>
+t24 = uluku<12>(u)      uluku<12>  0 ... 255                   uluku<12>
+t25 = t24 << 4          uluku<12>  0 ... 4080                  uluku<12>
+t28 = t0 >> 1           luku<9>    -128 ... 127                  luku<9>
+minihls: tyypit, kellojakso 10 ns
+alue           kierr. pituus  II vaiheet latenssi toistot
+lohko1              1     10  10       1       10       1
+latenssi 11 jaksoa (alueet 10, käynnistys 1)
+kertojia 1, summaimia 4, vertailuja 0, valintoja 0
+$ ./csim
+uint8_t 200 + 100 = 300, sijoitettuna uint8_t:hen 44
+~uint8_t(200) = -201, ei 55
+-int8_t(-128) = 128, sijoitettuna int8_t:hen -128
+uint8_t 200 << 4 = 3200, ei 128
+uint16_t 60000 * 60000 = 3600000000 (unsigned)
+a=100 b=100 u=200 v=100: 200 10000 100 300 -100 -56 100 128 3200 100
+a=-128 b=-128 u=3 v=200: -256 16384 -197 -125 128 0 128 48 48 -128
+a=127 b=1 u=255 v=0: 128 127 255 382 -127 -128 127 240 4080 64
+C-simulaatio: 3 tapausta, virheitä 0
+$ verilator: C/RTL-yhteissimulaatio
+RTL-simulaatio: 3 tapausta, latenssi 11 jaksoa, virheitä 0
+# @loppu ajo1
+# @alku ajo2
+$ minihls tyypit.cpp --top tyypit --kavenna
+minihls: tyypit, kellojakso 10 ns
+alue           kierr. pituus  II vaiheet latenssi toistot
+lohko1              1     10  10       1       10       1
+latenssi 11 jaksoa (alueet 10, käynnistys 1)
+kertojia 1, summaimia 4, vertailuja 0, valintoja 0
+$ ./csim
+uint8_t 200 + 100 = 300, sijoitettuna uint8_t:hen 44
+~uint8_t(200) = -201, ei 55
+-int8_t(-128) = 128, sijoitettuna int8_t:hen -128
+uint8_t 200 << 4 = 3200, ei 128
+uint16_t 60000 * 60000 = 3600000000 (unsigned)
+a=100 b=100 u=200 v=100: 200 10000 100 300 -100 -56 100 128 3200 100
+a=-128 b=-128 u=3 v=200: -256 16384 -197 -125 128 0 128 48 48 -128
+a=127 b=1 u=255 v=0: 128 127 255 382 -127 -128 127 240 4080 64
+C-simulaatio: 3 tapausta, virheitä 0
+$ verilator: C/RTL-yhteissimulaatio
+RTL-simulaatio: 3 tapausta, latenssi 11 jaksoa, virheitä 0
+# @loppu ajo2

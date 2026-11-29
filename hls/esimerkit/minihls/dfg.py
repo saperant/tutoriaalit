@@ -12,15 +12,17 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from .muunnokset import Lehti
-from .puu import (Binaari, Ehto, Funktio, Indeksi, Jos, KaannosVirhe,
-                  Kirjoita, Lause, Lauseke, Lue, Luku, Nimi, Palauta,
-                  Sijoitus, Silmukka, Unaari)
+from .puu import (BITTI, INT, SUURIN_LEVEYS, Binaari, Ehto, Funktio, Indeksi,
+                  Jos, KaannosVirhe, Kirjoita, Lause, Lauseke, Lue, Luku,
+                  Muunnos, Nimi, Palauta, Sijoitus, Silmukka, Tyyppi, Unaari)
+from .tyypit import tulostyyppi, vastaluku
 
 
 # @alku operandit
 @dataclass(frozen=True)
 class Vakio:
     arvo: int
+    tyyppi: Tyyppi = INT
 
 
 @dataclass(frozen=True)
@@ -56,13 +58,20 @@ class Solmu:
     id: int
     laji: str                   # +, *, lataa, tallenna, kirjoita, ...
     syotteet: list[Operandi]
-    leveys: int = 32
+    tyyppi: Tyyppi = INT        # johdon tyyppi (kavennuksen jälkeen)
     kohde: str = ""             # muuttuja, taulukko tai virta
     pankki: int = 0
     ehto: Operandi | None = None
     affiini: Affiini | None = None
     pankkeja: int = 1
     rivi: int = 0
+    kieli: Tyyppi = INT         # lausekkeen tyyppi kielen sääntöjen mukaan
+    alue: tuple[int, int] | None = None     # arvoalue (leveydet.py)
+    syoteleveydet: tuple[int, ...] = ()
+
+    @property
+    def leveys(self) -> int:
+        return self.tyyppi.leveys
 
     @property
     def muisti(self) -> str:
@@ -142,8 +151,7 @@ def kaksikanta(arvo: int, rivi: int, mika: str) -> int:
 
 def rajaa(arvo: int) -> int:
     """32-bittinen kahden komplementin kierto."""
-    arvo &= 0xFFFFFFFF
-    return arvo - (1 << 32) if arvo & 0x80000000 else arvo
+    return INT.sovita(arvo)
 
 
 class Rakentaja:
@@ -170,68 +178,101 @@ class Rakentaja:
 
     # --- solmujen luonti ------------------------------------------------
     def uusi(self, laji: str, syotteet: list[Operandi], rivi: int,
-             leveys: int = 32, **tiedot: object) -> int:
-        solmu = Solmu(self.seuraava, laji, syotteet, leveys, rivi=rivi)
+             tyyppi: Tyyppi = INT, **tiedot: object) -> int:
+        solmu = Solmu(self.seuraava, laji, syotteet, tyyppi, rivi=rivi,
+                      kieli=tyyppi)
         for avain, arvo in tiedot.items():
             setattr(solmu, avain, arvo)
         self.g.solmut[solmu.id] = solmu
         self.seuraava += 1
         return solmu.id
 
-    def leveys(self, o: Operandi) -> int:
+    def tyyppi(self, o: Operandi) -> Tyyppi:
         if isinstance(o, Viite):
-            return self.g.solmut[o.solmu].leveys
-        return 32
+            return self.g.solmut[o.solmu].tyyppi
+        if isinstance(o, Vakio):
+            return o.tyyppi
+        if o.nimi.removeprefix("m_") in self.ulommat:
+            return INT                      # ulomman silmukan laskuri
+        return self.f.tyyppi(o.nimi)
+
+    def on_bitti(self, o: Operandi) -> bool:
+        return self.tyyppi(o) == BITTI
 
     # @alku op
-    def op(self, laji: str, a: Operandi, b: Operandi, rivi: int) -> Operandi:
+    def op(self, laji: str, a: Operandi, b: Operandi, rivi: int,
+           tyyppi: Tyyppi | None = None) -> Operandi:
         """Binäärioperaatio vakioiden laskostuksella, yksinkertaistuksilla
         ja yhteisten alilausekkeiden poistolla."""
         if laji in ("&&", "||"):
             a, b = self.totuus(a, rivi), self.totuus(b, rivi)
             laji = "&" if laji == "&&" else "|"
-        elif laji not in VERTAILUT and (self.leveys(a) == 1) != (
-                self.leveys(b) == 1):
+        elif self.on_bitti(a) != self.on_bitti(b) and (
+                laji not in VERTAILUT or not (isinstance(a, Vakio) or
+                                              isinstance(b, Vakio))):
             a, b = self.laajenna(a, rivi), self.laajenna(b, rivi)
+        t = tyyppi or tulostyyppi(laji, self.tyyppi(a), self.tyyppi(b), rivi)
         if isinstance(a, Vakio) and isinstance(b, Vakio):
-            return Vakio(laske(laji, a.arvo, b.arvo))
+            vakio = INT if t == BITTI else t
+            return Vakio(laske(laji, a.arvo, b.arvo, vakio), vakio)
         if laji in ("+", "*", "&", "|", "^", "==", "!=") and \
                 isinstance(a, Vakio):
             a, b = b, a                     # vakio oikealle
         if isinstance(b, Vakio):
             if b.arvo == 0 and laji in ("+", "-", "|", "^", "<<", ">>"):
-                return a
+                return self.muunna(a, t, rivi)
             if b.arvo == 0 and laji in ("*", "&"):
-                return Vakio(0)
+                return Vakio(0, t)
             if b.arvo == 1 and laji == "*":
-                return a
+                return self.muunna(a, t, rivi)
             if laji == "*" and b.arvo > 0 and b.arvo & (b.arvo - 1) == 0:
+                a = self.muunna(a, t, rivi)
                 laji, b = "<<", Vakio(b.arvo.bit_length() - 1)
-        avain = (laji, a, b)
+        avain = (laji, a, b) if t.c else (laji, a, b, t)
         if avain not in self.yhteiset:
-            leveys = 1 if laji in VERTAILUT or self.leveys(a) == 1 else 32
-            self.yhteiset[avain] = self.uusi(laji, [a, b], rivi, leveys)
+            self.yhteiset[avain] = self.uusi(laji, [a, b], rivi, t)
         return Viite(self.yhteiset[avain])
     # @loppu op
 
+    # @alku muunna
+    def muunna(self, o: Operandi, t: Tyyppi, rivi: int) -> Operandi:
+        """Arvo tyyppiin t: sijoitus, muunnos tai paluuarvo. Leveämpään
+        tyyppiin laajennetaan lähteen etumerkin mukaan, kapeampaan
+        katkaistaan ylimmät bitit pois."""
+        if self.tyyppi(o) == t:
+            return o
+        if isinstance(o, Vakio):
+            return Vakio(t.sovita(o.arvo), t)
+        if t == INT and self.on_bitti(o):
+            return self.laajenna(o, rivi)
+        avain = ("sovita", o, t)
+        if avain not in self.yhteiset:
+            self.yhteiset[avain] = self.uusi("sovita", [o], rivi, t)
+        return Viite(self.yhteiset[avain])
+    # @loppu muunna
+
     def unaari(self, laji: str, a: Operandi, rivi: int) -> Operandi:
         if laji == "-":
-            return self.op("-", Vakio(0), self.laajenna(a, rivi), rivi)
+            a = self.laajenna(a, rivi)
+            return self.op("-", Vakio(0), a, rivi,
+                           vastaluku(self.tyyppi(a)))
         if laji == "!":
             return self.op("==", self.totuus(a, rivi), Vakio(0), rivi)
+        t = self.tyyppi(a)
         if isinstance(a, Vakio):
-            return Vakio(rajaa(~a.arvo))
-        return Viite(self.uusi("~", [a], rivi, self.leveys(a)))
+            return Vakio(t.sovita(~a.arvo), t)
+        return Viite(self.uusi("~", [a], rivi, t))
 
     def totuus(self, a: Operandi, rivi: int) -> Operandi:
         if isinstance(a, Vakio):
             return Vakio(int(a.arvo != 0))
-        if self.leveys(a) == 1:
+        if self.on_bitti(a):
             return a
         return self.op("!=", a, Vakio(0), rivi)
 
     def laajenna(self, a: Operandi, rivi: int) -> Operandi:
-        if self.leveys(a) == 32:
+        """Vertailun tulos (bool) int-luvuksi, kuten C:ssä."""
+        if not self.on_bitti(a):
             return a
         avain = ("laajenna", a)
         if avain not in self.yhteiset:
@@ -240,12 +281,18 @@ class Rakentaja:
 
     def valinta(self, ehto: Operandi, a: Operandi, b: Operandi,
                 rivi: int) -> Operandi:
+        ta, tb = self.tyyppi(a), self.tyyppi(b)
+        if not (ta.c and tb.c) and ta != tb:
+            # Kuten C++:ssa: kääntäjä ei valitse haarojen yhteistä tyyppiä.
+            raise KaannosVirhe(rivi, f"?:-haarojen tyypit {ta} ja {tb} "
+                               "eroavat")
         if a == b:
             return a
         if isinstance(ehto, Vakio):
             return a if ehto.arvo else b
         a, b = self.laajenna(a, rivi), self.laajenna(b, rivi)
-        return Viite(self.uusi("valinta", [ehto, a, b], rivi))
+        return Viite(self.uusi("valinta", [ehto, a, b], rivi,
+                               self.tyyppi(a)))
 
     def ja(self, a: Operandi | None, b: Operandi, rivi: int) -> Operandi:
         return b if a is None else self.op("&", a, b, rivi)
@@ -274,7 +321,8 @@ class Rakentaja:
         if nimi in self.ymparisto:
             return self.ymparisto[nimi]
         if nimi not in self.luetut:
-            self.luetut[nimi] = self.uusi("muuttuja", [], rivi, kohde=nimi)
+            self.luetut[nimi] = self.uusi("muuttuja", [], rivi,
+                                          self.f.tyyppi(nimi), kohde=nimi)
         return Viite(self.luetut[nimi])
 
     def affiini(self, o: Operandi) -> Affiini | None:
@@ -319,6 +367,8 @@ class Rakentaja:
                                self.lauseke(oikea, rivi), rivi)
             case Unaari(op, arvo):
                 return self.unaari(op, self.lauseke(arvo, rivi), rivi)
+            case Muunnos(tyyppi, arvo):
+                return self.muunna(self.lauseke(arvo, rivi), tyyppi, rivi)
             case Ehto(ehto, tosi, epatosi):
                 return self.valinta(self.totuus(self.lauseke(ehto, rivi),
                                                 rivi),
@@ -428,7 +478,8 @@ class Rakentaja:
             if not isinstance(arvo, Vakio) or not 0 <= arvo.arvo < len(arvot):
                 raise KaannosVirhe(rivi, f"vakiotaulukon {taulu} indeksin "
                                    "on oltava vakio (avaa silmukka)")
-            return Vakio(rajaa(arvot[arvo.arvo]))
+            t = self.f.tyyppi(taulu)
+            return Vakio(t.sovita(arvot[arvo.arvo]), t)
         if self.rekistereina(taulu):
             return self.nimen_arvo(self.paikallinen(taulu, indeksi, rivi),
                                    rivi)
@@ -438,8 +489,9 @@ class Rakentaja:
         avain = ("lataa", taulu, pankki, paikka)
         if avain in self.yhteiset:
             return Viite(self.yhteiset[avain])
-        solmu = self.uusi("lataa", [paikka], rivi, kohde=taulu,
-                          pankki=pankki, affiini=a, pankkeja=pankkeja)
+        solmu = self.uusi("lataa", [paikka], rivi, self.f.tyyppi(taulu),
+                          kohde=taulu, pankki=pankki, affiini=a,
+                          pankkeja=pankkeja)
         self.muistijarjestys(taulu, pankki, solmu)
         self.yhteiset[avain] = solmu
         return Viite(solmu)
@@ -472,11 +524,13 @@ class Rakentaja:
                         self.f.parametri(nimi) is not None:
                     raise KaannosVirhe(rivi, f"{nimi}: sijoitus ei ole "
                                        "sallittu")
-                self.ymparisto[nimi] = self.lauseke(arvo, rivi)
+                self.ymparisto[nimi] = self.sijoitettava(
+                    self.lauseke(arvo, rivi), nimi, rivi)
             case Sijoitus(Indeksi(taulu, indeksi), arvo, rivi):
                 if self.rekistereina(taulu):
                     nimi = self.paikallinen(taulu, indeksi, rivi)
-                    self.ymparisto[nimi] = self.lauseke(arvo, rivi)
+                    self.ymparisto[nimi] = self.sijoitettava(
+                        self.lauseke(arvo, rivi), nimi, rivi)
                 else:
                     self.tallenna(taulu, indeksi, arvo, rivi)
             case Kirjoita(virta, arvo, rivi):
@@ -485,15 +539,24 @@ class Rakentaja:
                     raise KaannosVirhe(rivi, "ehdollinen virran kirjoitus "
                                        "ei ole tuettu")
                 self.virtaoperaatio("kirjoita_virta", virta,
-                                    [self.laajenna(self.lauseke(arvo, rivi),
-                                                   rivi)], rivi)
+                                    [self.muunna(self.laajenna(
+                                        self.lauseke(arvo, rivi), rivi),
+                                        INT, rivi)], rivi)
             case Palauta(arvo, rivi):
-                self.uusi("palauta", [self.laajenna(
-                    self.lauseke(arvo, rivi), rivi)], rivi)
+                self.uusi("palauta", [self.muunna(self.laajenna(
+                    self.lauseke(arvo, rivi), rivi), self.f.paluu, rivi)],
+                    rivi, self.f.paluu)
             case Jos():
                 self.jos(lause)
             case Silmukka(rivi=rivi):
                 raise KaannosVirhe(rivi, "silmukka lehden sisällä")
+
+    def sijoitettava(self, arvo: Operandi, nimi: str, rivi: int) -> Operandi:
+        """Muuttujaan sijoitettava arvo muuttujan tyyppisenä."""
+        t = self.f.tyyppi(nimi)
+        if t == INT and self.tyyppi(arvo).c:
+            return arvo
+        return self.muunna(arvo, t, rivi)
 
     def tallenna(self, taulu: str, indeksi: Lauseke, arvo: Lauseke,
                  rivi: int) -> None:
@@ -502,7 +565,8 @@ class Rakentaja:
             raise KaannosVirhe(rivi, f"{taulu} ei ole taulukko")
         if tieto[1]:
             raise KaannosVirhe(rivi, f"{taulu} on const")
-        data = self.laajenna(self.lauseke(arvo, rivi), rivi)
+        data = self.muunna(self.laajenna(self.lauseke(arvo, rivi), rivi),
+                           self.f.tyyppi(taulu), rivi)
         pankkeja, pankki, paikka, a = self.osoite(taulu, indeksi, rivi)
         solmu = self.uusi("tallenna", [paikka, data], rivi, kohde=taulu,
                           pankki=pankki, ehto=self.predikaatti, affiini=a,
@@ -544,7 +608,7 @@ class Rakentaja:
                     nimi.split("[")[0] not in elavat:
                 continue
             solmu = self.uusi("kirjoita", [arvo], self.lehti_rivi(),
-                              self.leveys(arvo), kohde=nimi)
+                              self.f.tyyppi(nimi), kohde=nimi)
             if luku is not None:
                 self.g.reunat.append(Reuna(luku, solmu, 0))
                 self.g.kantavat.append(Kantava(solmu, luku, 1, 1,
@@ -588,14 +652,19 @@ class Rakentaja:
                                                f"virta {virta}"))
 
 
-def laske(laji: str, a: int, b: int) -> int:
+def laske(laji: str, a: int, b: int, t: Tyyppi = INT) -> int:
+    """Vakiolausekkeen arvo tyypissä t (tarkka tulos katkaistuna)."""
+    # C: siirron määrä 0 ... 31. Muuten kuten Verilogissa: määrä on
+    # etumerkitön, ja liian suuri siirto työntää kaikki bitit ulos.
+    siirto = b & 31 if t.c else b if 0 <= b < SUURIN_LEVEYS else \
+        SUURIN_LEVEYS
     tulokset = {
         "+": a + b, "-": a - b, "*": a * b, "&": a & b, "|": a | b,
-        "^": a ^ b, "<<": a << (b & 31), ">>": a >> (b & 31),
+        "^": a ^ b, "<<": a << siirto, ">>": a >> siirto,
         "<": int(a < b), "<=": int(a <= b), ">": int(a > b),
         ">=": int(a >= b), "==": int(a == b), "!=": int(a != b),
     }
-    return rajaa(tulokset[laji])
+    return t.sovita(tulokset[laji])
 
 
 def samassa_kierroksessa(a: Affiini | None, b: Affiini | None) -> bool:

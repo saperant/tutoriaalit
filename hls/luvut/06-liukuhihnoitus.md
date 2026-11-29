@@ -174,7 +174,7 @@ kirjoituksen jälkeen.
 ## Pysäyttäminen
 
 Jos liukuhihnan syöte ei ole valmis, koko liukuhihnan on odotettava.
-minihls pysäyttää koko piirin yhdellä sallintasignaalilla (luku 9).
+minihls pysäyttää koko piirin yhdellä sallintasignaalilla (luku 10).
 Vitis HLS:ssä tavat ovat *stall* (oletus, koko liukuhihna pysähtyy),
 *flushable* (tyhjät vaiheet voivat edetä) ja *free-running* (vaiheet
 etenevät aina, ja voimassaolo kulkee datan mukana); ne valitaan

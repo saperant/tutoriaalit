@@ -6,9 +6,10 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from .puu import (Binaari, Ehto, Funktio, Indeksi, Jos, KaannosVirhe,
-                  Kirjoita, Lause, Lauseke, Lue, Luku, Nimi, Palauta,
-                  Parametri, Pragma, Sijoitus, Silmukka, Unaari)
+from .puu import (INT, SUURIN_LEVEYS, Binaari, Ehto, Funktio, Indeksi, Jos,
+                  KaannosVirhe, Kirjoita, Lause, Lauseke, Lue, Luku, Muunnos,
+                  Nimi, Palauta, Parametri, Pragma, Sijoitus, Silmukka,
+                  Tyyppi, Unaari)
 
 
 @dataclass(frozen=True)
@@ -28,11 +29,15 @@ SANASTO = re.compile(r"""
 """, re.VERBOSE | re.DOTALL)
 
 
-def sanat(lahde: str) -> list[Merkki]:
+def sanat(lahde: str, annetut: dict[str, str] | None = None) -> list[Merkki]:
     """Pilkkoo lähteen merkeiksi. Esikäsittelijän rivit käsitellään
     tässä: #include ohitetaan, #define on yksinkertainen vakiomakro ja
-    #pragma HLS välitetään jäsentimelle omana merkkinään."""
+    #pragma HLS välitetään jäsentimelle omana merkkinään. Komentorivillä
+    annettu makro (-DW=12) ohittaa lähteen oletuksen (#ifndef W)."""
     makrot: dict[str, list[Merkki]] = {}
+    annetut = annetut or {}
+    for nimi, arvo in annetut.items():
+        makrot[nimi] = pilko(arvo, 0, makrot)
     tulos: list[Merkki] = []
     for rivi, teksti in enumerate(lahde.splitlines(), start=1):
         alku = teksti.strip()
@@ -41,7 +46,8 @@ def sanat(lahde: str) -> list[Merkki]:
             continue
         if alku.startswith("#define"):
             osat = alku.split(maxsplit=2)
-            makrot[osat[1]] = pilko(osat[2], rivi, makrot)
+            if osat[1] not in annetut:
+                makrot[osat[1]] = pilko(osat[2], rivi, makrot)
             continue
         if alku.startswith("#"):
             continue
@@ -102,6 +108,7 @@ class Jasennin:
         self.funktion_pragmat: list[Pragma] = []
         self.paikalliset: dict[str, int] = {}
         self.vakiotaulut: dict[str, list[int]] = {}
+        self.tyypit: dict[str, Tyyppi] = {}
         self.silmukoita = 0
 
     # --- apufunktiot -------------------------------------------------
@@ -136,6 +143,28 @@ class Jasennin:
         rivi = self.nyt.rivi
         return vakioarvo(self.lauseke(), rivi)
 
+    # @alku tyyppi
+    def on_tyyppi(self) -> bool:
+        return self.nyt.laji == "nimi" and \
+            self.nyt.teksti in ("int", "luku", "uluku")
+
+    def tyyppi(self) -> Tyyppi:
+        """int, luku<N> tai uluku<N>; N on käännösaikainen vakio."""
+        merkki = self.ota()
+        if merkki.teksti == "int":
+            return INT
+        if merkki.teksti not in ("luku", "uluku"):
+            raise KaannosVirhe(merkki.rivi, "odotettiin tyyppiä, saatiin "
+                               f"'{merkki.teksti}'")
+        self.odota("<")
+        leveys = vakioarvo(self.binaari(SITOVUUS["+"]), merkki.rivi)
+        self.odota(">")
+        if not 1 <= leveys <= SUURIN_LEVEYS:
+            raise KaannosVirhe(merkki.rivi, f"leveys {leveys} ei ole "
+                               f"välillä 1...{SUURIN_LEVEYS}")
+        return Tyyppi(leveys, merkki.teksti == "luku")
+    # @loppu tyyppi
+
     # --- funktio ja parametrit -------------------------------------------
     # @alku funktio
     def funktiot(self) -> list[Funktio]:
@@ -145,7 +174,10 @@ class Jasennin:
         return tulos
 
     def funktio(self) -> Funktio:
-        palauttaa = self.ota().teksti == "int"
+        palauttaa = not self.on("void")
+        paluu = self.tyyppi() if palauttaa else INT
+        if not palauttaa:
+            self.ota()
         nimi = self.nimi()
         self.odota("(")
         parametrit = [self.parametri()]
@@ -154,11 +186,11 @@ class Jasennin:
             parametrit.append(self.parametri())
         self.odota(")")
         self.funktion_pragmat, self.paikalliset = [], {}
-        self.vakiotaulut = {}
+        self.vakiotaulut, self.tyypit = {}, {}
         runko = self.lohko(silmukan_pragmat=None)
         return Funktio(nimi, palauttaa, parametrit, runko,
                        self.funktion_pragmat, self.paikalliset,
-                       self.vakiotaulut)
+                       self.vakiotaulut, self.tyypit, paluu)
 
     def parametri(self) -> Parametri:
         if self.on("virta"):              # virta<int>& x
@@ -168,16 +200,17 @@ class Jasennin:
         vain_luku = self.on("const")
         if vain_luku:
             self.ota()
-        rivi = self.odota("int").rivi
+        rivi = self.nyt.rivi
+        tyyppi = self.tyyppi()
         if self.on("*") or self.on("&"):
             raise KaannosVirhe(rivi, "osoitin ei ole tuettu: käytä taulukkoa")
         nimi = self.nimi()
         if not self.on("["):
-            return Parametri(nimi, "skalaari")
+            return Parametri(nimi, "skalaari", tyyppi=tyyppi)
         self.ota()
         koko = self.vakio()
         self.odota("]")
-        return Parametri(nimi, "taulu", koko, vain_luku)
+        return Parametri(nimi, "taulu", koko, vain_luku, tyyppi)
     # @loppu funktio
 
     # --- lauseet -----------------------------------------------------
@@ -207,7 +240,8 @@ class Jasennin:
         if merkki.teksti in ("while", "do", "goto", "switch", "break"):
             raise KaannosVirhe(merkki.rivi, f"{merkki.teksti} ei ole tuettu "
                                "(ohjausvuon oltava vakio)")
-        if self.on("int") or self.on("const"):
+        if self.on("const") or (self.on_tyyppi() and
+                                self.katso().teksti != "("):
             return self.maarittely()
         if self.on("for"):
             return [self.silmukka(None)]
@@ -238,8 +272,11 @@ class Jasennin:
     def maarittely(self) -> list[Lause]:
         if self.on("const"):
             self.ota()
-        rivi = self.odota("int").rivi
+        rivi = self.nyt.rivi
+        tyyppi = self.tyyppi()
         nimi = self.nimi()
+        if tyyppi != INT:
+            self.tyypit[nimi] = tyyppi
         if self.on("["):
             self.ota()
             koko = self.vakio()
@@ -371,6 +408,12 @@ class Jasennin:
         return self.perus()
 
     def perus(self) -> Lauseke:
+        if self.on_tyyppi():                    # muunnos luku<8>(x)
+            tyyppi = self.tyyppi()
+            self.odota("(")
+            arvo = self.lauseke()
+            self.odota(")")
+            return Muunnos(tyyppi, arvo)
         merkki = self.ota()
         if merkki.laji == "luku":
             return Luku(int(merkki.teksti, 0))
@@ -429,5 +472,6 @@ def kierrosmaara(alku: int, vertailu: str, raja: int, askel: int,
     return maara
 
 
-def jasenna(lahde: str) -> list[Funktio]:
-    return Jasennin(sanat(lahde)).funktiot()
+def jasenna(lahde: str,
+            annetut: dict[str, str] | None = None) -> list[Funktio]:
+    return Jasennin(sanat(lahde, annetut)).funktiot()

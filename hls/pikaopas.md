@@ -17,6 +17,10 @@ subtitle: Pikaopas · ajoitus, liukuhihnat, muistit ja rajapinnat
 | `--dfg [alue]` | tietovuograafin |
 | `--asap [alue]` | ASAP, ALAP ja liikkuvuuden |
 | `--ajoitus [alue]` | operaatioiden jaksot ja valmistumisajat |
+| `--leveydet [alue]` | lausekkeiden tyypit, arvoalueet ja johtojen leveydet |
+| `--arvio` | pisin ketju, kertojien koko, summain- ja rekisteribitit |
+| `--kavenna` | johdot arvoalueen levyisiksi ennen ajoitusta |
+| `-DNIMI=ARVO` | makro lähteelle (ja C-kääntäjälle) |
 | `--kello ns` | kellojakso (oletus 10 ns) |
 | `--ulos hak` | RTL:n ja testipenkin hakemistoon |
 | `--paine` | satunnaisen vastapaineen testipenkkiin |
@@ -62,6 +66,22 @@ subtitle: Pikaopas · ajoitus, liukuhihnat, muistit ja rajapinnat
 | `dependence ... dependent=false` | riippuvuus ohitetaan | väärä tulos, jos riippuvuus on |
 | `interface mode=...` | portin protokolla | – |
 
+# Bittileveydet
+
+| Lauseke | Tyyppi (`luku<N>`, `ap_int<N>`) |
+|------------------------------|------------------------------------|
+| `a + b`, `a - b` | leveämpi + 1 bitti |
+| `a * b` | leveyksien summa |
+| *N* termin summa | termin leveys + $\lceil \log_2 N \rceil$ |
+| `a << k`, `a >> k` | `a`:n tyyppi: ulos siirtyvät bitit katoavat |
+| `a + 1` | 33 bittiä: vakio on `int` |
+| etumerkillinen ja etumerkitön | etumerkitön saa bitin lisää |
+| sijoitus kapeampaan | alimmat bitit jäävät (kierto, ei varoitusta) |
+| sijoitus leveämpään | laajennus lähteen etumerkin mukaan |
+
+C:n `uint8_t` ja `int16_t` korotetaan `int`-tyyppiin ennen laskua,
+joten ne eivät ole bittitarkkoja malleja.
+
 # II:n esteet
 
 | Raportin syy | Korjaus |
@@ -77,7 +97,7 @@ subtitle: Pikaopas · ajoitus, liukuhihnat, muistit ja rajapinnat
 | Parametri | Protokolla | Portit |
 |----------------------|------------------|----------------------------------|
 | funktio | `ap_ctrl_hs` | `ap_start`, `ap_done`, `ap_idle`, `ap_ready` |
-| `int k` | `ap_none` | `k`, vakaa koko ajon |
+| `int k`, `luku<N> k` | `ap_none` | `k`, vakaa koko ajon |
 | `int a[N]` | `ap_memory` | `a_address0`, `a_ce0`, `a_q0`; `a_address1`, `a_we1`, `a_d1` |
 | `virta<int>& x` | `axis` | `x_TDATA`, `x_TVALID`, `x_TREADY` |
 | paluuarvo | `ap_return` | voimassa, kun `ap_done` |
@@ -106,4 +126,6 @@ odottaa `TREADY`:tä; data pysyy, kunnes siirto tapahtuu.
 - Yhteissimulaatio jokaisen pragman jälkeen; väärä `dependence`
   läpäisee C-simulaation.
 - Toistuvat arvot, ääriarvot ja satunnainen vastapaine testivektoreihin.
+- Liian kapea tyyppi: C ja RTL ovat samat ja väärin. Vertaa leveään
+  viitemalliin tyyppien ääriarvoilla.
 - Latenssi simulaatiosta, vertaa raporttiin.

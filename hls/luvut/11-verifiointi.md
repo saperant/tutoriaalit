@@ -60,13 +60,15 @@ pysäyttävät ohjelman ensimmäiseen virheeseen.
 
 Pistetulo suurilla syötteillä:
 
-```{.tuloste tiedosto="esimerkit/10-verifiointi/odotettu"}
+```{.tuloste tiedosto="esimerkit/11-verifiointi/odotettu"}
 ```
 
 Sanitoija löysi ylivuodon summassa. Korjaus on suunnittelupäätös:
-leveämpi summa (`long long` tai `ap_int<48>`), syötteiden rajaaminen
+tarpeen mukaan mitoitettu summa (luku 9), syötteiden rajaaminen
 tai saturoiva laskenta (taito *Lukujen esitys ja kiinteän pilkun
-aritmetiikka*).
+aritmetiikka*). Sanitoija näkee vain C:n omien tyyppien ylivuodon:
+`luku<N>`:n ja `ap_int`:n ylivuoto on määritelty kierto, josta ei tule
+varoitusta.
 AddressSanitizer löytää samalla tavalla taulukon rajojen ylitykset,
 jotka laitteistossa lukisivat hiljaa väärää muistia.
 
@@ -108,7 +110,7 @@ Esimerkeissä yhteissimulaatio on jo löytänyt kaksi virhetyyppiä:
 - **Väärä pragma** (luku 8): `dependence false` teki histogrammista
   nopean ja väärän. C-simulaatio ei voi löytää tällaista virhettä, koska
   kääntäjä ei tunne pragmaa.
-- **Protokollavirheet** (luku 9): testi vastapaineella todentaa, että
+- **Protokollavirheet** (luku 10): testi vastapaineella todentaa, että
   ydin pysähtyy oikein. Ilman vastapainetta väärin kytketty
   `TREADY` voisi jäädä huomaamatta.
 
@@ -116,6 +118,11 @@ Kolmas virhetyyppi ovat työkalun omat virheet. Niitä on harvoin, mutta
 niitä on: jokainen suuri HLS-työkalu on joskus tuottanut väärää RTL:ää
 jollekin rakenteelle. Yhteissimulaatio on ainoa tavallinen menetelmä,
 joka löytää ne.
+
+Yhtä virhetyyppiä yhteissimulaatio ei löydä: liian kapea tyyppi
+katkaisee arvon samalla tavalla C-mallissa ja RTL:ssä (luku 9). Se
+löytyy vain vertaamalla viitemalliin, joka on laskettu leveämmillä
+tyypeillä, ja testivektoreilla, jotka kattavat ääriarvot.
 
 ## Regressio ja mallitiedostot
 
@@ -148,8 +155,8 @@ sitä käytetään ohjauslogiikalle ja pienille lohkoille.
   että C ja RTL voivat erota.
 - **Yhteissimulaatio jokaisen pragman jälkeen.** Pragmat eivät muuta
   C-simulaatiota, joten vain yhteissimulaatio todentaa ne.
-- **Testivektorit kattamaan riippuvuudet ja protokollat.** Toistuvat
-  arvot, ääriarvot ja satunnainen vastapaine.
+- **Testivektorit kattamaan riippuvuudet, protokollat ja leveydet.**
+  Toistuvat arvot, tyyppien ääriarvot ja satunnainen vastapaine.
 - **Mittaa latenssi simulaatiosta** ja vertaa raporttiin. Ero kertoo
   yleensä datasta riippuvasta ohjauksesta tai rajapinnan pysähdyksistä.
 

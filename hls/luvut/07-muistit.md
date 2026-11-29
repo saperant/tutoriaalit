@@ -113,7 +113,7 @@ jakotapa valitaan sen mukaan, miten silmukka taulukkoa lukee.
   kahteen lohkoon, mutta 16 pankkia vie 16 lohkoa, joista suurin osa on
   tyhjää. Pienet pankit toteutetaan LUTRAMina tai rekistereinä.
 - **Täysi jako tekee rekistereitä.** `complete` on oikea valinta
-  viivelinjoille ja pienille kerroinlistoille (luku 9), mutta 1 024
+  viivelinjoille ja pienille kerroinlistoille (luku 10), mutta 1 024
   alkion taulukko rekistereinä on hyvin suuri, ja muuttuvalla indeksillä
   sen lukeminen vaatii 1 024 syötteen multiplekserin.
 - **Muotoilu on vaihtoehto.** Vitis HLS:n `array_reshape` yhdistää

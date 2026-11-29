@@ -1,0 +1,8 @@
+mac_int.cpp --top mac --ajoitus summa --arvio
+mac.cpp --top mac --ajoitus summa --leveydet summa --arvio
+mac_int.cpp --top mac --kello 8 --arvio
+mac.cpp --top mac --kello 8 --arvio
+mac.cpp --top mac -DW=8 --arvio
+mac.cpp --top mac -DW=16 --arvio
+mac.cpp --top mac -DW=24 --arvio
+mac.cpp --top mac -DW=32 --arvio

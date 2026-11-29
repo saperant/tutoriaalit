@@ -1,6 +1,6 @@
-// lahde: 09-fir/fir.v
+// lahde: 10-fir/fir.v
 // vcd: --kello clk --signaalit x_TVALID,x_TREADY,x_TDATA,y_TVALID,y_TREADY,y_nro --alku 3 --jaksot 22 --kanta d --naytteistys ennen
-// 09-fir:n RTL vastapaineen kanssa: lähettäjä pitää taukoja (x_TVALID)
+// 10-fir:n RTL vastapaineen kanssa: lähettäjä pitää taukoja (x_TVALID)
 // ja vastaanottaja ei aina ole valmis (y_TREADY). Syöte on juokseva
 // numero 1, 2, 3, ..., joka kasvaa jokaisella siirrolla, ja y_nro
 // laskee siirtyneet tulokset. Arvot

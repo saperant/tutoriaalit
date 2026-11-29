@@ -1,0 +1,12 @@
+# @alku ajo1
+$ minihls leveys.cpp --top f
+virhe: leveys.cpp: rivi 4: tuloksen leveys 80 ylittää 64 bittiä: lisää muunnos
+# @loppu ajo1
+# @alku ajo2
+$ minihls haarat.cpp --top f
+virhe: haarat.cpp: rivi 4: ?:-haarojen tyypit luku<8> ja luku<9> eroavat
+# @loppu ajo2
+# @alku ajo3
+$ minihls tyyppi.cpp --top f
+virhe: tyyppi.cpp: rivi 3: leveys 65 ei ole välillä 1...64
+# @loppu ajo3

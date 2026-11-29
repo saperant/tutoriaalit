@@ -89,7 +89,7 @@ seuraavaan, saavat aina oman rekisterin (`m_s`).
 
 Luvun 1 pistetulosta tuotettu Verilog on kokonaisuudessaan noin sata
 riviä. Moduulin portit noudattavat Vitis HLS:n nimeämistä, joka
-esitellään luvussa 9:
+esitellään luvussa 10:
 
 ```{.verilog tiedosto="esimerkit/01-mac/mac.v" osa="portit"}
 ```

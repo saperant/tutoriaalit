@@ -2,17 +2,39 @@
 //
 // C-testipenkki kirjaa jokaisen tapauksen syötteet ja odotetut tulokset.
 // tallenna() kirjoittaa ne tiedostoihin nimi.in.hex ja nimi.out.hex
-// (32-bittisinä heksalukuina, yksi rivillä) sekä tapausten määrän
-// tiedostoon tapaukset.hex. minihls:n testipenkki lukee samat tiedostot.
+// (heksalukuina, yksi rivillä: int 32-bittisenä, luku<N> ja uluku<N>
+// N-bittisenä) sekä tapausten määrän tiedostoon tapaukset.hex. minihls:n
+// testipenkki lukee samat tiedostot.
 #pragma once
+#include <concepts>
 #include <cstdint>
 #include <cstdio>
 #include <map>
+#include <ranges>
 #include <span>
 #include <string>
 #include <vector>
 
 namespace vektorit {
+
+// Tyyppi, jolla on leveys ja bittikuvio (luku.hpp: luku<N>, uluku<N>).
+// Mallien parametreilla on pitkät nimet, koska ytimet määrittelevät
+// lyhyitä makroja ennen tätä otsaketta.
+template <typename Tyyppi>
+concept Levea = requires(const Tyyppi& x) {
+    { Tyyppi::leveys } -> std::convertible_to<int>;
+    { x.bitit() } -> std::convertible_to<std::uint64_t>;
+};
+
+// Yksi arvo tiedostossa: bittikuvio ja heksanumeroiden määrä.
+struct Arvo {
+    Arvo(int x) : bitit(static_cast<std::uint32_t>(x)), numeroita(8) {}
+    template <Levea Tyyppi>
+    Arvo(const Tyyppi& x)
+        : bitit(x.bitit()), numeroita((Tyyppi::leveys + 3) / 4) {}
+    std::uint64_t bitit;
+    int numeroita;
+};
 
 class Tallennin {
 public:
@@ -30,6 +52,27 @@ public:
     void tapaus_valmis() { ++tapauksia_; }
     // @loppu tallennin
 
+    // Samat kutsut tyypeille luku<N> ja uluku<N>.
+    template <std::ranges::contiguous_range Alue>
+        requires Levea<std::ranges::range_value_t<Alue>>
+    void syote(const std::string& nimi, const Alue& arvot) {
+        syotteet_[nimi].insert(syotteet_[nimi].end(), arvot.begin(),
+                               arvot.end());
+    }
+    template <Levea Tyyppi>
+    void syote(const std::string& nimi, Tyyppi arvo) {
+        syotteet_[nimi].push_back(arvo);
+    }
+    template <std::ranges::contiguous_range Alue>
+        requires Levea<std::ranges::range_value_t<Alue>>
+    void odotettu(const std::string& nimi, const Alue& arvot) {
+        odotetut_[nimi].insert(odotetut_[nimi].end(), arvot.begin(),
+                               arvot.end());
+    }
+    template <Levea Tyyppi> void paluu(Tyyppi arvo) {
+        odotetut_["paluu"].push_back(arvo);
+    }
+
     int tapauksia() const { return tapauksia_; }
 
     bool tallenna() const {
@@ -42,19 +85,20 @@ public:
     }
 
 private:
-    static void lisaa(std::vector<int>& kohde, std::span<const int> arvot) {
+    static void lisaa(std::vector<Arvo>& kohde, std::span<const int> arvot) {
         kohde.insert(kohde.end(), arvot.begin(), arvot.end());
     }
     static bool kirjoita(const std::string& nimi,
-                         const std::vector<int>& arvot) {
+                         const std::vector<Arvo>& arvot) {
         std::FILE* f = std::fopen(nimi.c_str(), "w");
         if (f == nullptr) return false;
-        for (int arvo : arvot)
-            std::fprintf(f, "%08x\n", static_cast<std::uint32_t>(arvo));
+        for (const Arvo& arvo : arvot)
+            std::fprintf(f, "%0*llx\n", arvo.numeroita,
+                         static_cast<unsigned long long>(arvo.bitit));
         return std::fclose(f) == 0;
     }
 
-    std::map<std::string, std::vector<int>> syotteet_, odotetut_;
+    std::map<std::string, std::vector<Arvo>> syotteet_, odotetut_;
     int tapauksia_ = 0;
 };
 

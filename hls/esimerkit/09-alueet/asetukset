@@ -1,0 +1,2 @@
+luma.cpp --top luma --leveydet kuva --ajoitus kuva --arvio
+luma.cpp --top luma --kavenna --leveydet kuva --ajoitus kuva --arvio

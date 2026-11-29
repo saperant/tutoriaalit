@@ -8,14 +8,16 @@ yhteissimulaatio:
 
 1. **Oikea C++ ensin.** Ydin ja testipenkki, viitemalli ja sanitoijat.
    Älä lisää pragmoja ennen kuin C-simulaatio menee läpi.
-2. **Lähtötaso.** Syntetisoi ilman pragmoja ja kirjaa latenssi ja
+2. **Mitoita tyypit.** Portit, muistit ja silmukan yli elävät muuttujat
+   pahimman tapauksen mukaan, ja testi tyyppien ääriarvoilla.
+3. **Lähtötaso.** Syntetisoi ilman pragmoja ja kirjaa latenssi ja
    resurssit. Lähtötaso on vertailukohta kaikille muutoksille.
-3. **Liukuhihnoita sisimmät silmukat** ja tavoittele II = 1.
-4. **Poista II:n esteet** raportin syyn mukaan: muistiportit jakamalla
+4. **Liukuhihnoita sisimmät silmukat** ja tavoittele II = 1.
+5. **Poista II:n esteet** raportin syyn mukaan: muistiportit jakamalla
    taulukoita, takaisinkytkennät kirjoittamalla laskenta uudelleen.
-5. **Avaa**, kun muistikaista ja pinta-ala sen sallivat.
-6. **Rajapinnat** järjestelmän mukaan, ja testi vastapaineella.
-7. **Toteutus** ja ajoitusanalyysi: raportin arviot eivät korvaa
+6. **Avaa**, kun muistikaista ja pinta-ala sen sallivat.
+7. **Rajapinnat** järjestelmän mukaan, ja testi vastapaineella.
+8. **Toteutus** ja ajoitusanalyysi: raportin arviot eivät korvaa
    sijoittelun ja reitityksen tuloksia.
 
 ## Nyrkkisäännöt
@@ -27,6 +29,8 @@ yhteissimulaatio:
 | syy on muuttuja | lyhennä ketjua, siirrä laskenta takaisinkytkennän ulkopuolelle |
 | syy on taulukko (kirjoitus → luku) | jaa riippuvuus (osahistogrammit, välitys), älä ohita sitä |
 | liikaa kertojia | `allocation`, pidempi kellojakso tai vähemmän avausta |
+| kertoja tai ketju suurempi kuin data vaatii | mitoita tyypit: tulon leveys on leveyksien summa, *N* termin summa + $\lceil \log_2 N \rceil$ bittiä |
+| tulos väärin vain ääriarvoilla | tyyppi liian kapea: vertaa leveään viitemalliin |
 | avaus ei nopeuttanut | muistikaista ei riitä: jaa taulukot |
 | latenssi suuri, II = 1 | liukuhihnan täyttö toistuu: litistä silmukat |
 | RTL ei vastaa C-simulaatiota | pragma väärin, määrittelemätöntä käytöstä tai työkaluvirhe |
@@ -47,7 +51,7 @@ lähteissä.
 | yksiköiden raja | `allocation` | – | direktiivi |
 | silmukoiden litistys | `loop_flatten` | `#pragma loop_coalesce` | direktiivi |
 | virta | `hls::stream<T>` | `ihc::stream_in<T>` | `ac_channel<T>` |
-| mielivaltainen leveys | `ap_int<W>`, `ap_fixed` | `ac_int<W>`, `ac_fixed` | `ac_int<W>`, `ac_fixed` |
+| mielivaltainen leveys | `ap_int<W>`, `ap_fixed` (minihls: `luku<W>`, `uluku<W>`) | `ac_int<W>`, `ac_fixed` | `ac_int<W>`, `ac_fixed` |
 
 ## minihls:n rakenne
 
@@ -61,10 +65,11 @@ operaatioille.
 | `jasennin.py`, `puu.py` | sanasto, jäsennys, jäsennyspuu | 2 |
 | `muunnokset.py` | silmukoiden avaus, alueet | 5 |
 | `dfg.py` | tietovuograafi, if-conversion, riippuvuudet | 2, 8 |
-| `ajoitus.py` | ASAP, ALAP, listaajoitus, modulo-ajoitus | 3, 6 |
+| `tyypit.py`, `leveydet.py` | tyyppisäännöt, arvoalueanalyysi, kavennus | 9 |
+| `ajoitus.py` | ASAP, ALAP, listaajoitus, modulo-ajoitus, viivemalli | 3, 6, 9 |
 | `sidonta.py` | kertojien jakaminen, vaiherekisterit | 4, 6 |
-| `verilog.py` | tilakone, datapolku, rajapinnat | 4, 6, 9 |
-| `testipenkki.py` | yhteissimulaation testipenkki | 10 |
+| `verilog.py` | tilakone, datapolku, rajapinnat | 4, 6, 9, 10 |
+| `testipenkki.py` | yhteissimulaation testipenkki | 11 |
 | `raportti.py`, `__main__.py` | raportti, vuo | 1 |
 
 ## Jatkotaidot
@@ -72,6 +77,9 @@ operaatioille.
 Taitopuussa tämä taito on polun päässä, mutta luontevia seuraavia
 taitoja on useita:
 
+- *Lukujen esitys ja kiinteän pilkun aritmetiikka*: rinnakkainen taito,
+  jossa luvun 9 kokonaisluvuista siirrytään murtolukuihin:
+  esitysmuodon, pyöristyksen ja saturaation valinta.
 - *DSP-algoritmien laitteistototeutus*: samat suotimet ja rakenteet
   käsin kirjoitettuna RTL:nä; vertailukohta sille, mitä HLS tuottaa.
 - *SoC-integraatio*: HLS:n tuottaman ytimen liittäminen väylään ja

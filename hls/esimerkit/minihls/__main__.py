@@ -3,6 +3,7 @@
 Käyttö:
     python3 -m minihls ydin.cpp --top nimi [--kello 10] [--ulos hak]
                        [--dfg] [--asap] [--ajoitus] [--paine]
+                       [--leveydet] [--arvio] [--kavenna] [-DNIMI=ARVO]
                        [--dot ALUE]   (vain ajoitettu graafi dot-kielellä)
 """
 
@@ -17,7 +18,9 @@ from .ajoitus import listaa, liukuhihnoita
 from .dfg import Jako, Rakentaja, Silmukkatieto
 from .jasennin import jasenna
 from .muunnokset import Lehti, Ulompi, alueet, avaa, luetut
-from .puu import Funktio, KaannosVirhe, Pragma
+from .leveydet import (arvoalueet, kavenna, laskurin_tyyppi,
+                       merkitse_leveydet, raportti)
+from .puu import Funktio, KaannosVirhe, Pragma, Tyyppi
 from .raportti import ajoitus, asap_alap, dfg, dot, yhteenveto
 from .sidonta import Lehtiajoitus, sido_kertojat
 from .testipenkki import testipenkki
@@ -84,9 +87,11 @@ class Synteesi:
     jaot: dict[str, Jako]
     kertojat: dict[int, int]
     toistot: dict[int, int]
+    vakaat: dict[str, Tyyppi]
 
 
-def syntetisoi(f: Funktio, kello: float) -> Synteesi:
+def syntetisoi(f: Funktio, kello: float,
+               kavennetaan: bool = False) -> Synteesi:
     jaot, rajat, riippumattomat = funktion_pragmat(f)
     rakenne = alueet(avaa(f.runko))                   # 1. muunnokset
     parit: list[tuple[Lehti, list[Silmukkatieto]]] = []
@@ -94,6 +99,7 @@ def syntetisoi(f: Funktio, kello: float) -> Synteesi:
     tulokset: list[Lehtiajoitus] = []
     kartta: dict[int, Lehtiajoitus] = {}
     toistot: dict[int, int] = {}
+    vakaat: dict[str, Tyyppi] = {}
     seuraava = 0
     for numero, (lehti, ulommat) in enumerate(parit, start=1):
         muut = [x for x, _ in parit if x is not lehti]
@@ -102,6 +108,12 @@ def syntetisoi(f: Funktio, kello: float) -> Synteesi:
         r.lauseet(lehti.lauseet)                      # 2. tietovuograafi
         g = r.valmis(elavat)
         seuraava = r.seuraava
+        arvoalueet(f, lehti, ulommat, g)              # 2b. leveydet
+        if kavennetaan:
+            kavenna(g)
+            vakaat.update((f"m_{u.muuttuja}", laskurin_tyyppi(u))
+                          for u in ulommat)
+        merkitse_leveydet(g, f, kavennetaan, vakaat)
         syyt: list[str] = []
         if lehti.ii is not None and lehti.kierrokset > 1:
             t, syyt = liukuhihnoita(g, kello, rajat, lehti.ii)  # 3.
@@ -115,7 +127,8 @@ def syntetisoi(f: Funktio, kello: float) -> Synteesi:
         for u in ulommat:
             toistot[numero] *= u.kierrokset
     kertojat = sido_kertojat(tulokset)                # 4. sidonta
-    return Synteesi(tulokset, rakenne, kartta, jaot, kertojat, toistot)
+    return Synteesi(tulokset, rakenne, kartta, jaot, kertojat, toistot,
+                    vakaat)
 # @loppu vuo
 
 
@@ -139,18 +152,26 @@ def paaohjelma(argumentit: list[str]) -> int:
     for valitsin in ("--dfg", "--asap", "--ajoitus"):
         jasentaja.add_argument(valitsin, nargs="?", const="*",
                                metavar="ALUE")
+    jasentaja.add_argument("--leveydet", nargs="?", const="*",
+                           metavar="ALUE")
+    jasentaja.add_argument("--arvio", action="store_true")
+    jasentaja.add_argument("--kavenna", action="store_true")
+    jasentaja.add_argument("-D", action="append", default=[],
+                           metavar="NIMI=ARVO", dest="makrot")
     jasentaja.add_argument("--paine", action="store_true")
     jasentaja.add_argument("--dot", metavar="ALUE")
     a = jasentaja.parse_args(argumentit)
     try:
-        funktiot = {f.nimi: f for f in jasenna(a.lahde.read_text("utf-8"))}
+        annetut = dict(m.partition("=")[::2] for m in a.makrot)
+        funktiot = {f.nimi: f for f in jasenna(a.lahde.read_text("utf-8"),
+                                               annetut)}
         if a.top not in funktiot:
             raise KaannosVirhe(0, f"funktiota {a.top} ei löydy")
         f = funktiot[a.top]
-        s = syntetisoi(f, a.kello)
+        s = syntetisoi(f, a.kello, a.kavenna)
         lehdet, toistot, kertojat = s.lehdet, s.toistot, s.kertojat
         tuottaja = Tuottaja(f, s.jaot, lehdet, s.rakenne, s.kartta,
-                            kertojat)
+                            kertojat, s.vakaat)
         verilog = tuottaja.moduuli()
     except KaannosVirhe as virhe:
         print(f"virhe: {a.lahde.name}: {virhe}")
@@ -164,12 +185,16 @@ def paaohjelma(argumentit: list[str]) -> int:
     for x in lehdet:
         if a.dfg in ("*", x.nimi):
             tulosta(f"tietovuograafi: {x.nimi}", dfg(x.g))
+        if a.leveydet in ("*", x.nimi):
+            tulosta(f"leveydet: {x.nimi}", raportti(x.g))
         if a.asap in ("*", x.nimi):
             tulosta(f"ASAP ja ALAP: {x.nimi}", asap_alap(x.g))
         if a.ajoitus in ("*", x.nimi):
             tulosta("ajoitus", ajoitus(x, kertojat))
     kertojia = len(set(kertojat.values()))
     tulosta("", yhteenveto(f.nimi, a.kello, lehdet, toistot, kertojia))
+    if a.arvio:
+        tulosta("", arvio(lehdet, kertojat, tuottaja.kiikkubitit))
     if a.ulos is not None:
         a.ulos.mkdir(parents=True, exist_ok=True)
         (a.ulos / f"{f.nimi}.v").write_text(verilog, "utf-8")
@@ -177,6 +202,38 @@ def paaohjelma(argumentit: list[str]) -> int:
             testipenkki(tuottaja, virtamaarat(lehdet, toistot), a.paine),
             "utf-8")
     return 0
+
+
+# @alku arvio
+def arvio(lehdet: list[Lehtiajoitus], kertojat: dict[int, int],
+          kiikkubitit: int) -> list[str]:
+    """Leveyksistä riippuvat arviot: pisin kombinatorinen ketju,
+    kertojayksiköiden koko, datapolun summainten bitit ja rekisterit.
+    Kertojan koko on sen osatulojen määrä: a x b -kertoja laskee a * b
+    yhden bitin tuloa, joista tarvitaan ne, jotka osuvat tulokseen."""
+    ketju = max((v for x in lehdet for v in x.t.saapuu.values()),
+                default=0.0)
+    yksikot: dict[int, tuple[int, int, int]] = {}
+    summaimet: list[int] = []
+    for x in lehdet:
+        for s in x.g.solmut.values():
+            if s.laji == "*":
+                a, b = sorted(s.syoteleveydet, reverse=True)
+                vanha = yksikot.get(kertojat[s.id], (0, 0, 0))
+                yksikot[kertojat[s.id]] = (max(a, vanha[0]),
+                                           max(b, vanha[1]),
+                                           max(s.leveys, vanha[2]))
+            elif s.laji in ("+", "-"):
+                summaimet.append(s.leveys)
+    koot = ", ".join(f"{a} x {b}" for a, b, _ in sorted(yksikot.values()))
+    osatulot = sum(1 for a, b, tulos in yksikot.values()
+                   for i in range(a) for j in range(b) if i + j < tulos)
+    return [f"pisin ketju {ketju:.2f} ns",
+            f"kertojat {len(yksikot)}" + (
+                f" ({koot} bittiä, osatuloja {osatulot})" if koot else ""),
+            f"summaimet {len(summaimet)} ({sum(summaimet)} bittiä), "
+            f"rekisterit {kiikkubitit} bittiä"]
+# @loppu arvio
 
 
 def tulosta(otsikko: str, rivit: list[str]) -> None:

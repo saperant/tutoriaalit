@@ -44,7 +44,7 @@ kertovat syyn:
 Viimeinen virhe on hyödyllinen myös oikeassa työkalussa: indeksi 8
 on kahdeksan alkion taulukon ulkopuolella, ja koska indeksi on vakio,
 työkalu huomaa sen jo käännösaikana. Muuttuvan indeksin ylitys jää
-C-simulaation sanitoijien varaan (luku 10). Laitteistossa ylitys ei
+C-simulaation sanitoijien varaan (luku 11). Laitteistossa ylitys ei
 kaadu, vaan lukee tai kirjoittaa jonkin muun osoitteen.
 
 ## Jäsennys lyhyesti
@@ -123,10 +123,16 @@ binäärioperaatiolle:
   solmun. Muistista lukemiselle tehdään sama, kunnes samaan taulukkoon
   kirjoitetaan.
 
+Funktio laskee myös tuloksen tyypin (`tulostyyppi`) ja sovittaa arvon
+siihen (`muunna`). Tämän luvun esimerkeissä kaikki arvot ovat
+32-bittisiä `int`-lukuja, jolloin tyyppi ei muutu; muut leveydet ovat
+luvun 9 aihe.
+
 Oikeat työkalut tekevät lisäksi vakiokertolaskun muuttamisen siirroiksi
-ja yhteenlaskuiksi (`77 * r = 64r + 8r + 4r + r`), bittileveyksien
-pienentämisen arvoalueiden perusteella ja kymmeniä muita LLVM:n
-optimointeja ennen kuin ajoitus alkaa.
+ja yhteenlaskuiksi (`77 * r = 64r + 8r + 4r + r`) ja kymmeniä muita
+LLVM:n optimointeja ennen kuin ajoitus alkaa. Bittileveyksien
+pienentäminen arvoalueiden perusteella on minihls:ssä valitsimen takana
+(luku 9).
 
 ## Ehtolauseet valinnoiksi
 

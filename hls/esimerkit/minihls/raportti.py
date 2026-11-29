@@ -42,6 +42,8 @@ def kuvaus(s: Solmu) -> str:
             return tulos + f"{a[0]} ? {a[1]} : {a[2]}"
         case "laajenna":
             return tulos + f"laajenna({a[0]})"
+        case "sovita":
+            return tulos + f"{s.kieli}({a[0]})"
         case "~":
             return tulos + f"~{a[0]}"
     return tulos + f" {s.laji} ".join(a)
@@ -83,8 +85,12 @@ def ajoitus(lehti: Lehtiajoitus, kertojat: dict[int, int]) -> list[str]:
             alku = f"  {jakso:>3}" if n == 0 else "     "
             lisa = f"  [mul{kertojat[s.id]}]" if s.id in kertojat else ""
             valmis = lehti.t.saapuu[s.id]
-            aika = f"{valmis:4.1f} ns" if s.laji not in (
-                "tallenna", "kirjoita", "palauta", "kirjoita_virta") else ""
+            # Leveydestä riippuva viive voi tarvita toisen desimaalin.
+            tarkka = abs(valmis * 10 - round(valmis * 10)) > 1e-6
+            aika = f"{valmis:.2f} ns" if tarkka else f"{valmis:4.1f} ns"
+            if s.laji in ("tallenna", "kirjoita", "palauta",
+                          "kirjoita_virta"):
+                aika = ""
             rivit.append(f"{alku}  {kuvaus(s) + lisa:<44}{aika:>8}".rstrip())
     return rivit
 

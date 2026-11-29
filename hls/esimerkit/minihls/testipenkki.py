@@ -9,9 +9,16 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from .verilog import Portti, Tuottaja, bitit
+from .puu import INT, Tyyppi
+from .verilog import Portti, Tuottaja, alue, bitit
 
 ENINTAAN = 16                   # testitapauksia enintään
+
+
+def vektori(t: Tyyppi) -> str:
+    """Testivektoritaulukon alkio: int-portille 32 bittiä, muuten portin
+    oma tyyppi (vektorit.hpp kirjoittaa arvot portin levyisinä)."""
+    return alue(INT if t.c else t)
 
 
 def testipenkki(tuottaja: Tuottaja, virtamaarat: dict[str, int],
@@ -38,8 +45,9 @@ def testipenkki(tuottaja: Tuottaja, virtamaarat: dict[str, int],
     lataus, tarkistus, alustus = [], [], []
     for p in f.parametrit:
         if p.laji == "skalaari":
-            r += [f"    reg signed [31:0] {p.nimi};",
-                  f"    reg signed [31:0] {p.nimi}_syote [0:{ENINTAAN - 1}];"]
+            r += [f"    reg {alue(p.tyyppi)}{p.nimi};",
+                  f"    reg {vektori(p.tyyppi)}{p.nimi}_syote "
+                  f"[0:{ENINTAAN - 1}];"]
             alustus.append(f'        $readmemh("{p.nimi}.in.hex", '
                            f'{p.nimi}_syote);')
             lataus.append(f"            {p.nimi} = {p.nimi}_syote[tapaus];")
@@ -48,23 +56,25 @@ def testipenkki(tuottaja: Tuottaja, virtamaarat: dict[str, int],
             maara, koko = tuottaja.pankit(p.nimi)
             w = bitit(koko)
             kaikki = ENINTAAN * p.koko - 1
-            r.append(f"    reg signed [31:0] {p.nimi}_syote [0:{kaikki}];")
+            r.append(f"    reg {vektori(p.tyyppi)}{p.nimi}_syote "
+                     f"[0:{kaikki}];")
             alustus.append(f'        $readmemh("{p.nimi}.in.hex", '
                            f'{p.nimi}_syote);')
             kirjoitetaan = any(Portti(p.nimi, b, True) in tuottaja.portit
                                for b in range(maara))
             if kirjoitetaan:
-                r.append(f"    reg signed [31:0] {p.nimi}_odotettu "
+                r.append(f"    reg {vektori(p.tyyppi)}{p.nimi}_odotettu "
                          f"[0:{kaikki}];")
                 alustus.append(f'        $readmemh("{p.nimi}.out.hex", '
                                f'{p.nimi}_odotettu);')
             for b in range(maara):
                 nimi = tuottaja.pankin_nimi(p.nimi, b)
-                r.append(f"    reg signed [31:0] {nimi}_m [0:{koko - 1}];")
+                r.append(f"    reg {alue(p.tyyppi)}{nimi}_m "
+                         f"[0:{koko - 1}];")
                 if Portti(p.nimi, b, False) in tuottaja.portit:
                     r += [f"    wire [{w - 1}:0] {nimi}_address0;",
                           f"    wire {nimi}_ce0;",
-                          f"    reg signed [31:0] {nimi}_q0;",
+                          f"    reg {alue(p.tyyppi)}{nimi}_q0;",
                           "    always @(posedge clk)",
                           f"        if ({nimi}_ce0) {nimi}_q0 <= "
                           f"{nimi}_m[{nimi}_address0];"]
@@ -74,7 +84,7 @@ def testipenkki(tuottaja: Tuottaja, virtamaarat: dict[str, int],
                 if Portti(p.nimi, b, True) in tuottaja.portit:
                     r += [f"    wire [{w - 1}:0] {nimi}_address1;",
                           f"    wire {nimi}_we1;",
-                          f"    wire signed [31:0] {nimi}_d1;",
+                          f"    wire {alue(p.tyyppi)}{nimi}_d1;",
                           "    always @(posedge clk)",
                           f"        if ({nimi}_we1) {nimi}_m[{nimi}_address1]"
                           f" <= {nimi}_d1;"]
@@ -153,8 +163,9 @@ def testipenkki(tuottaja: Tuottaja, virtamaarat: dict[str, int],
             for portti in ("TDATA", "TVALID", "TREADY"):
                 kytkenta.append(f".{p.nimi}_{portti}({p.nimi}_{portti})")
     if f.palauttaa:
-        r += ["    wire signed [31:0] ap_return;",
-              f"    reg signed [31:0] paluu_odotettu [0:{ENINTAAN - 1}];"]
+        r += [f"    wire {alue(f.paluu)}ap_return;",
+              f"    reg {vektori(f.paluu)}paluu_odotettu "
+              f"[0:{ENINTAAN - 1}];"]
         kytkenta.append(".ap_return(ap_return)")
         alustus.append('        $readmemh("paluu.out.hex", paluu_odotettu);')
         tarkistus += [

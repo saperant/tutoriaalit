@@ -20,7 +20,7 @@ kaikki: $(ESIMERKIT) kaaviot
 #   kaaviot/mac-ap-ctrl.json   01-mac:n kättely Verilatorin VCD:stä
 #   kaaviot/luma-lohko1.dot    02-etupaa:n tietovuograafi ajoitettuna
 #   kaaviot/mac-putki.json     sama 06-liukuhihnan RTL:llä (II = 1)
-#   kaaviot/fir-virta.json     09-fir:n AXI-Stream-kättely vastapaineella
+#   kaaviot/fir-virta.json     10-fir:n AXI-Stream-kättely vastapaineella
 # Simulaation kääre ja kaaviot.py:n valitsimet ovat tiedostossa
 # kaaviot/<nimi>.kaavio (otsakerivit lahde: ja vcd:).
 KAAVIOTYOKALU := $(abspath ../../yhteiset/kaaviot.py)

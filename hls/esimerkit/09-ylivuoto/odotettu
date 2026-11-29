@@ -1,0 +1,20 @@
+# @alku ajo1
+$ minihls mac.cpp --top mac
+minihls: mac, kellojakso 10 ns
+alue           kierr. pituus  II vaiheet latenssi toistot
+lohko1              1      1   1       1        1       1
+summa               8      2   2       1       16       1
+lohko3              1      1   1       1        1       1
+latenssi 19 jaksoa (alueet 18, käynnistys 1)
+kertojia 1, summaimia 1, vertailuja 0, valintoja 0
+$ ./csim
+tapaus 0: tarkka summa  8388608, ydin        0  ylivuoto
+tapaus 1: tarkka summa    20296, ydin    20296
+tapaus 2: tarkka summa  -255876, ydin  -255876
+tapaus 3: tarkka summa   210865, ydin   210865
+tapaus 4: tarkka summa  -623390, ydin  -623390
+tapaus 5: tarkka summa   977658, ydin   977658
+C-simulaatio: 6 tapausta, ylivuotoja 1, mallin virheitä 0
+$ verilator: C/RTL-yhteissimulaatio
+RTL-simulaatio: 6 tapausta, latenssi 19 jaksoa, virheitä 0
+# @loppu ajo1

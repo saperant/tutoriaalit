@@ -1,0 +1,220 @@
+# @alku ajo1
+$ minihls mac_int.cpp --top mac --ajoitus summa --arvio
+== ajoitus
+summa: pituus 2, II 2, vaiheita 1
+    0  t2 = i (kierros)                              0.0 ns
+       t3 = x[t2]                                    1.5 ns
+       t4 = c[t2]                                    1.5 ns
+    1  t1 = s                                        0.0 ns
+       t5 = t3 * t4  [mul0]                          7.5 ns
+       t6 = t1 + t5                                  9.5 ns
+       s = t6
+minihls: mac, kellojakso 10 ns
+alue           kierr. pituus  II vaiheet latenssi toistot
+lohko1              1      1   1       1        1       1
+summa               8      2   2       1       16       1
+lohko3              1      1   1       1        1       1
+latenssi 19 jaksoa (alueet 18, käynnistys 1)
+kertojia 1, summaimia 1, vertailuja 0, valintoja 0
+pisin ketju 9.50 ns
+kertojat 1 (32 x 32 bittiä, osatuloja 528)
+summaimet 1 (32 bittiä), rekisterit 71 bittiä
+$ yosys: mac
+kertojat 1 (1 x 32 bittiä)
+summaimet ja vähentimet 3
+multiplekserit 87 bittiä
+kiikut 71 bittiä
+leveimmät: kertoja 32 bittiä, summain 32 bittiä
+iCE40: LUT4 1426, SB_CARRY 24, kiikut 73
+$ ./csim
+C-simulaatio: 6 tapausta, virheitä 0
+$ verilator: C/RTL-yhteissimulaatio
+RTL-simulaatio: 6 tapausta, latenssi 19 jaksoa, virheitä 0
+# @loppu ajo1
+# @alku ajo2
+$ minihls mac.cpp --top mac --ajoitus summa --leveydet summa --arvio
+== leveydet: summa
+operaatio               tyyppi     arvoalue                        johto
+t1 = s                  luku<25>   -16777216 ... 16777215       luku<25>
+t2 = i (kierros)        int        0 ... 7                           int
+t3 = x[t2]              luku<12>   -2048 ... 2047               luku<12>
+t4 = c[t2]              luku<10>   -512 ... 511                 luku<10>
+t5 = t3 * t4            luku<22>   -1048064 ... 1048576         luku<22>
+t6 = t1 + t5            luku<26>   -17825280 ... 17825791       luku<26>
+t7 = luku<25>(t6)       luku<25>   -16777216 ... 16777215       luku<25>
+== ajoitus
+summa: pituus 2, II 2, vaiheita 1
+    0  t2 = i (kierros)                              0.0 ns
+       t3 = x[t2]                                    1.5 ns
+       t4 = c[t2]                                    1.5 ns
+    1  t1 = s                                        0.0 ns
+       t5 = t3 * t4  [mul0]                         4.35 ns
+       t6 = t1 + t5                                 6.05 ns
+       t7 = luku<25>(t6)                            6.05 ns
+       s = t7
+minihls: mac, kellojakso 10 ns
+alue           kierr. pituus  II vaiheet latenssi toistot
+lohko1              1      1   1       1        1       1
+summa               8      2   2       1       16       1
+lohko3              1      1   1       1        1       1
+latenssi 19 jaksoa (alueet 18, käynnistys 1)
+kertojia 1, summaimia 1, vertailuja 0, valintoja 0
+pisin ketju 6.05 ns
+kertojat 1 (12 x 10 bittiä, osatuloja 120)
+summaimet 1 (26 bittiä), rekisterit 57 bittiä
+$ yosys: mac
+kertojat 1 (1 x 22 bittiä)
+summaimet ja vähentimet 3
+multiplekserit 73 bittiä
+kiikut 57 bittiä
+leveimmät: kertoja 22 bittiä, summain 25 bittiä
+iCE40: LUT4 387, SB_CARRY 40, kiikut 59
+$ ./csim
+C-simulaatio: 6 tapausta, virheitä 0
+$ verilator: C/RTL-yhteissimulaatio
+RTL-simulaatio: 6 tapausta, latenssi 19 jaksoa, virheitä 0
+# @loppu ajo2
+# @alku ajo3
+$ minihls mac_int.cpp --top mac --kello 8 --arvio
+minihls: mac, kellojakso 8 ns
+alue           kierr. pituus  II vaiheet latenssi toistot
+lohko1              1      1   1       1        1       1
+summa               8      3   3       1       24       1
+lohko3              1      1   1       1        1       1
+latenssi 27 jaksoa (alueet 26, käynnistys 1)
+kertojia 1, summaimia 1, vertailuja 0, valintoja 0
+pisin ketju 7.50 ns
+kertojat 1 (32 x 32 bittiä, osatuloja 528)
+summaimet 1 (32 bittiä), rekisterit 104 bittiä
+$ yosys: mac
+kertojat 1 (1 x 32 bittiä)
+summaimet ja vähentimet 3
+multiplekserit 89 bittiä
+kiikut 104 bittiä
+leveimmät: kertoja 32 bittiä, summain 32 bittiä
+iCE40: LUT4 1407, SB_CARRY 54, kiikut 106
+$ ./csim
+C-simulaatio: 6 tapausta, virheitä 0
+$ verilator: C/RTL-yhteissimulaatio
+RTL-simulaatio: 6 tapausta, latenssi 27 jaksoa, virheitä 0
+# @loppu ajo3
+# @alku ajo4
+$ minihls mac.cpp --top mac --kello 8 --arvio
+minihls: mac, kellojakso 8 ns
+alue           kierr. pituus  II vaiheet latenssi toistot
+lohko1              1      1   1       1        1       1
+summa               8      2   2       1       16       1
+lohko3              1      1   1       1        1       1
+latenssi 19 jaksoa (alueet 18, käynnistys 1)
+kertojia 1, summaimia 1, vertailuja 0, valintoja 0
+pisin ketju 6.05 ns
+kertojat 1 (12 x 10 bittiä, osatuloja 120)
+summaimet 1 (26 bittiä), rekisterit 57 bittiä
+$ yosys: mac
+kertojat 1 (1 x 22 bittiä)
+summaimet ja vähentimet 3
+multiplekserit 73 bittiä
+kiikut 57 bittiä
+leveimmät: kertoja 22 bittiä, summain 25 bittiä
+iCE40: LUT4 387, SB_CARRY 40, kiikut 59
+$ ./csim
+C-simulaatio: 6 tapausta, virheitä 0
+$ verilator: C/RTL-yhteissimulaatio
+RTL-simulaatio: 6 tapausta, latenssi 19 jaksoa, virheitä 0
+# @loppu ajo4
+# @alku ajo5
+$ minihls mac.cpp --top mac -DW=8 --arvio
+minihls: mac, kellojakso 10 ns
+alue           kierr. pituus  II vaiheet latenssi toistot
+lohko1              1      1   1       1        1       1
+summa               8      2   2       1       16       1
+lohko3              1      1   1       1        1       1
+latenssi 19 jaksoa (alueet 18, käynnistys 1)
+kertojia 1, summaimia 1, vertailuja 0, valintoja 0
+pisin ketju 5.55 ns
+kertojat 1 (10 x 8 bittiä, osatuloja 80)
+summaimet 1 (22 bittiä), rekisterit 49 bittiä
+$ yosys: mac
+kertojat 1 (1 x 18 bittiä)
+summaimet ja vähentimet 3
+multiplekserit 65 bittiä
+kiikut 49 bittiä
+leveimmät: kertoja 18 bittiä, summain 21 bittiä
+iCE40: LUT4 258, SB_CARRY 33, kiikut 51
+$ ./csim
+C-simulaatio: 6 tapausta, virheitä 0
+$ verilator: C/RTL-yhteissimulaatio
+RTL-simulaatio: 6 tapausta, latenssi 19 jaksoa, virheitä 0
+# @loppu ajo5
+# @alku ajo6
+$ minihls mac.cpp --top mac -DW=16 --arvio
+minihls: mac, kellojakso 10 ns
+alue           kierr. pituus  II vaiheet latenssi toistot
+lohko1              1      1   1       1        1       1
+summa               8      2   2       1       16       1
+lohko3              1      1   1       1        1       1
+latenssi 19 jaksoa (alueet 18, käynnistys 1)
+kertojia 1, summaimia 1, vertailuja 0, valintoja 0
+pisin ketju 6.55 ns
+kertojat 1 (16 x 10 bittiä, osatuloja 160)
+summaimet 1 (30 bittiä), rekisterit 65 bittiä
+$ yosys: mac
+kertojat 1 (1 x 26 bittiä)
+summaimet ja vähentimet 3
+multiplekserit 81 bittiä
+kiikut 65 bittiä
+leveimmät: kertoja 26 bittiä, summain 29 bittiä
+iCE40: LUT4 491, SB_CARRY 48, kiikut 67
+$ ./csim
+C-simulaatio: 6 tapausta, virheitä 0
+$ verilator: C/RTL-yhteissimulaatio
+RTL-simulaatio: 6 tapausta, latenssi 19 jaksoa, virheitä 0
+# @loppu ajo6
+# @alku ajo7
+$ minihls mac.cpp --top mac -DW=24 --arvio
+minihls: mac, kellojakso 10 ns
+alue           kierr. pituus  II vaiheet latenssi toistot
+lohko1              1      1   1       1        1       1
+summa               8      2   2       1       16       1
+lohko3              1      1   1       1        1       1
+latenssi 19 jaksoa (alueet 18, käynnistys 1)
+kertojia 1, summaimia 1, vertailuja 0, valintoja 0
+pisin ketju 7.55 ns
+kertojat 1 (24 x 10 bittiä, osatuloja 240)
+summaimet 1 (38 bittiä), rekisterit 81 bittiä
+$ yosys: mac
+kertojat 1 (1 x 34 bittiä)
+summaimet ja vähentimet 3
+multiplekserit 97 bittiä
+kiikut 81 bittiä
+leveimmät: kertoja 34 bittiä, summain 37 bittiä
+iCE40: LUT4 700, SB_CARRY 64, kiikut 83
+$ ./csim
+C-simulaatio: 6 tapausta, virheitä 0
+$ verilator: C/RTL-yhteissimulaatio
+RTL-simulaatio: 6 tapausta, latenssi 19 jaksoa, virheitä 0
+# @loppu ajo7
+# @alku ajo8
+$ minihls mac.cpp --top mac -DW=32 --arvio
+minihls: mac, kellojakso 10 ns
+alue           kierr. pituus  II vaiheet latenssi toistot
+lohko1              1      1   1       1        1       1
+summa               8      2   2       1       16       1
+lohko3              1      1   1       1        1       1
+latenssi 19 jaksoa (alueet 18, käynnistys 1)
+kertojia 1, summaimia 1, vertailuja 0, valintoja 0
+pisin ketju 8.55 ns
+kertojat 1 (32 x 10 bittiä, osatuloja 320)
+summaimet 1 (46 bittiä), rekisterit 97 bittiä
+$ yosys: mac
+kertojat 1 (1 x 42 bittiä)
+summaimet ja vähentimet 3
+multiplekserit 113 bittiä
+kiikut 97 bittiä
+leveimmät: kertoja 42 bittiä, summain 45 bittiä
+iCE40: LUT4 908, SB_CARRY 80, kiikut 99
+$ ./csim
+C-simulaatio: 6 tapausta, virheitä 0
+$ verilator: C/RTL-yhteissimulaatio
+RTL-simulaatio: 6 tapausta, latenssi 19 jaksoa, virheitä 0
+# @loppu ajo8

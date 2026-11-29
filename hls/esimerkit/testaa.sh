@@ -12,9 +12,11 @@
 #   3. C/RTL-yhteissimulaatio tuotetulla testipenkillä.
 # Jos hakemistossa on lähteen nimeä vastaava mallitiedosto mac.v tai
 # mac.tb.sv (lähteelle mac.cpp), tuotetun RTL:n tai testipenkin on oltava
-# sama. Tiedosto yosys pyytää resurssiraportin. Tiedosto kaatuu
+# sama. Tiedosto yosys pyytää resurssiraportin; jos tiedostossa lukee
+# ice40, piiri myös syntetisoidaan iCE40-FPGA:n soluiksi. Tiedosto kaatuu
 # tarkoittaa, että minihls:n odotetaan ilmoittavan virheestä, ja
 # csim-kaatuu, että C-simulaation odotetaan pysähtyvän sanitoijaan.
+# Valitsin -DNIMI=ARVO välitetään sekä minihls:lle että C-kääntäjälle.
 set -euo pipefail
 cd "$(dirname "$0")"
 # Verilator kutsuu makea: ylemmän maken valitsimet eivät kuulu sille.
@@ -38,7 +40,10 @@ aja() {
         n=$((n + 1))
         echo "# @alku ajo$n"
         local lahde=${rivi[0]} valitsimet=("${rivi[@]:1}")
-        local ulos=$tyo/ajo$n ylin
+        local ulos=$tyo/ajo$n ylin makrot=() v
+        for v in "${valitsimet[@]}"; do
+            [[ $v != -D* ]] || makrot+=("$v")
+        done
         ylin=$(sed -n 's/.*--top \([a-z_0-9]*\).*/\1/p' <<< "${rivi[*]}")
         echo "\$ minihls ${rivi[*]}"
         if ! python3 -m minihls "$hak/$lahde" "${valitsimet[@]}" \
@@ -63,11 +68,19 @@ aja() {
                 stat -width" > /dev/null ||
                 return 1
             python3 tyokalut/yosys_stat.py "$ulos/stat.txt" || return 1
+            if grep -q ice40 "$hak/yosys"; then
+                # Kohdepiirin solut: hakutaulut, muistibittiketjut, kiikut.
+                yosys -q -p "read_verilog $ulos/$ylin.v; \
+                    synth_ice40 -top $ylin; tee -o $ulos/ice40.txt stat" \
+                    > /dev/null || return 1
+                python3 tyokalut/yosys_stat.py --ice40 "$ulos/ice40.txt" \
+                    "$ulos/stat.txt" || return 1
+            fi
         fi
         [[ -f $hak/testi.cpp ]] || continue
         echo "\$ ./csim"
         "$CXX" "${CXXFLAGS[@]}" -I"$hak" -DYDIN="\"$lahde\"" \
-            "$hak/testi.cpp" -o "$ulos/csim" || return 1
+            "${makrot[@]}" "$hak/testi.cpp" -o "$ulos/csim" || return 1
         if [[ -f $hak/csim-kaatuu ]]; then
             # Odotettu virhe: sanitoijan ilmoitus riveille taitettuna.
             (cd "$ulos" && ! ./csim 2>&1) | fold -s -w 78 |

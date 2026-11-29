@@ -1,0 +1,98 @@
+# @alku ajo1
+$ minihls luma.cpp --top luma --leveydet kuva --ajoitus kuva --arvio
+== leveydet: kuva
+operaatio               tyyppi     arvoalue                        johto
+t0 = i (kierros)        int        0 ... 15                          int
+t1 = r[t0]              uluku<8>   0 ... 255                    uluku<8>
+t2 = t1 * 77            luku<40>   0 ... 19635                  luku<40>
+t3 = g[t0]              uluku<8>   0 ... 255                    uluku<8>
+t4 = t3 * 150           luku<40>   0 ... 38250                  luku<40>
+t5 = t2 + t4            luku<41>   0 ... 57885                  luku<41>
+t6 = b[t0]              uluku<8>   0 ... 255                    uluku<8>
+t7 = t6 * 29            luku<40>   0 ... 7395                   luku<40>
+t8 = t5 + t7            luku<42>   0 ... 65280                  luku<42>
+t9 = t8 >> 8            luku<42>   0 ... 255                    luku<42>
+t10 = uluku<8>(t9)      uluku<8>   0 ... 255                    uluku<8>
+== ajoitus
+kuva: pituus 3, II 3, vaiheita 1
+    0  t0 = i (kierros)                              0.0 ns
+       t1 = r[t0]                                    1.5 ns
+       t3 = g[t0]                                    1.5 ns
+       t6 = b[t0]                                    1.5 ns
+    1  t2 = t1 * 77  [mul0]                          5.7 ns
+       t4 = t3 * 150  [mul1]                         5.7 ns
+       t5 = t2 + t4                                 8.15 ns
+       t7 = t6 * 29  [mul2]                          5.7 ns
+    2  t8 = t5 + t7                                  2.5 ns
+       t9 = t8 >> 8                                  2.5 ns
+       t10 = uluku<8>(t9)                            2.5 ns
+       y[t0] = t10
+minihls: luma, kellojakso 10 ns
+alue           kierr. pituus  II vaiheet latenssi toistot
+kuva               16      3   3       1       48       1
+latenssi 49 jaksoa (alueet 48, käynnistys 1)
+kertojia 3, summaimia 2, vertailuja 0, valintoja 0
+pisin ketju 8.15 ns
+kertojat 3 (32 x 8, 32 x 8, 32 x 8 bittiä, osatuloja 768)
+summaimet 2 (83 bittiä), rekisterit 121 bittiä
+$ yosys: luma
+kertojat 3 (1 x 13 bittiä, 2 x 15 bittiä)
+summaimet ja vähentimet 4
+multiplekserit 30 bittiä
+kiikut 41 bittiä
+leveimmät: kertoja 15 bittiä, summain 16 bittiä
+iCE40: LUT4 203, SB_CARRY 44, kiikut 42
+$ ./csim
+C-simulaatio: 4 tapausta, virheitä 0
+$ verilator: C/RTL-yhteissimulaatio
+RTL-simulaatio: 4 tapausta, latenssi 49 jaksoa, virheitä 0
+# @loppu ajo1
+# @alku ajo2
+$ minihls luma.cpp --top luma --kavenna --leveydet kuva --ajoitus kuva --arvio
+== leveydet: kuva
+operaatio               tyyppi     arvoalue                        johto
+t0 = i (kierros)        int        0 ... 15                     uluku<4>
+t1 = r[t0]              uluku<8>   0 ... 255                    uluku<8>
+t2 = t1 * 77            luku<40>   0 ... 19635                 uluku<15>
+t3 = g[t0]              uluku<8>   0 ... 255                    uluku<8>
+t4 = t3 * 150           luku<40>   0 ... 38250                 uluku<16>
+t5 = t2 + t4            luku<41>   0 ... 57885                 uluku<16>
+t6 = b[t0]              uluku<8>   0 ... 255                    uluku<8>
+t7 = t6 * 29            luku<40>   0 ... 7395                  uluku<13>
+t8 = t5 + t7            luku<42>   0 ... 65280                 uluku<16>
+t9 = t8 >> 8            luku<42>   0 ... 255                    uluku<8>
+t10 = uluku<8>(t9)      uluku<8>   0 ... 255                    uluku<8>
+== ajoitus
+kuva: pituus 2, II 2, vaiheita 1
+    0  t0 = i (kierros)                              0.0 ns
+       t1 = r[t0]                                    1.5 ns
+       t3 = g[t0]                                    1.5 ns
+       t6 = b[t0]                                    1.5 ns
+    1  t2 = t1 * 77  [mul0]                         3.83 ns
+       t4 = t3 * 150  [mul1]                         3.9 ns
+       t5 = t2 + t4                                  5.1 ns
+       t7 = t6 * 29  [mul2]                         3.68 ns
+       t8 = t5 + t7                                  6.3 ns
+       t9 = t8 >> 8                                  6.3 ns
+       t10 = uluku<8>(t9)                            6.3 ns
+       y[t0] = t10
+minihls: luma, kellojakso 10 ns
+alue           kierr. pituus  II vaiheet latenssi toistot
+kuva               16      2   2       1       32       1
+latenssi 33 jaksoa (alueet 32, käynnistys 1)
+kertojia 3, summaimia 2, vertailuja 0, valintoja 0
+pisin ketju 7.30 ns
+kertojat 3 (8 x 5, 8 x 7, 8 x 8 bittiä, osatuloja 160)
+summaimet 2 (32 bittiä), rekisterit 11 bittiä
+$ yosys: luma
+kertojat 3 (1 x 13 bittiä, 2 x 15 bittiä)
+summaimet ja vähentimet 4
+multiplekserit 27 bittiä
+kiikut 11 bittiä
+leveimmät: kertoja 15 bittiä, summain 16 bittiä
+iCE40: LUT4 212, SB_CARRY 23, kiikut 12
+$ ./csim
+C-simulaatio: 4 tapausta, virheitä 0
+$ verilator: C/RTL-yhteissimulaatio
+RTL-simulaatio: 4 tapausta, latenssi 33 jaksoa, virheitä 0
+# @loppu ajo2

@@ -6,8 +6,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 
 from .puu import (Binaari, Ehto, Indeksi, Jos, KaannosVirhe, Kirjoita,
-                  Lause, Lauseke, Lue, Luku, Nimi, Palauta, Sijoitus,
-                  Silmukka, Unaari)
+                  Lause, Lauseke, Lue, Luku, Muunnos, Nimi, Palauta,
+                  Sijoitus, Silmukka, Unaari)
 
 
 def korvaa(lauseke: Lauseke, nimi: str, uusi: Lauseke) -> Lauseke:
@@ -22,6 +22,8 @@ def korvaa(lauseke: Lauseke, nimi: str, uusi: Lauseke) -> Lauseke:
                            korvaa(oikea, nimi, uusi))
         case Unaari(op, arvo):
             return Unaari(op, korvaa(arvo, nimi, uusi))
+        case Muunnos(tyyppi, arvo):
+            return Muunnos(tyyppi, korvaa(arvo, nimi, uusi))
         case Ehto(e, t, f):
             return Ehto(korvaa(e, nimi, uusi), korvaa(t, nimi, uusi),
                         korvaa(f, nimi, uusi))
@@ -176,7 +178,7 @@ def lue_kaikki(lauseke: Lauseke) -> set[str]:
             return {taulu} | lue_kaikki(indeksi)
         case Binaari(_, vasen, oikea):
             return lue_kaikki(vasen) | lue_kaikki(oikea)
-        case Unaari(_, arvo):
+        case Unaari(_, arvo) | Muunnos(_, arvo):
             return lue_kaikki(arvo)
         case Ehto(e, t, f):
             return lue_kaikki(e) | lue_kaikki(t) | lue_kaikki(f)
