@@ -1,0 +1,8 @@
+ensimmäinen kertaluku ja viive
+  t =  2.0 s: y = 0.0000 (kaava 0.0000)
+  t = 13.0 s: y = 1.2642 (kaava 1.2642)
+  t = 33.0 s: y = 1.9004 (kaava 1.9004)
+toinen kertaluku
+  ylitys 37.2 % (kaava 37.2 %), huippu hetkellä 1.65 s
+integroiva prosessi
+  loppukulmakerroin 0.500 yksikköä/s, ei loppuarvoa

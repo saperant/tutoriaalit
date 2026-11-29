@@ -1,0 +1,13 @@
+jatkuva säädin taajuudella 60 rad/s: vahvistus 7.73, vaihe 33.9°
+näyteväli 1 ms
+  etenevä Euler   napa z =  0.888, vahvistus  7.73, vaihe  34.9°
+  takeneva Euler  napa z =  0.899, vahvistus  7.73, vaihe  32.9°
+  Tustin          napa z =  0.893, vahvistus  7.74, vaihe  33.9°
+näyteväli 5 ms
+  etenevä Euler   napa z =  0.438, vahvistus  7.72, vaihe  39.0°
+  takeneva Euler  napa z =  0.640, vahvistus  7.72, vaihe  29.4°
+  Tustin          napa z =  0.561, vahvistus  7.77, vaihe  33.9°
+näyteväli 20 ms
+  etenevä Euler   napa z = -1.250, vahvistus  7.26, vaihe  59.9°
+  takeneva Euler  napa z =  0.308, vahvistus  7.56, vaihe  18.2°
+  Tustin          napa z = -0.059, vahvistus  8.32, vaihe  33.7°

@@ -154,6 +154,7 @@ ne taitopuukartan sivustolla. Paikallisesti PDF rakennetaan komennolla
 | Mittaustekniikka | [`mittaustekniikka/`](mittaustekniikka/) | [mittaustekniikka.pdf](https://saperant.github.io/tutoriaalit/materiaalit/mittaustekniikka.pdf) |
 | Tekoälyn perusteet: haku, päättely ja päätöksenteko | [`tekoalyn-perusteet/`](tekoalyn-perusteet/) | [tekoalyn-perusteet.pdf](https://saperant.github.io/tutoriaalit/materiaalit/tekoalyn-perusteet.pdf) |
 | Neuroverkot ja syväoppiminen | [`neuroverkot/`](neuroverkot/) | [neuroverkot.pdf](https://saperant.github.io/tutoriaalit/materiaalit/neuroverkot.pdf) |
+| Säätötekniikka | [`saatotekniikka/`](saatotekniikka/) | [saatotekniikka.pdf](https://saperant.github.io/tutoriaalit/materiaalit/saatotekniikka.pdf) |
 | Opintopolut (taitopuu) | [`opintopolut/`](opintopolut/) | [opintopolut.pdf](https://saperant.github.io/tutoriaalit/materiaalit/opintopolut.pdf) |
 
 ## Periaatteet

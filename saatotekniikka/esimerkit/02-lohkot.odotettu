@@ -1,0 +1,14 @@
+P-säädin, staattiset vahvistukset:
+  T  = GC/(1+GC)   0.800
+  S  = 1/(1+GC)    0.200
+  GS = G/(1+GC)    0.400
+  CS = C/(1+GC)    0.400
+  navat: -0.0300 ± 0.0400j
+PI-säädin, staattiset vahvistukset:
+  T  = GC/(1+GC)   1.000
+  S  = 1/(1+GC)    0.000
+  GS = G/(1+GC)    0.000
+  CS = C/(1+GC)    0.500
+  navat: -0.0250 ± 0.0371j, -0.0100
+avoin ohjaus: lähtö muuttuu -10.0 %
+P-säätö:      lähtö muuttuu -2.2 %

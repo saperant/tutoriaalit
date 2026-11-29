@@ -1,0 +1,27 @@
+# Esimerkkien tarkistusasetukset (ruff ja mypy --strict).
+[project]
+name = "saatotekniikka-esimerkit"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2.0", "scipy==1.18.1", "control==0.10.2", "matplotlib>=3.8",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 78
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "UP", "SIM", "NPY"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+# Omat kirjastot: simulointi (luku 3), käytännön PID (luku 6) ja
+# käänteinen heiluri (luku 10).
+mypy_path = "esimerkit/03-saatopiiri:esimerkit/06-pid:esimerkit/10-heiluri"
+
+# python-control-kirjastolla ei ole tyyppitietoja.
+[[tool.mypy.overrides]]
+module = ["control", "control.*"]
+ignore_missing_imports = true

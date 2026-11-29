@@ -1,0 +1,5 @@
+vahvistus 20.0 rad/s volttia kohti
+nimittäjä: 2e-05, 0.04, 1
+navat -1975 ja -25.3 1/s
+sähköinen aikavakio  L/R         = 0.5 ms -> napa -2000 1/s
+mekaaninen aikavakio R J/(KT KE) = 40 ms -> napa -25 1/s

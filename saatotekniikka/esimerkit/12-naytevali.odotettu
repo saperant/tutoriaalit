@@ -1,0 +1,6 @@
+ näyteväli  w_s / w_c    ei laskentaviivettä          laskentaviive
+    0.5 ms        209  vara  54°, ylitys  15 %  vara  52°, ylitys  16 %
+    2.0 ms         52  vara  52°, ylitys  17 %  vara  45°, ylitys  25 %
+    5.0 ms         21  vara  46°, ylitys  23 %  vara  29°, ylitys  49 %
+   10.0 ms         10  vara  38°, ylitys  36 %  vara   3°, epästabiili
+   20.0 ms          5  vara  21°, ylitys  71 %  vara -48°, epästabiili

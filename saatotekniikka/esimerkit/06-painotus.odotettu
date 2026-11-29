@@ -1,0 +1,5 @@
+                  ylitys  nousu  suurin teho  häiriö
+oppikirjan PID      27 %   15 s       1050 %     100
+b = 1               36 %   18 s         55 %     100
+b = 0.5              3 %   34 s         31 %     100
+b = 0                0 %   62 s         18 %     100

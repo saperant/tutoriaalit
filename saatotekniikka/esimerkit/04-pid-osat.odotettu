@@ -1,0 +1,7 @@
+säädin                         nousu  ylitys  asettuu  virhe  häiriö
+P   Kp = 2                      33 s    17 %    170 s  2.0 °C    4700
+P   Kp = 5                      17 s    48 %    240 s  0.9 °C    2161
+P   Kp = 10                     11 s    86 %    826 s  0.5 °C    1137
+PI  Kp = 2, Ti = 100            35 s    22 %    195 s  0.0 °C     500
+PI  Kp = 2, Ti = 30             26 s    72 %    710 s  0.0 °C     511
+PID Kp = 5, Ti = 50, Td = 10    19 s    37 %    112 s  0.0 °C     100

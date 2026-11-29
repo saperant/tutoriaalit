@@ -1,0 +1,4 @@
+                          suurin teho  rajalla    ylitys  asettuu
+ei rajoja                       212 %     72 s   12.4 °C    164 s
+rajat, ei anti-windupia         100 %    235 s   30.5 °C    528 s
+rajat ja anti-windup            100 %    128 s    2.7 °C    164 s

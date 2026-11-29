@@ -1,0 +1,7 @@
+Kp =   0.1: hallitseva napa   -2.2   +0.0j, vaimennussuhde  1.00, ylitys   0 %
+Kp =   0.3: hallitseva napa   -9.9   +0.0j, vaimennussuhde  1.00, ylitys   0 %
+Kp =   1.0: hallitseva napa  -12.5  +18.7j, vaimennussuhde  0.56, ylitys  12 %
+Kp =   3.0: hallitseva napa  -12.3  +37.0j, vaimennussuhde  0.31, ylitys  35 %
+Kp =  10.0: hallitseva napa  -11.4  +70.2j, vaimennussuhde  0.16, ylitys  60 %
+Kp = 100.0: hallitseva napa    0.0 +223.6j, vaimennussuhde  0.00, stabiilisuuden rajalla
+Kp = 150.0: hallitseva napa    6.1 +273.0j, vaimennussuhde -0.02, epästabiili

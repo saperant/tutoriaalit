@@ -1,0 +1,10 @@
+johto: K = 4.12, tau = 31.3 ms, alfa = 0.284
+                    w_c    vara     nousu  ylitys      häiriö      melu
+P, w_c = 60          60     21°     19 ms    55 %    200 mrad      8 mV
+johto, w_c = 60      60     55°     21 ms    14 %    243 mrad     15 mV
+sama suunnittelu eri rajataajuuksilla:
+                    w_c    vara     nousu  ylitys      häiriö      melu
+johto, w_c = 30      30     55°     43 ms    13 %    576 mrad      3 mV
+johto, w_c = 60      60     55°     21 ms    14 %    243 mrad     15 mV
+johto, w_c = 120    120     55°     10 ms    17 %     86 mrad     73 mV
+johto, w_c = 240    240     55°      5 ms    18 %     28 mrad    372 mV

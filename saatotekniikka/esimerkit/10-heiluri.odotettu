@@ -1,0 +1,8 @@
+avoimen järjestelmän navat: -6.77, 0.00, 0.00, 6.77
+ohjattavuusmatriisin aste: 4
+hidas: K = [-5.14, -4.16, -23.71, -3.80]
+  navat: -7.0, -6.0, -2.0 ± 2.0j
+  suurin voima 4.7 N, vaunun suurin siirtymä 0.18 m, asettuu 2.0 s
+nopea: K = [-82.20, -33.27, -92.73, -15.08]
+  navat: -14.0, -12.0, -4.0 ± 4.0j
+  suurin voima 18.5 N, vaunun suurin siirtymä 0.12 m, asettuu 1.1 s

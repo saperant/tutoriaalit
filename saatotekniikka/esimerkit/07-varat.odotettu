@@ -1,0 +1,8 @@
+ vahvistus  vahv.vara  vaihevara     w_c    Ms  ylitys
+       1 x       8.09       59°   0.023   1.4     8 %
+       2 x       4.05       40°   0.040   1.9    29 %
+       4 x       2.02       20°   0.064   3.4    59 %
+       6 x       1.35        9°   0.082   7.7    81 %
+viivevara 44 s
+  lisäviive 30 s: värähtely vaimenee
+  lisäviive 60 s: värähtely kasvaa
