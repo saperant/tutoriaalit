@@ -1,0 +1,16 @@
+# Oma työasema Ansiblella: ansible-playbook -i hosts.ini omat.yml
+- name: Oma kehityskone
+  hosts: localhost
+  connection: local
+  tasks:
+    - name: Työkalut asennettu
+      become: true
+      ansible.builtin.dnf:
+        name: [tmux, neovim, git, ripgrep, zsh]
+        state: present
+
+    - name: Dotfiles paikoillaan
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../tmux.conf"
+        dest: "{{ ansible_env.HOME }}/.tmux.conf"
+        mode: "0644"

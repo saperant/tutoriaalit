@@ -332,11 +332,13 @@ aiheet = [
   "ssh-agent ja avainten hallinta",
   "toolbox/distrobox: eristetyt kehitysympäristöt ilman konttia",
   "omat asetukset (dotfiles) versionhallinnassa ja koneelta toiselle",
+  "oma kone Ansiblella: playbook, idempotenssi ja vault",
 ]
 laajuus = 2
 testaus = "dotfiles-repositorion skriptit testataan shellcheckillä ja ajetaan kontissa"
 roadmap = ["linux"]
 amk = "Käyttöjärjestelmät ja työympäristö"
+tutoriaali = "linux-kehitysalusta"
 
 # ---------------------------------------------------------------------
 # Matematiikka
@@ -2501,6 +2503,7 @@ laajuus = 2
 testaus = "konfiguraation skeeman validointitestit ja esimerkkisovelluksen ajo eri ympäristöissä"
 roadmap = ["devops"]
 amk = "Sovellusten käyttöönotto"
+tutoriaali = "konfiguraation-hallinta"
 
 [[taito]]
 id = "testivetoinen-kehitys"

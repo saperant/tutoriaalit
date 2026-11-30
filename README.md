@@ -60,6 +60,7 @@ ne taitopuukartan sivustolla. Paikallisesti PDF rakennetaan komennolla
 | Funktionaalinen ohjelmointi (Racket) | [`funktionaalinen-ohjelmointi/`](funktionaalinen-ohjelmointi/) | [funktionaalinen-ohjelmointi.pdf](https://saperant.github.io/tutoriaalit/materiaalit/funktionaalinen-ohjelmointi.pdf) |
 | Web-sovellukset | [`web-sovellukset/`](web-sovellukset/) | [web-sovellukset.pdf](https://saperant.github.io/tutoriaalit/materiaalit/web-sovellukset.pdf) |
 | Taustapalvelut | [`taustapalvelut/`](taustapalvelut/) | [taustapalvelut.pdf](https://saperant.github.io/tutoriaalit/materiaalit/taustapalvelut.pdf) |
+| Sovelluksen konfiguraation hallinta | [`konfiguraation-hallinta/`](konfiguraation-hallinta/) | [konfiguraation-hallinta.pdf](https://saperant.github.io/tutoriaalit/materiaalit/konfiguraation-hallinta.pdf) |
 | Android-sovellukset | [`android-sovellukset/`](android-sovellukset/) | [android-sovellukset.pdf](https://saperant.github.io/tutoriaalit/materiaalit/android-sovellukset.pdf) |
 | Tietoturvan perusteet | [`tietoturvan-perusteet/`](tietoturvan-perusteet/) | [tietoturvan-perusteet.pdf](https://saperant.github.io/tutoriaalit/materiaalit/tietoturvan-perusteet.pdf) |
 | Kryptografia | [`kryptografia/`](kryptografia/) | [kryptografia.pdf](https://saperant.github.io/tutoriaalit/materiaalit/kryptografia.pdf) |
@@ -141,6 +142,7 @@ ne taitopuukartan sivustolla. Paikallisesti PDF rakennetaan komennolla
 | Differentiaaliyhtälöt ja Laplace-muunnos | [`differentiaaliyhtalot/`](differentiaaliyhtalot/) | [differentiaaliyhtalot.pdf](https://saperant.github.io/tutoriaalit/materiaalit/differentiaaliyhtalot.pdf) |
 | Analogiaelektroniikka | [`analogiaelektroniikka/`](analogiaelektroniikka/) | [analogiaelektroniikka.pdf](https://saperant.github.io/tutoriaalit/materiaalit/analogiaelektroniikka.pdf) |
 | Kehitysympäristöt ja Dev Containers | [`kehitysymparistot/`](kehitysymparistot/) | [kehitysymparistot.pdf](https://saperant.github.io/tutoriaalit/materiaalit/kehitysymparistot.pdf) |
+| Linux kehitysalustana | [`linux-kehitysalusta/`](linux-kehitysalusta/) | [linux-kehitysalusta.pdf](https://saperant.github.io/tutoriaalit/materiaalit/linux-kehitysalusta.pdf) |
 | Ohjelmistoprojektin hallinta | [`projektinhallinta/`](projektinhallinta/) | [projektinhallinta.pdf](https://saperant.github.io/tutoriaalit/materiaalit/projektinhallinta.pdf) |
 | Tekninen dokumentaatio | [`tekninen-dokumentaatio/`](tekninen-dokumentaatio/) | [tekninen-dokumentaatio.pdf](https://saperant.github.io/tutoriaalit/materiaalit/tekninen-dokumentaatio.pdf) |
 | Web-sovelluskehykset ja niiden periaatteet | [`web-sovelluskehykset/`](web-sovelluskehykset/) | [web-sovelluskehykset.pdf](https://saperant.github.io/tutoriaalit/materiaalit/web-sovelluskehykset.pdf) |

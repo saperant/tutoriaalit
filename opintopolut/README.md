@@ -48,7 +48,7 @@ flowchart LR
     python_tyokalut["✓ Python työkaluohjelmointiin"]
     rakennus_ja_testaus["✓ Käännösjärjestelmät, testaus ja CI"]
     kehitysymparistot["✓ Kehitysympäristöt ja Dev Containers"]
-    linux_kehitysalusta["Linux kehitysalustana"]
+    linux_kehitysalusta["✓ Linux kehitysalustana"]
   end
   subgraph matematiikka["Matematiikka"]
     diskreetti_matematiikka["✓ Diskreetti matematiikka"]
@@ -170,7 +170,7 @@ flowchart LR
     kansainvalistys["✓ Kansainvälistys ja lokalisaatio"]
     saavutettavuus["Saavutettavuus käytännössä (WCAG)"]
     ios_swift["iOS-sovellukset (Swift)"]
-    konfiguraation_hallinta["Sovelluksen konfiguraation hallinta"]
+    konfiguraation_hallinta["✓ Sovelluksen konfiguraation hallinta"]
   end
   subgraph tyotavat["Työtavat ja ohjelmistotuotanto"]
     testivetoinen_kehitys["✓ Testivetoinen kehitys ja testisuunnittelu"]
@@ -396,7 +396,7 @@ flowchart LR
 | Bash-skriptaus | 3 | Komentorivi ja Linux, Ohjelmoinnin perusteet (Python) | [valmis](../bash/) |
 | C-kieli | 5 | Komentorivi ja Linux, Ohjelmoinnin perusteet (Python) | [valmis](../c-kieli/) |
 | Kehitysympäristöt ja Dev Containers | 2 | Komentorivi ja Linux | [valmis](../kehitysymparistot/) |
-| Linux kehitysalustana | 2 | Komentorivi ja Linux | suunniteltu |
+| Linux kehitysalustana | 2 | Komentorivi ja Linux | [valmis](../linux-kehitysalusta/) |
 | Python | 5 | Ohjelmoinnin perusteet (Python) | [valmis](../python/) |
 | Versionhallinta (Git) | 2 | Komentorivi ja Linux | [valmis](../versionhallinta/) |
 | Käännösjärjestelmät, testaus ja CI | 3 | Bash-skriptaus, C-kieli, Versionhallinta (Git) | [valmis](../rakennus-ja-testaus/) |
@@ -552,7 +552,7 @@ flowchart LR
 | Android-sovellukset | 5 | Kotlin | [valmis](../android-sovellukset/) |
 | Integraatiotestaus ja Testcontainers | 5 | Kontit ja pilvi-infrastruktuuri, Python työkaluohjelmointiin, SQL ja relaatiotietokannat | [valmis](../integraatiotestaus/) |
 | NoSQL-tietokannat | 5 | Kontit ja pilvi-infrastruktuuri, SQL ja relaatiotietokannat | [valmis](../nosql/) |
-| Sovelluksen konfiguraation hallinta | 2 | Taustapalvelut | suunniteltu |
+| Sovelluksen konfiguraation hallinta | 2 | Taustapalvelut | [valmis](../konfiguraation-hallinta/) |
 | Web-sovellukset | 5 | HTML ja CSS, Tietoverkot, TypeScript | [valmis](../web-sovellukset/) |
 | Saavutettavuus käytännössä (WCAG) | 2 | Web-sovellukset | suunniteltu |
 | Web-sovelluskehykset ja niiden periaatteet | 5 | Web-sovellukset | [valmis](../web-sovelluskehykset/) |
