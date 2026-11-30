@@ -32,6 +32,8 @@ todennäköisesti ole toistuva — älä pakota mallia.
 3. Kirjoita tehdas, joka luo lokittajia (teksti/tiedosto/json) merkkijonon
    perusteella, ja testaa, että tuntematon muoto heittää
    `ValueError`-virheen.
+4. Lisää `09-visitor.py`-lausekkeisiin `Kertolasku`-solmu ja kaksi
+   vierailijaa (laskija ja tulostaja), jotka osaavat sen.
 
 ## Lähteet
 

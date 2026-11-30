@@ -20,6 +20,16 @@ Ei valmista koodia kopioitavaksi.
 | Adapteri | rajapinnat eivät sovi yhteen | kääre, joka kääntää kutsun | luokka |
 | Fasadi | alijärjestelmä on monimutkainen | yksi yksinkertainen rajapinta | luokka |
 | Yksinäisolio | vain yksi ilmentymä sallittu | moduuli ladataan kerran | moduulitason olio |
+| Visitor | uusi toiminto oliopuuhun | kaksoislähetys `accept` | protokolla + vierailijaluokka |
+| State | käytös vaihtuu tilan mukaan | tilaolio vaihtuu | pieni ABC, ei if-ketjua |
+| Memento | tilan voi palauttaa | tila kaapataan olioon | kapseloitu snapshot |
+| Iterator | läpikäynti tuntematta rakennetta | `__iter__` / `yield` | generaattori riittää |
+| Template method | algoritmin runko kiinteä | abstrakti luokka + koukut | `@abstractmethod` |
+| Chain of resp. | käsittelijä ei etukäteen tiedossa | ketju välittää eteenpäin | `seuraava`-viite |
+| Mediator | oliot eivät tunne toisiaan | välittäjä jakaa viestit | yksi keskitetty olio |
+| Proxy | pääsyä kontrolloidaan | sama rajapinta, lazy | proxy-olio |
+| Bridge | abstraktio ja toteutus erillään | yhdistetään rajapinnalla | konstruktorin parametri |
+| Composite | lehti ja kooste sama rajapinta | rekursiivinen rakenne | yhteinen ABC |
 
 # Milloin ei käytetä
 

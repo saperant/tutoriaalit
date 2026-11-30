@@ -5,7 +5,7 @@
 
 Tutoriaalit muodostavat taitopuun: jokainen tutoriaali on yksi taito, ja taidot rakentuvat toistensa päälle. Roolit ovat ammattiprofiileja, joiden polku kulkee puun läpi.
 
-Taitoja on 118, yhteensä noin 521 op. Valmis PDF: [opintopolut.pdf](https://saperant.github.io/tutoriaalit/materiaalit/opintopolut.pdf). Taitopuun lähdetiedosto: [taitopuu.toml](taitopuu.toml).
+Taitoja on 120, yhteensä noin 526 op. Valmis PDF: [opintopolut.pdf](https://saperant.github.io/tutoriaalit/materiaalit/opintopolut.pdf). Taitopuun lähdetiedosto: [taitopuu.toml](taitopuu.toml).
 
 ## Roolit
 
@@ -48,6 +48,7 @@ flowchart LR
     python_tyokalut["✓ Python työkaluohjelmointiin"]
     rakennus_ja_testaus["✓ Käännösjärjestelmät, testaus ja CI"]
     kehitysymparistot["✓ Kehitysympäristöt ja Dev Containers"]
+    linux_kehitysalusta["Linux kehitysalustana"]
   end
   subgraph matematiikka["Matematiikka"]
     diskreetti_matematiikka["✓ Diskreetti matematiikka"]
@@ -169,6 +170,7 @@ flowchart LR
     kansainvalistys["✓ Kansainvälistys ja lokalisaatio"]
     saavutettavuus["Saavutettavuus käytännössä (WCAG)"]
     ios_swift["iOS-sovellukset (Swift)"]
+    konfiguraation_hallinta["Sovelluksen konfiguraation hallinta"]
   end
   subgraph tyotavat["Työtavat ja ohjelmistotuotanto"]
     testivetoinen_kehitys["✓ Testivetoinen kehitys ja testisuunnittelu"]
@@ -196,6 +198,7 @@ flowchart LR
   versionhallinta --> rakennus_ja_testaus
   bash --> rakennus_ja_testaus
   komentorivi --> kehitysymparistot
+  komentorivi --> linux_kehitysalusta
   ohjelmoinnin_perusteet --> diskreetti_matematiikka
   ohjelmoinnin_perusteet --> lineaarialgebra
   analyysi --> signaalimatematiikka
@@ -365,6 +368,7 @@ flowchart LR
   tietoverkot --> kansainvalistys
   web_sovellukset --> saavutettavuus
   android_sovellukset --> ios_swift
+  taustapalvelut --> konfiguraation_hallinta
   python_tyokalut --> testivetoinen_kehitys
   versionhallinta --> testivetoinen_kehitys
   testivetoinen_kehitys --> jatkuva_toimitus
@@ -392,6 +396,7 @@ flowchart LR
 | Bash-skriptaus | 3 | Komentorivi ja Linux, Ohjelmoinnin perusteet (Python) | [valmis](../bash/) |
 | C-kieli | 5 | Komentorivi ja Linux, Ohjelmoinnin perusteet (Python) | [valmis](../c-kieli/) |
 | Kehitysympäristöt ja Dev Containers | 2 | Komentorivi ja Linux | [valmis](../kehitysymparistot/) |
+| Linux kehitysalustana | 2 | Komentorivi ja Linux | suunniteltu |
 | Python | 5 | Ohjelmoinnin perusteet (Python) | [valmis](../python/) |
 | Versionhallinta (Git) | 2 | Komentorivi ja Linux | [valmis](../versionhallinta/) |
 | Käännösjärjestelmät, testaus ja CI | 3 | Bash-skriptaus, C-kieli, Versionhallinta (Git) | [valmis](../rakennus-ja-testaus/) |
@@ -417,7 +422,7 @@ flowchart LR
 
 | Taito | op | Edellyttää | Tila |
 |-------|---:|------------|------|
-| Suunnittelumallit | 3 | Python | [valmis](../suunnittelumallit/) |
+| Suunnittelumallit | 4 | Python | [valmis](../suunnittelumallit/) |
 | Tietorakenteet | 5 | C-kieli, Diskreetti matematiikka | [valmis](../tietorakenteet/) |
 | Algoritmit | 5 | Tietorakenteet | [valmis](../algoritmit/) |
 | Edistyneet algoritmit ja tietorakenteet | 5 | Algoritmit, Moderni C++ | [valmis](../edistyneet-algoritmit/) |
@@ -547,6 +552,7 @@ flowchart LR
 | Android-sovellukset | 5 | Kotlin | [valmis](../android-sovellukset/) |
 | Integraatiotestaus ja Testcontainers | 5 | Kontit ja pilvi-infrastruktuuri, Python työkaluohjelmointiin, SQL ja relaatiotietokannat | [valmis](../integraatiotestaus/) |
 | NoSQL-tietokannat | 5 | Kontit ja pilvi-infrastruktuuri, SQL ja relaatiotietokannat | [valmis](../nosql/) |
+| Sovelluksen konfiguraation hallinta | 2 | Taustapalvelut | suunniteltu |
 | Web-sovellukset | 5 | HTML ja CSS, Tietoverkot, TypeScript | [valmis](../web-sovellukset/) |
 | Saavutettavuus käytännössä (WCAG) | 2 | Web-sovellukset | suunniteltu |
 | Web-sovelluskehykset ja niiden periaatteet | 5 | Web-sovellukset | [valmis](../web-sovelluskehykset/) |

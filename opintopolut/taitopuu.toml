@@ -320,6 +320,24 @@ roadmap = []
 amk = "Ohjelmistokehityksen työkalut"
 tutoriaali = "kehitysymparistot"
 
+[[taito]]
+id = "linux-kehitysalusta"
+nimi = "Linux kehitysalustana"
+alue = "perusta"
+kuvaus = "Linux-työasema kehitysalustana: editori (VS Code, Neovim), terminaali ja tmux, ssh-agent, toolbox/distrobox ja omat työkalut (dotfiles versionhallinnassa). Dev Containers -lähestymistapa on taidossa Kehitysympäristöt ja Dev Containers."
+edellyttaa = ["komentorivi"]
+aiheet = [
+  "editori ja laajennukset: kielipalvelin (LSP), formatointi ja testit editorissa",
+  "terminaali ja tmux: istunnot, ikkunat ja jako",
+  "ssh-agent ja avainten hallinta",
+  "toolbox/distrobox: eristetyt kehitysympäristöt ilman konttia",
+  "omat asetukset (dotfiles) versionhallinnassa ja koneelta toiselle",
+]
+laajuus = 2
+testaus = "dotfiles-repositorion skriptit testataan shellcheckillä ja ajetaan kontissa"
+roadmap = ["linux"]
+amk = "Käyttöjärjestelmät ja työympäristö"
+
 # ---------------------------------------------------------------------
 # Matematiikka
 # ---------------------------------------------------------------------
@@ -627,10 +645,12 @@ aiheet = [
   "mallin osat: ongelma, ratkaisun ydin, seuraukset",
   "käyttäytymismallit: strategia, tarkkailija, komento, dekorattori",
   "rakennemallit: adapteri ja fasadi",
+  "käyttäytymismallit lisää: visitor, state, memento, iterator, template method, ketju, välittäjä",
+  "rakennemallit lisää: proxy, bridge, composite",
   "luontimallit: tehdas ja yksinäisolio",
   "milloin mallia ei käytetä: YAGNI ja refaktorointi kohti mallia",
 ]
-laajuus = 3
+laajuus = 4
 testaus = "ajettavat Python-esimerkit; tulosteet tarkistetaan (.odotettu)"
 roadmap = ["computer-science"]
 amk = "Ohjelmistosuunnittelu"
@@ -2466,6 +2486,23 @@ roadmap = []
 amk = "Mobiilisovelluskehitys (iOS)"
 
 [[taito]]
+id = "konfiguraation-hallinta"
+nimi = "Sovelluksen konfiguraation hallinta"
+alue = "sovellukset"
+kuvaus = "Konfiguraatio erillään koodista ja salaisuuksista (12-factor): ympäristökohtaiset arvot, validointi käynnistyksessä, konfiguraation versiointi ja muutosten tarkistus. Palvelinten konfiguraationhallinta (Ansible) on taidossa Palvelinympäristöt."
+edellyttaa = ["taustapalvelut"]
+aiheet = [
+  "konfiguraatio vs koodi vs salaisuudet",
+  "12-factor: ympäristömuuttujat, konfiguraatiotiedostot ja niiden latausjärjestys",
+  "konfiguraation validointi käynnistyksessä (fail fast)",
+  "konfiguraation versiointi ja muutosten tarkistus (review, rollout)",
+]
+laajuus = 2
+testaus = "konfiguraation skeeman validointitestit ja esimerkkisovelluksen ajo eri ympäristöissä"
+roadmap = ["devops"]
+amk = "Sovellusten käyttöönotto"
+
+[[taito]]
 id = "testivetoinen-kehitys"
 nimi = "Testivetoinen kehitys ja testisuunnittelu"
 alue = "tyotavat"
@@ -2698,7 +2735,7 @@ id = "algoritmiikka"
 nimi = "Algoritmiikan ja ohjelmistokehityksen perusta"
 kuvaus = "Yleinen ohjelmistokehittäjän tietojenkäsittelytieteen perusta: tietorakenteet, algoritmit ja niiden toteutus."
 tavoitteet = ["edistyneet-algoritmit", "rakennus-ja-testaus"]
-valinnaiset = ["kaantajatekniikka", "rinnakkaisohjelmointi", "cpp-suorituskyky", "funktionaalinen-ohjelmointi", "kehitysymparistot", "testivetoinen-kehitys", "suunnittelumallit"]
+valinnaiset = ["kaantajatekniikka", "rinnakkaisohjelmointi", "cpp-suorituskyky", "funktionaalinen-ohjelmointi", "kehitysymparistot", "testivetoinen-kehitys", "suunnittelumallit", "linux-kehitysalusta"]
 
 [[rooli]]
 id = "web-kehittaja"
@@ -2712,7 +2749,7 @@ id = "taustajarjestelmakehittaja"
 nimi = "Taustajärjestelmäkehittäjä"
 kuvaus = "Toteuttaa palvelinsovelluksia, rajapintoja ja tietokantaratkaisuja."
 tavoitteet = ["taustapalvelut", "kontit-ja-pilvi"]
-valinnaiset = ["kotlin", "go", "jarjestelmasuunnittelu", "palveluarkkitehtuurit", "web-tietoturva", "integraatiotestaus", "nosql"]
+valinnaiset = ["kotlin", "go", "jarjestelmasuunnittelu", "palveluarkkitehtuurit", "web-tietoturva", "integraatiotestaus", "nosql", "konfiguraation-hallinta"]
 
 [[rooli]]
 id = "mobiilikehittaja"
