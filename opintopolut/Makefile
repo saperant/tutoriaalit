@@ -2,8 +2,8 @@
 #
 #   make testaa   tarkistaa taitopuun ja että README on ajan tasalla
 #   make readme   generoi README.md:n taitopuu.toml-tiedostosta
-#   make pdf      generoi luvut ja kaaviot ja rakentaa PDF:n
-#   make          testit ja PDF
+#   make pdf      generoi luvut ja kaaviot ja rakentaa PDF:t ja pikaoppaan
+#   make          testit ja PDF:t
 
 NIMI     := opintopolut
 YHTEISET := ../yhteiset
@@ -20,7 +20,7 @@ testaa:
 readme:
 	$(TAITOPUU) tarkista taitopuu.toml --readme README.md --kirjoita-readme
 
-pdf: $(NIMI).pdf
+pdf: $(NIMI).pdf $(NIMI)-pikaopas.pdf
 
 $(NIMI).pdf: taitopuu.toml metadata.yaml ../VISIO.md $(wildcard luvut/*.md) \
              $(wildcard $(YHTEISET)/*)
@@ -32,5 +32,10 @@ $(NIMI).pdf: taitopuu.toml metadata.yaml ../VISIO.md $(wildcard luvut/*.md) \
 	    ../VISIO.md luvut/01-johdanto.md $(RAKENNUS)/luvut/*.md \
 	    luvut/06-yllapito.md -o $@
 
+$(NIMI)-pikaopas.pdf: pikaopas.md $(wildcard $(YHTEISET)/*)
+	pandoc --defaults=$(YHTEISET)/pikaopas.yaml \
+	    -V 'header-includes=$(shell python3 $(YHTEISET)/korostus.py opintopolut)' \
+	    pikaopas.md -o $@
+
 siivoa:
-	rm -rf $(RAKENNUS) $(NIMI).pdf
+	rm -rf $(RAKENNUS) $(NIMI).pdf $(NIMI)-pikaopas.pdf
