@@ -26,7 +26,7 @@ viittaa siihen.
 | Suorituskyky | *Suorituskyvyn analyysi ja optimointi* | Mikä kielessä on kallista ja mikä halpaa: poikkeukset, allokaatiot, kopiot, dynaaminen sidonta, roskienkeruu, globaali tulkkilukko |
 | Rinnakkaisuus | *Rinnakkaisohjelmointi* | Kielen säikeet, muistimalli, synkronointi ja asynkronisuus |
 | Testaus | *Käännösjärjestelmät, testaus ja CI* | Kielen testikehykset ja -käytännöt |
-| Suunnittelumallit | (oma taito tarvittaessa) | Kielen idiomit ja mallit, joita kielen piirteet tukevat tai tekevät tarpeettomiksi |
+| Suunnittelumallit | *Suunnittelumallit* | Kielen idiomit ja mallit, joita kielen piirteet tukevat tai tekevät tarpeettomiksi |
 | Verkko, GUI, tietokannat | Omat taidot | Viittaus |
 
 Esimerkki: poikkeus on Pythonissa halpa ja idiomaattinen tapa ilmaista
@@ -106,6 +106,10 @@ Viimeisessä luvussa on osio **`## Jatkotaidot`**: taidot, joihin tästä
 edetään. Viimeinen luku kokoaa ja ohjaa eteenpäin; uusi asia kuuluu
 sisältölukuihin. Muihin paketteihin viitataan taidon nimellä, ei
 lukunumerolla, koska lukujen numerointi muuttuu.
+
+Viimeinen luku voi sisältää myös osion **`## Harjoitustehtävät`**:
+2–4 lyhyttä tehtävää, jotka lukija ratkaisee omin esimerkein
+paketin tyyliin. Tehtävissä ei toisteta luvun esimerkkiä sellaisenaan.
 
 ## Luvun rakenne
 

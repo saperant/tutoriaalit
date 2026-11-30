@@ -5,7 +5,7 @@
 
 Tutoriaalit muodostavat taitopuun: jokainen tutoriaali on yksi taito, ja taidot rakentuvat toistensa päälle. Roolit ovat ammattiprofiileja, joiden polku kulkee puun läpi.
 
-Taitoja on 113, yhteensä noin 506 op. Valmis PDF: [opintopolut.pdf](https://saperant.github.io/tutoriaalit/materiaalit/opintopolut.pdf). Taitopuun lähdetiedosto: [taitopuu.toml](taitopuu.toml).
+Taitoja on 118, yhteensä noin 521 op. Valmis PDF: [opintopolut.pdf](https://saperant.github.io/tutoriaalit/materiaalit/opintopolut.pdf). Taitopuun lähdetiedosto: [taitopuu.toml](taitopuu.toml).
 
 ## Roolit
 
@@ -66,6 +66,7 @@ flowchart LR
     algoritmit["✓ Algoritmit"]
     edistyneet_algoritmit["✓ Edistyneet algoritmit ja tietorakenteet"]
     kaantajatekniikka["✓ Kääntäjätekniikka"]
+    suunnittelumallit["✓ Suunnittelumallit"]
   end
   subgraph jarjestelmat["Tietokonejärjestelmät"]
     digitaalitekniikka["✓ Digitaalitekniikka"]
@@ -165,6 +166,9 @@ flowchart LR
     integraatiotestaus["✓ Integraatiotestaus ja Testcontainers"]
     nosql["✓ NoSQL-tietokannat"]
     web_sovelluskehykset["✓ Web-sovelluskehykset ja niiden periaatteet"]
+    kansainvalistys["✓ Kansainvälistys ja lokalisaatio"]
+    saavutettavuus["Saavutettavuus käytännössä (WCAG)"]
+    ios_swift["iOS-sovellukset (Swift)"]
   end
   subgraph tyotavat["Työtavat ja ohjelmistotuotanto"]
     testivetoinen_kehitys["✓ Testivetoinen kehitys ja testisuunnittelu"]
@@ -172,6 +176,7 @@ flowchart LR
     tekninen_dokumentaatio["✓ Tekninen dokumentaatio"]
     projektinhallinta["✓ Ohjelmistoprojektin hallinta"]
     tiimit_ja_organisaatiot["✓ Tiimit ja organisaatiomallit"]
+    kaytettavyys["Käytettävyys ja käyttöliittymäsuunnittelu"]
   end
   subgraph tekoaly["Tekoäly ja koneoppiminen"]
     tekoalyn_perusteet["✓ Tekoälyn perusteet: haku, päättely ja päätöksenteko"]
@@ -212,6 +217,7 @@ flowchart LR
   assembly --> kaantajatekniikka
   funktionaalinen_ohjelmointi --> kaantajatekniikka
   moderni_cpp --> kaantajatekniikka
+  python --> suunnittelumallit
   diskreetti_matematiikka --> digitaalitekniikka
   c_kieli --> assembly
   digitaalitekniikka --> assembly
@@ -355,6 +361,10 @@ flowchart LR
   sql --> nosql
   kontit_ja_pilvi --> nosql
   web_sovellukset --> web_sovelluskehykset
+  python --> kansainvalistys
+  tietoverkot --> kansainvalistys
+  web_sovellukset --> saavutettavuus
+  android_sovellukset --> ios_swift
   python_tyokalut --> testivetoinen_kehitys
   versionhallinta --> testivetoinen_kehitys
   testivetoinen_kehitys --> jatkuva_toimitus
@@ -363,6 +373,7 @@ flowchart LR
   versionhallinta --> tekninen_dokumentaatio
   versionhallinta --> projektinhallinta
   projektinhallinta --> tiimit_ja_organisaatiot
+  html_css --> kaytettavyys
   algoritmit --> tekoalyn_perusteet
   todennakoisyys --> tekoalyn_perusteet
   todennakoisyys --> koneoppiminen
@@ -406,6 +417,7 @@ flowchart LR
 
 | Taito | op | Edellyttää | Tila |
 |-------|---:|------------|------|
+| Suunnittelumallit | 3 | Python | [valmis](../suunnittelumallit/) |
 | Tietorakenteet | 5 | C-kieli, Diskreetti matematiikka | [valmis](../tietorakenteet/) |
 | Algoritmit | 5 | Tietorakenteet | [valmis](../algoritmit/) |
 | Edistyneet algoritmit ja tietorakenteet | 5 | Algoritmit, Moderni C++ | [valmis](../edistyneet-algoritmit/) |
@@ -530,17 +542,21 @@ flowchart LR
 |-------|---:|------------|------|
 | HTML ja CSS | 3 | – | [valmis](../html-css/) |
 | SQL ja relaatiotietokannat | 5 | Ohjelmoinnin perusteet (Python) | [valmis](../sql/) |
+| Kansainvälistys ja lokalisaatio | 3 | Python, Tietoverkot | [valmis](../kansainvalistys/) |
 | Taustapalvelut | 5 | Java, SQL ja relaatiotietokannat, Tietoverkot | [valmis](../taustapalvelut/) |
 | Android-sovellukset | 5 | Kotlin | [valmis](../android-sovellukset/) |
 | Integraatiotestaus ja Testcontainers | 5 | Kontit ja pilvi-infrastruktuuri, Python työkaluohjelmointiin, SQL ja relaatiotietokannat | [valmis](../integraatiotestaus/) |
 | NoSQL-tietokannat | 5 | Kontit ja pilvi-infrastruktuuri, SQL ja relaatiotietokannat | [valmis](../nosql/) |
 | Web-sovellukset | 5 | HTML ja CSS, Tietoverkot, TypeScript | [valmis](../web-sovellukset/) |
+| Saavutettavuus käytännössä (WCAG) | 2 | Web-sovellukset | suunniteltu |
 | Web-sovelluskehykset ja niiden periaatteet | 5 | Web-sovellukset | [valmis](../web-sovelluskehykset/) |
+| iOS-sovellukset (Swift) | 5 | Android-sovellukset | suunniteltu |
 
 ### Työtavat ja ohjelmistotuotanto
 
 | Taito | op | Edellyttää | Tila |
 |-------|---:|------------|------|
+| Käytettävyys ja käyttöliittymäsuunnittelu | 2 | HTML ja CSS | suunniteltu |
 | Ohjelmistoprojektin hallinta | 5 | Versionhallinta (Git) | [valmis](../projektinhallinta/) |
 | Tekninen dokumentaatio | 4 | Python työkaluohjelmointiin, Versionhallinta (Git) | [valmis](../tekninen-dokumentaatio/) |
 | Testivetoinen kehitys ja testisuunnittelu | 5 | Python työkaluohjelmointiin, Versionhallinta (Git) | [valmis](../testivetoinen-kehitys/) |

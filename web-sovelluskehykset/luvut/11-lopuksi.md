@@ -28,10 +28,11 @@ lakkaa olemasta se, mitä kehyksestä opetellaan.
 
 Tutoriaali rajautui kehysten ytimeen. Oikeassa sovelluksessa tarvitaan
 lisäksi ainakin reititin, palvelindatan välimuisti, lomakekirjasto,
-komponenttikirjasto, kansainvälistys ja usein metakehys. Ne ovat
-kehyskohtaisia, ja niiden rajapinnat muuttuvat ydintä nopeammin, joten
-ne opetellaan kehyksen omasta dokumentaatiosta silloin kun projekti on
-valittu. Myöskään suorituskyvyn mittaamista suurilla näkymillä,
+komponenttikirjasto ja usein metakehys. Ne ovat kehyskohtaisia, ja
+niiden rajapinnat muuttuvat ydintä nopeammin, joten ne opetellaan
+kehyksen omasta dokumentaatiosta silloin kun projekti on valittu.
+Kansainvälistys (i18n/l10n) ei ole kehyskohtaista: sen perusteet ovat
+taidossa *Kansainvälistys ja lokalisaatio*. Myöskään suorituskyvyn mittaamista suurilla näkymillä,
 animaatioita ja mobiilisovelluksia (React Native ja vastaavat) ei
 käsitelty.
 

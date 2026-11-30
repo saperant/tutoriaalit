@@ -110,6 +110,7 @@ ne taitopuukartan sivustolla. Paikallisesti PDF rakennetaan komennolla
 | Kääntäjätekniikka | [`kaantajatekniikka/`](kaantajatekniikka/) | [kaantajatekniikka.pdf](https://saperant.github.io/tutoriaalit/materiaalit/kaantajatekniikka.pdf) |
 | Signaalit ja järjestelmät | [`signaalit-ja-jarjestelmat/`](signaalit-ja-jarjestelmat/) | [signaalit-ja-jarjestelmat.pdf](https://saperant.github.io/tutoriaalit/materiaalit/signaalit-ja-jarjestelmat.pdf) |
 | Edistyneet algoritmit ja tietorakenteet | [`edistyneet-algoritmit/`](edistyneet-algoritmit/) | [edistyneet-algoritmit.pdf](https://saperant.github.io/tutoriaalit/materiaalit/edistyneet-algoritmit.pdf) |
+| Suunnittelumallit | [`suunnittelumallit/`](suunnittelumallit/) | [suunnittelumallit.pdf](https://saperant.github.io/tutoriaalit/materiaalit/suunnittelumallit.pdf) |
 | Verkko-ohjelmointi | [`verkko-ohjelmointi/`](verkko-ohjelmointi/) | [verkko-ohjelmointi.pdf](https://saperant.github.io/tutoriaalit/materiaalit/verkko-ohjelmointi.pdf) |
 | Reaaliaikakäyttöjärjestelmät | [`rtos/`](rtos/) | [rtos.pdf](https://saperant.github.io/tutoriaalit/materiaalit/rtos.pdf) |
 | Oheislaiteväylät | [`oheislaitevaylat/`](oheislaitevaylat/) | [oheislaitevaylat.pdf](https://saperant.github.io/tutoriaalit/materiaalit/oheislaitevaylat.pdf) |
@@ -143,6 +144,7 @@ ne taitopuukartan sivustolla. Paikallisesti PDF rakennetaan komennolla
 | Ohjelmistoprojektin hallinta | [`projektinhallinta/`](projektinhallinta/) | [projektinhallinta.pdf](https://saperant.github.io/tutoriaalit/materiaalit/projektinhallinta.pdf) |
 | Tekninen dokumentaatio | [`tekninen-dokumentaatio/`](tekninen-dokumentaatio/) | [tekninen-dokumentaatio.pdf](https://saperant.github.io/tutoriaalit/materiaalit/tekninen-dokumentaatio.pdf) |
 | Web-sovelluskehykset ja niiden periaatteet | [`web-sovelluskehykset/`](web-sovelluskehykset/) | [web-sovelluskehykset.pdf](https://saperant.github.io/tutoriaalit/materiaalit/web-sovelluskehykset.pdf) |
+| Kansainvälistys ja lokalisaatio | [`kansainvalistys/`](kansainvalistys/) | [kansainvalistys.pdf](https://saperant.github.io/tutoriaalit/materiaalit/kansainvalistys.pdf) |
 | Testivetoinen kehitys ja testisuunnittelu | [`testivetoinen-kehitys/`](testivetoinen-kehitys/) | [testivetoinen-kehitys.pdf](https://saperant.github.io/tutoriaalit/materiaalit/testivetoinen-kehitys.pdf) |
 | Tiimit ja organisaatiomallit | [`tiimit-ja-organisaatiot/`](tiimit-ja-organisaatiot/) | [tiimit-ja-organisaatiot.pdf](https://saperant.github.io/tutoriaalit/materiaalit/tiimit-ja-organisaatiot.pdf) |
 | Jatkuva integraatio ja toimitus | [`jatkuva-toimitus/`](jatkuva-toimitus/) | [jatkuva-toimitus.pdf](https://saperant.github.io/tutoriaalit/materiaalit/jatkuva-toimitus.pdf) |
