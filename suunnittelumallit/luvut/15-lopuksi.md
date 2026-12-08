@@ -17,14 +17,14 @@ todennäköisesti ole toistuva — älä pakota mallia.
 - Nimeä ongelma ensin; malli tulee sen perässä, ei ennen sitä.
 - Malli maksaa aina jotain (luokka, välikerros, indirection) —
   vertaa hintaa ongelman toistuvuuteen.
-- Pythonissa funktiot, moduulit ja dekorattorit korvaavat usein
+- Pythonissa funktiot, moduulit ja dekoraattorit korvaavat usein
   olio-pohjaisen mallin kevyemmin.
 - Refaktoroi kohti mallia: kun sama rakenne toistuu, nosta se
   näkyväksi — älä suunnittele sitä etukäteen.
 
 ## Harjoitustehtävät
 
-1. Toteuta `Välimuisti`-dekorattori, joka palauttaa välimuistista
+1. Toteuta `Välimuisti`-dekoraattori, joka palauttaa välimuistista
    saman argumentin kutsut ja laskee, montako kertaa funktio oikeasti
    ajettiin.
 2. Lisää `06-komento.py`-editoriin `Redo`-toiminto: peru-komennon voi

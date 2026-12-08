@@ -14,7 +14,7 @@ koodiin if-lauseena.
 ```
 
 Tuotannossa uusi ominaisuus ei ole käytössä ilman erillistä
-ominausuuslippua — ominaisuuslippujen julkaisu ja hallinta on taidossa
+ominaisuuslippua — ominaisuuslippujen julkaisu ja hallinta on taidossa
 *Jatkuva integraatio ja toimitus*, luku 7.
 
 ## Käytännössä

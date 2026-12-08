@@ -14,7 +14,7 @@ Ei valmista koodia kopioitavaksi.
 |-------|---------|------|-----------|
 | Strategia | algoritmi vaihtuu tilanteen mukaan | yhteinen protokolla, valinta ajossa | funktio riittää usein |
 | Tarkkailija | muutos pitää ilmoittaa monelle | lista kuuntelijoita | pelkkä funktio riittää |
-| Dekorattori | sama lisätoiminto monessa paikassa | `@`-kääre, `functools.wraps` | `@`-syntaksi |
+| Dekoraattori | sama lisätoiminto monessa paikassa | `@`-kääre, `functools.wraps` | `@`-syntaksi |
 | Tehdas | luotava olio riippuu avaimesta | rekisteri `dict[str, luokka]` | luokka tai funktio |
 | Komento | toiminto pitää perua/jonottaa | olio, jossa `suorita` ja `peru` | ABC + historia |
 | Adapteri | rajapinnat eivät sovi yhteen | kääre, joka kääntää kutsun | luokka |

@@ -1,7 +1,7 @@
 # Suunnittelumallit
 
 Toistuvat ratkaisut toistuviin suunnitteluongelmiin: strategia,
-tarkkailija, dekorattori, tehdas, komento, adapteri, fasadi ja
+tarkkailija, dekoraattori, tehdas, komento, adapteri, fasadi ja
 yksinäisolio — ja milloin yksinkertaisempi ratkaisu on parempi. Valmis
 dokumentti:
 [suunnittelumallit.pdf](https://saperant.github.io/tutoriaalit/materiaalit/suunnittelumallit.pdf),
@@ -15,7 +15,7 @@ Esitiedot: taito *Python*.
 1. Johdanto – mikä suunnittelumalli on ja mikä ei
 2. Strategia – vaihtoehtoiset algoritmit ajonaikaisesti
 3. Tarkkailija – yhden-moneen-ilmoitukset
-4. Dekorattori – toiminnallisuus funktion ympärille
+4. Dekoraattori – toiminnallisuus funktion ympärille
 5. Tehdas – olioiden luominen avaimen perusteella
 6. Komento – toiminto olioksi, peruminen ja uudelleenajo
 7. Adapteri ja fasadi – yhteensopimattomat rajapinnat yhteen

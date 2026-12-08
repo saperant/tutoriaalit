@@ -1,6 +1,6 @@
-# Dekorattori
+# Dekoraattori
 
-**Dekorattori** lisää oliolle tai funktiolle toiminnallisuutta
+**Dekoraattori** lisää oliolle tai funktiolle toiminnallisuutta
 kietomalla sen toisen funktion tai olion sisään — dynaamisesti, ilman
 aliluokkia.
 
@@ -15,28 +15,28 @@ mittaus) lisätään moniin olioihin samoin tavoin.
 ```{.tuloste tiedosto="esimerkit/04-dekorattori.odotettu"}
 ```
 
-Pythonin oma `@`-syntaksi on dekorattori: `@laske_kutsut` on sama kuin
+Pythonin oma `@`-syntaksi on dekoraattori: `@laske_kutsut` on sama kuin
 `tervehdi = laske_kutsut(tervehdi)`. `functools.wraps` säilyttää
 alkuperäisen funktion nimen ja docstringin.
 
 ## Milloin ei käytetä
 
 Jos toiminnallisuus kuuluu vain yhteen paikkaan, kirjoita se suoraan
-sinne. Dekorattori piilottaa, mikä funktio todella ajetaan — käytä
+sinne. Dekoraattori piilottaa, mikä funktio todella ajetaan — käytä
 sitä vain kun kerros on aidosti jaettava.
 
 ## Käytännössä
 
-- Dekorattori voi ottaa myös argumentteja (kolme sisäkkäistä
+- Dekoraattori voi ottaa myös argumentteja (kolme sisäkkäistä
   funktiota), kun käyttäytyminen pitää säätää.
-- Luokkakin voi dekoratoida: luokkadekorattori saa luokan ja palauttaa
+- Luokankin voi dekoroida: luokkadekoraattori saa luokan ja palauttaa
   (mahdollisesti toisen) luokan.
-- Pidä dekorattori yksinkertaisena: yksi dekorattori tekee yhden asian.
+- Pidä dekoraattori yksinkertaisena: yksi dekoraattori tekee yhden asian.
 
 ## Itsearviointi
 
-- Osaat kirjoittaa dekorattorin, joka toimii sekä funktioiden että
+- Osaat kirjoittaa dekoraattorin, joka toimii sekä funktioiden että
   metodien kanssa.
 - Osaat selittää, mitä `functools.wraps` tekee ja miksi se tarvitaan.
-- Osaat päättää, milloin dekorattorin sijaan kannattaa periä tai
+- Osaat päättää, milloin dekoraattorin sijaan kannattaa periä tai
   koostaa.

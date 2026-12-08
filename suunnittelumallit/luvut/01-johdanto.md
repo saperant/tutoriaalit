@@ -15,7 +15,7 @@ on parempi.
 ## Esitiedot ja rajaus
 
 Tutoriaali olettaa taidot *Ohjelmoinnin perusteet (Python)* ja *Python*
-(luokat, protokollat, dekorattorit, moduulit). Esimerkit ovat
+(luokat, protokollat, dekoraattorit, moduulit). Esimerkit ovat
 Pythonia, mutta mallit ovat kieliriippumattomia; kielikohtaiset
 idiomit opetetaan kunkin kielen omassa paketissa.
 
@@ -28,7 +28,7 @@ pidä käyttää on luvussa 9.
 
 | Luokka | Ongelma | Esimerkkejä tässä tutoriaalissa |
 |--------|---------|----------------------------------|
-| Käyttäytymismallit | vastuut ja algoritmit olioiden välillä | strategia, tarkkailija, komento, dekorattori |
+| Käyttäytymismallit | vastuut ja algoritmit olioiden välillä | strategia, tarkkailija, komento, dekoraattori |
 | Rakennemallit | olioiden ja luokkien kokoonpano | adapteri, fasadi |
 | Luontimallit | olioiden luominen | tehdas, yksinäisolio |
 

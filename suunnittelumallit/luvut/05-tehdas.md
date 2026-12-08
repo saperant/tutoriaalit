@@ -26,7 +26,7 @@ turha myös, jos "valinta" on aina sama suorituksen aikana.
 ## Käytännössä
 
 - Rekisteri voi täyttyä myös automaattisesti (esim. luokan
-  `__init_subclass__` tai dekorattori, joka rekisteröi luokan).
+  `__init_subclass__` tai dekoraattori, joka rekisteröi luokan).
 - Heitä selkeä virhe tuntemattomalle avaimelle — hiljainen oletus
   (kuten `dict.get`) piilottaa kirjoitusvirheet.
 - Tehdasmetodi (luokan metodi, joka luo olioita) sopii, kun

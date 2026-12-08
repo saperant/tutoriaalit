@@ -21,13 +21,13 @@ joista `otsikko` on abstrakti ja `loppu` voi jäädä oletukseksi.
 
 ## Milloin ei käytetä
 
-Pythonissa composing (funktiot parametreina, dekorattorit) on usein
+Pythonissa composing (funktiot parametreina, dekoraattorit) on usein
 kevyempi kuin perintähierarkia. Käytä template methodia, kun vaiheet
 ovat aidosti yhteinen runko, ei vain yksi koukku.
 
 ## Käytännössä
 
-- Merkitse pakolliset vaiheet `@abstractmethod`-dekorattorilla.
+- Merkitse pakolliset vaiheet `@abstractmethod`-dekoraattorilla.
 - Anna vapaaehtoisille vaiheille oletustoteutus, jonka voi ylikirjoittaa.
 - Älä anna aliluokan kutsua "takaisin" runkoon — pidä ohjaus
   ylhäältä alas.
@@ -37,4 +37,4 @@ ovat aidosti yhteinen runko, ei vain yksi koukku.
 - Osaat kirjoittaa template methodin abstraktilla luokalla.
 - Osaat erottaa pakollisen vaiheen (`@abstractmethod`) ja
   koukun (oletusmetodi).
-- Osaat päättää, milloin funktio parametrinä korvaa perinnän.
+- Osaat päättää, milloin funktio parametrina korvaa perinnän.

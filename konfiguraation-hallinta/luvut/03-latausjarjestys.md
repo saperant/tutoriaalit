@@ -25,7 +25,7 @@ Ajo komentorivillä `python3 03-lataus.py 03-dev.json portti=9000`:
 ```{.tuloste tiedosto="esimerkit/03-lataus.odotettu"}
 ```
 
-Tiedosto asetti portin 8081 ja login debug; argumentti yliajoi portin
+Tiedosto asetti portin 8081 ja login debug; argumentti korvasi portin
 9000:ksi. Ympäristömuuttuja olisi ollut niiden välissä.
 
 ## Käytännössä

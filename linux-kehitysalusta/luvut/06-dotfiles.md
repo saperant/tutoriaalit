@@ -29,7 +29,7 @@ automaattisesti hakemistorakenteen perusteella.
 - Älä commitoi salaisuuksia, historiaa tai konekohtaisia polkuja —
   käytä `.gitignore` ja template-tiedostoja (`.tmux.conf.example`).
 - Muutos tehdään aina commitina: "lisäsin hiiren tmux:ään" on
-  historyassa.
+  historiassa.
 - Testaa asennus puhtaaseen kohteeseen (esim. toolbox-konttiin)
   ennen kuin luotat siihen.
 

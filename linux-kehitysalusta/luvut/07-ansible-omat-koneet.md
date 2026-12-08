@@ -2,7 +2,7 @@
 
 Kun dotfiles kasvaa tai konetta konfiguroidaan enemmän (paketit,
 palvelut, käyttäjät), pelkkä asennusskripti ei riitä. **Ansible**
-kuvaa halutun tilan declaratiivisesti: playbook sanoo *mikä* pitää
+kuvaa halutun tilan deklaratiivisesti: playbook sanoo *mikä* pitää
 olla, Ansible päättää *miten* sinne päästään — ja ajaa vain muutokset.
 
 ## Esimerkki: oma työasema

@@ -2,7 +2,7 @@
 
 **tmux** pitää päätteen istunnot hengissä: irrotut (`detach`), palaat
 myöhemmin, ja ikkunat ja jaot säilyvät. Se toimii myös ssh:n yli —
-palvelimella tmux tarkoittaa, että verkokatko ei tapa työtä.
+palvelimella tmux tarkoittaa, että verkkokatko ei tapa työtä.
 
 ## Esimerkki: tmux.conf
 

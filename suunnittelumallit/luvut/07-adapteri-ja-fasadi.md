@@ -48,5 +48,5 @@ mitään.
 - Osaat kirjoittaa adapterin, joka sovittaa vanhan rajapinnan uuteen.
 - Osaat rakentaa fasadin, joka piilottaa alijärjestelmän mutta ei
   sen virheitä.
-- Osaat erottaa adapterin ja dekorattorin: dekorattori lisää
+- Osaat erottaa adapterin ja dekoraattorin: dekoraattori lisää
   toiminnallisuutta, adapteri muuttaa rajapintaa.

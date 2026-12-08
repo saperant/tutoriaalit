@@ -31,7 +31,7 @@ on ongelma, ei ratkaisu.
   tuotantokoodissa.
 - Jos tarvitset todella yksinäisolion (esim. yhteysallas), toteuta se
   moduulitasolla äläkä `__new__`-kikkailulla.
-- Testattavuus: välitä olio parametrinä sen sijaan, että haet sen
+- Testattavuus: välitä olio parametrina sen sijaan, että haet sen
   globaalista rekisteristä.
 
 ## Itsearviointi
