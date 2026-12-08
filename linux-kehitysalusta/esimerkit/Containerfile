@@ -1,0 +1,7 @@
+# Oma toolbox-kuva: fedora-toolbox + omat työkalut.
+FROM registry.fedoraproject.org/fedora-toolbox:latest
+
+RUN sudo dnf install -y tmux neovim git ripgrep zsh && \
+    sudo dnf clean all
+
+COPY tmux.conf /etc/tmux.conf

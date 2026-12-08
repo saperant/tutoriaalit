@@ -320,6 +320,26 @@ roadmap = []
 amk = "Ohjelmistokehityksen työkalut"
 tutoriaali = "kehitysymparistot"
 
+[[taito]]
+id = "linux-kehitysalusta"
+nimi = "Linux kehitysalustana"
+alue = "perusta"
+kuvaus = "Linux-työasema kehitysalustana: editori (VS Code, Neovim), terminaali ja tmux, ssh-agent, toolbox/distrobox ja omat työkalut (dotfiles versionhallinnassa). Dev Containers -lähestymistapa on taidossa Kehitysympäristöt ja Dev Containers."
+edellyttaa = ["komentorivi"]
+aiheet = [
+  "editori ja laajennukset: kielipalvelin (LSP), formatointi ja testit editorissa",
+  "terminaali ja tmux: istunnot, ikkunat ja jako",
+  "ssh-agent ja avainten hallinta",
+  "toolbox/distrobox: eristetyt kehitysympäristöt ilman konttia",
+  "omat asetukset (dotfiles) versionhallinnassa ja koneelta toiselle",
+  "oma kone Ansiblella: playbook, idempotenssi ja vault",
+]
+laajuus = 2
+testaus = "dotfiles-repositorion skriptit testataan shellcheckillä ja ajetaan kontissa"
+roadmap = ["linux"]
+amk = "Käyttöjärjestelmät ja työympäristö"
+tutoriaali = "linux-kehitysalusta"
+
 # ---------------------------------------------------------------------
 # Matematiikka
 # ---------------------------------------------------------------------
@@ -616,6 +636,27 @@ testaus = "C++, käännetyt ohjelmat ajetaan QEMU-emulaattorissa; passien yksikk
 roadmap = ["computer-science"]
 amk = "Kääntäjätekniikka"
 tutoriaali = "kaantajatekniikka"
+
+[[taito]]
+id = "suunnittelumallit"
+nimi = "Suunnittelumallit"
+alue = "algoritmit"
+kuvaus = "Toistuvat ratkaisut toistuviin suunnitteluongelmiin: strategia, tarkkailija, dekorattori, tehdas, komento, adapteri, fasadi ja yksinäisolio — ja milloin niitä ei käytetä."
+edellyttaa = ["python"]
+aiheet = [
+  "mallin osat: ongelma, ratkaisun ydin, seuraukset",
+  "käyttäytymismallit: strategia, tarkkailija, komento, dekorattori",
+  "rakennemallit: adapteri ja fasadi",
+  "käyttäytymismallit lisää: visitor, state, memento, iterator, template method, ketju, välittäjä",
+  "rakennemallit lisää: proxy, bridge, composite",
+  "luontimallit: tehdas ja yksinäisolio",
+  "milloin mallia ei käytetä: YAGNI ja refaktorointi kohti mallia",
+]
+laajuus = 4
+testaus = "ajettavat Python-esimerkit; tulosteet tarkistetaan (.odotettu)"
+roadmap = ["computer-science"]
+amk = "Ohjelmistosuunnittelu"
+tutoriaali = "suunnittelumallit"
 
 # ---------------------------------------------------------------------
 # Tietokonejärjestelmät
@@ -2393,6 +2434,78 @@ amk = "Web-ohjelmointi (jatkokurssi)"
 tutoriaali = "web-sovelluskehykset"
 
 [[taito]]
+id = "kansainvalistys"
+nimi = "Kansainvälistys ja lokalisaatio"
+alue = "sovellukset"
+kuvaus = "Ohjelmiston tekeminen toimivaksi eri kielillä ja alueilla: Unicode, viestiluettelot, CLDR-monikot, ajat ja aikavyöhykkeet, luvut ja raha sekä kielineuvottelu (i18n/l10n)."
+edellyttaa = ["python", "tietoverkot"]
+aiheet = [
+  "Unicode: UTF-8, normalisointi (NFC/NFD) ja casefold",
+  "viestiluettelot: avaimet, parametrit ja oletuskieli",
+  "monikot ja muotoilusäännöt CLDR:ssä (ICU MessageFormat)",
+  "päivämäärät, ajat ja aikavyöhykkeet (ISO 8601, zoneinfo)",
+  "luvut ja raha: Decimal, sentit ja aluekohtaiset muodot",
+  "kielivalinta: Accept-Language, q-arvot ja BCP 47",
+]
+laajuus = 3
+testaus = "ajettavat Python-esimerkit; tulosteet tarkistetaan (.odotettu)"
+roadmap = ["frontend"]
+amk = "Kansainvälinen ohjelmistotuotanto"
+tutoriaali = "kansainvalistys"
+
+[[taito]]
+id = "saavutettavuus"
+nimi = "Saavutettavuus käytännössä (WCAG)"
+alue = "sovellukset"
+kuvaus = "WCAG 2.2 -vaatimusten toteutus ja testaus: automaattiset tarkistukset, näppäimistö ja ruudunlukija, värikontrasti. Perusteet: taito HTML ja CSS, luku 5."
+edellyttaa = ["web-sovellukset"]
+aiheet = [
+  "WCAG-periaatteet ja onnistumiskriteerien tasot A/AA/AAA",
+  "automaattiset saavutettavuustarkistukset CI:ssä",
+  "näppäimistökäyttö, fokus ja ruudunlukijat",
+  "värikontrasti, lomakkeiden virheilmoitukset ja kielimääritteet",
+]
+laajuus = 2
+testaus = "automaattiset tarkistukset (axe-core, Lighthouse) ja manuaalinen ruudunlukijatesti"
+roadmap = ["frontend"]
+amk = "Verkkopalvelun saavutettavuus"
+
+[[taito]]
+id = "ios-swift"
+nimi = "iOS-sovellukset (Swift)"
+alue = "sovellukset"
+kuvaus = "iOS-sovellusten kehitys Swiftillä ja SwiftUI:lla. Vaatii macOS:n ja Xcoden, joten esimerkkien automaattinen testaus CI:ssä on rajallista."
+edellyttaa = ["android-sovellukset"]
+aiheet = [
+  "Swift-kielen erot Kotliniin ja toteutukset",
+  "SwiftUI: tila ja näkymät",
+  "sovelluksen rakenne ja elinkaari",
+  "verkko, tallennus ja testaus",
+]
+laajuus = 5
+testaus = "Xcode-projektit simulaattorissa; vaatii macOS-ympäristön"
+roadmap = []
+amk = "Mobiilisovelluskehitys (iOS)"
+
+[[taito]]
+id = "konfiguraation-hallinta"
+nimi = "Sovelluksen konfiguraation hallinta"
+alue = "sovellukset"
+kuvaus = "Konfiguraatio erillään koodista ja salaisuuksista (12-factor): ympäristökohtaiset arvot, validointi käynnistyksessä, konfiguraation versiointi ja muutosten tarkistus. Palvelinten konfiguraationhallinta (Ansible) on taidossa Palvelinympäristöt."
+edellyttaa = ["taustapalvelut"]
+aiheet = [
+  "konfiguraatio vs koodi vs salaisuudet",
+  "12-factor: ympäristömuuttujat, konfiguraatiotiedostot ja niiden latausjärjestys",
+  "konfiguraation validointi käynnistyksessä (fail fast)",
+  "konfiguraation versiointi ja muutosten tarkistus (review, rollout)",
+]
+laajuus = 2
+testaus = "konfiguraation skeeman validointitestit ja esimerkkisovelluksen ajo eri ympäristöissä"
+roadmap = ["devops"]
+amk = "Sovellusten käyttöönotto"
+tutoriaali = "konfiguraation-hallinta"
+
+[[taito]]
 id = "testivetoinen-kehitys"
 nimi = "Testivetoinen kehitys ja testisuunnittelu"
 alue = "tyotavat"
@@ -2491,6 +2604,23 @@ testaus = "riippuvuus- ja omistajuusanalyysit Git-historiasta Pythonilla"
 roadmap = []
 amk = "Ohjelmistotuotannon johtaminen"
 tutoriaali = "tiimit-ja-organisaatiot"
+
+[[taito]]
+id = "kaytettavyys"
+nimi = "Käytettävyys ja käyttöliittymäsuunnittelu"
+alue = "tyotavat"
+kuvaus = "Käyttöliittymän suunnittelu käyttäjän näkökulmasta: heuristinen arviointi, käyttäjätutkimus ja käytettävyystestit."
+edellyttaa = ["html-css"]
+aiheet = [
+  "käytettävyyden heuristiikat (Nielsen)",
+  "käyttäjäpolut ja tehtäväanalyysi",
+  "käytettävyystestit ja tulosten tulkinta",
+  "suunnittelun iteraatio ja prototyypit",
+]
+laajuus = 2
+testaus = "ei koodia: heuristinen arviointi ja käytettävyystestit"
+roadmap = ["frontend"]
+amk = "Käyttöliittymäsuunnittelu"
 
 # ---------------------------------------------------------------------
 # Roolit
@@ -2608,28 +2738,28 @@ id = "algoritmiikka"
 nimi = "Algoritmiikan ja ohjelmistokehityksen perusta"
 kuvaus = "Yleinen ohjelmistokehittäjän tietojenkäsittelytieteen perusta: tietorakenteet, algoritmit ja niiden toteutus."
 tavoitteet = ["edistyneet-algoritmit", "rakennus-ja-testaus"]
-valinnaiset = ["kaantajatekniikka", "rinnakkaisohjelmointi", "cpp-suorituskyky", "funktionaalinen-ohjelmointi", "kehitysymparistot", "testivetoinen-kehitys"]
+valinnaiset = ["kaantajatekniikka", "rinnakkaisohjelmointi", "cpp-suorituskyky", "funktionaalinen-ohjelmointi", "kehitysymparistot", "testivetoinen-kehitys", "suunnittelumallit", "linux-kehitysalusta"]
 
 [[rooli]]
 id = "web-kehittaja"
 nimi = "Web-kehittäjä"
 kuvaus = "Rakentaa saavutettavia ja ylläpidettäviä selainsovelluksia."
 tavoitteet = ["web-sovellukset"]
-valinnaiset = ["sql", "taustapalvelut", "kontit-ja-pilvi", "web-tietoturva", "web-sovelluskehykset"]
+valinnaiset = ["sql", "taustapalvelut", "kontit-ja-pilvi", "web-tietoturva", "web-sovelluskehykset", "kansainvalistys", "saavutettavuus", "kaytettavyys"]
 
 [[rooli]]
 id = "taustajarjestelmakehittaja"
 nimi = "Taustajärjestelmäkehittäjä"
 kuvaus = "Toteuttaa palvelinsovelluksia, rajapintoja ja tietokantaratkaisuja."
 tavoitteet = ["taustapalvelut", "kontit-ja-pilvi"]
-valinnaiset = ["kotlin", "go", "jarjestelmasuunnittelu", "palveluarkkitehtuurit", "web-tietoturva", "integraatiotestaus", "nosql"]
+valinnaiset = ["kotlin", "go", "jarjestelmasuunnittelu", "palveluarkkitehtuurit", "web-tietoturva", "integraatiotestaus", "nosql", "konfiguraation-hallinta"]
 
 [[rooli]]
 id = "mobiilikehittaja"
 nimi = "Mobiilikehittäjä (Android)"
 kuvaus = "Kehittää Android-sovelluksia Kotlinilla."
 tavoitteet = ["android-sovellukset"]
-valinnaiset = ["sql", "taustapalvelut"]
+valinnaiset = ["sql", "taustapalvelut", "ios-swift", "kansainvalistys"]
 
 [[rooli]]
 id = "piirisuunnittelija"

@@ -1,0 +1,5 @@
+merkkejä: NFC 4, NFD 5
+tavut UTF-8: 5
+NFC ja NFD sama merkkijono: True
+İ casefold: 'i̇', 2 merkkiä
+ß: upper 'SS', casefold 'ss'

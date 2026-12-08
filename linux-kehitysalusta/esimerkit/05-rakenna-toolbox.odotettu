@@ -1,0 +1,3 @@
+podman build -t oma-toolbox -f Containerfile .
+distrobox create --name oma --image oma-toolbox
+distrobox enter oma
