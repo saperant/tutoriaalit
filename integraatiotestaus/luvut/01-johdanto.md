@@ -1,6 +1,6 @@
 # Johdanto {.runko-johdanto}
 
-Yksikkötesti kertoo, että funktio tekee mitä sen kirjoittaja ajatteli.
+Yksikkötesti kertoo, että funktio tekee, mitä sen kirjoittaja ajatteli.
 Se ei kerro, ajatteliko kirjoittaja oikein tietokannasta, välimuistista,
 viestijonosta tai toisesta palvelusta. Suuri osa tuotannon vioista
 syntyy juuri näissä saumoissa: SQL-lause toimii SQLitessä mutta ei

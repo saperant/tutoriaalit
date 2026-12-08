@@ -1,6 +1,6 @@
 # Kokoelmat, merkkijonot ja iteraattorit {.runko-kokoelmat}
 
-Standardikirjaston kokoelmat ovat `std::collections`-modulissa, ja ne
+Standardikirjaston kokoelmat ovat `std::collections`-moduulissa, ja ne
 kaikki toimivat iteraattoreiden kanssa. Iteraattorit ovat Rustin
 tärkein abstraktio datan käsittelyyn: ne korvaavat indeksisilmukat ja
 kääntyvät yhtä tehokkaaksi koodiksi. Luku esittelee ensin kokoelmat ja

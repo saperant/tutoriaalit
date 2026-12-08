@@ -43,7 +43,7 @@ aste on yli kaksi.
 Lohkojen järjestyksellä ja napojen ja nollien parituksella on myös
 merkitystä. `zpk2sos` parittaa kunkin napaparin lähimpien nollien
 kanssa ja järjestää lohkot niin, että jyrkimmin resonoiva lohko on
-viimeisenä. Silloin välitulokset eivät ylivuoda kiinteässä pilkussa.
+viimeisenä. Silloin välitulokset eivät vuoda yli kiinteässä pilkussa.
 
 ## Suoramuodot
 
@@ -64,7 +64,7 @@ käytöksessä. Kaksi yleisintä ovat **suoramuoto I** (DF1) ja
 | DF2T | 2 lukua | vähiten muistia, hyvä liukuluvuilla | tilamuuttujat voivat kasvaa suuriksi |
 | DF2 | 2 lukua | vähän muistia | huono dynamiikka, vältä |
 
-DF1 laskee kaikki tulot yhteen yhteen kertymään. Kun kertymässä on
+DF1 laskee kaikki tulot yhteen samaan kertymään. Kun kertymässä on
 vartijabittejä, kuten DSP-prosessorien 40-bittisissä akkumulaattoreissa,
 välisummat saavat ylivuotaa, kunhan lopputulos mahtuu. Siksi DF1 on
 kiinteän pilkun oletusmuoto. Liukuluvuilla DF2T on yleisin, ja SciPyn

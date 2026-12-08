@@ -1,8 +1,8 @@
 # Luotettavuuskerros
 
 UDP:n päälle rakennetaan kerros, joka tekee neljä asiaa: muodostaa
-yhteyden, tunnistaa paketit sekvenssinumerolla, kertoo vastapuolelle
-mitkä paketit saapuivat ja lähettää uudelleen vain sen, mikä ei saa
+yhteyden, tunnistaa paketit sekvenssinumerolla, kertoo vastapuolelle,
+mitkä paketit saapuivat, ja lähettää uudelleen vain sen, mikä ei saa
 kadota. Tilapäivityksiä ei
 lähetetä uudelleen, koska seuraava päivitys korvaa ne. Tapahtumat, kuten
 esineen poimiminen tai chat-viesti, on saatava perille täsmälleen kerran.

@@ -36,7 +36,7 @@ vastaavuudet, hinnat ja sudenkuopat.
 | Lambda | `lambda x: x * 2` | `apply {{x} {expr {$x * 2}}} 3` |
 | Poikkeus | `raise`, `try` | `throw`, `try`/`trap` (luku 8) |
 | Luokka | `class` | `oo::class create` (luku 7) |
-| Moduli | `import` | `package require`, `namespace` (luku 9) |
+| Moduuli | `import` | `package require`, `namespace` (luku 9) |
 | asyncio | `await` | tapahtumasilmukka, korutiinit (luku 10) |
 | pytest | `assert` | `tcltest` (luku 12) |
 

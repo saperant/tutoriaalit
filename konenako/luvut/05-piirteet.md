@@ -70,7 +70,7 @@ riippumatta, ja eri kohdilla erilainen.
 | nopeus | hitaampi | moninkertaisesti nopeampi |
 
 SIFT:n patentti päättyi vuonna 2020, ja algoritmi on siitä lähtien ollut
-OpenCV:n päämodulissa. ORB kehitettiin alun perin patenttivapaaksi ja
+OpenCV:n päämoduulissa. ORB kehitettiin alun perin patenttivapaaksi ja
 nopeaksi vaihtoehdoksi.
 
 ## Sovittaminen

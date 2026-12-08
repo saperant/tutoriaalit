@@ -102,11 +102,11 @@ kohdekohtaisiksi (luku 6) ja salaisuusvarasto jakaa tunnukset
 ## Esimerkkiprojekti
 
 `esimerkit/` on Maven-projekti (Java 21, Spring Boot 4.2), jossa on
-viisi modulia. Neljä ensimmäistä käyttävät vain JDK:ta ja muutamaa
+viisi moduulia. Neljä ensimmäistä käyttävät vain JDK:ta ja muutamaa
 kirjastoa, jotta mekanismi näkyy. Viimeinen kokoaa saman Spring Boot
 -palveluksi.
 
-| Moduli | Luvut | Mitä näyttää |
+| Moduuli | Luvut | Mitä näyttää |
 |--------|-------|--------------|
 | `luottamus` | 2–6, 10 | oma varmentaja, mTLS, kierto, palvelutokenit, tokenien vaihto, yhdyskäytävä, viestin kuori |
 | `salaisuudet` | 7–8 | avainpalvelu, kirjekuorisalaus, dynaamiset tunnukset |

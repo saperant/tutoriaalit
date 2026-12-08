@@ -36,7 +36,7 @@ palvelimella, levykuvalla tai kontin tiedostojärjestelmällä:
 ```{.bash tiedosto="esimerkit/09-kovennus/tarkastus.sh" osa="tarkastus"}
 ```
 
-Testi rakentaa kaksi järjestelmää, kovennetun ja kovennettamattoman, ja
+Testi rakentaa kaksi järjestelmää, kovennetun ja koventamattoman, ja
 ajaa tarkastuksen molemmille:
 
 ```{.bash tiedosto="esimerkit/09-kovennus/main.sh" osa="testi"}

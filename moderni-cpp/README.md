@@ -27,7 +27,7 @@ lopussa on *Käytännössä*- ja *Itsearviointi*-osiot.
 11. Algoritmit ja ranges
 12. Mallit ja konseptit – tyyppien pyyhintä
 13. Käännösaikainen laskenta
-14. Ohjelman rakenne ja modulit – ODR, nimiavaruudet, rajapinnan
+14. Ohjelman rakenne ja moduulit – ODR, nimiavaruudet, rajapinnan
     dokumentointi, pimpl, riippuvuudet
 15. Virheenkäsittely – poikkeukset, `std::expected`, takuut
 16. Rinnakkaisuus – säikeet, lukot, ehtomuuttujat ja työjono

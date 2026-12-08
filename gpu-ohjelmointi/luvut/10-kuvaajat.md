@@ -86,7 +86,7 @@ Silloin piirtojen välillä ei vaihdeta kuvaajia lainkaan.
 
 ## Käytännössä
 
-- **Pidä varjostimet ja C++-rakenteet synkronissa** heijastuksella
+- **Pidä varjostimet ja C++-rakenteet yhtäpitävinä** heijastuksella
   (SPIRV-Reflect, spirv-cross) tai generoimalla rakenteet; käsin
   ylläpidetyt asettelut ajautuvat eroon.
 - **Push-vakiot pienelle piirtokohtaiselle datalle**, uniform-

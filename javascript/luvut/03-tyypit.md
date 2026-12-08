@@ -183,7 +183,7 @@ toistaiseksi kirjastoa (date-fns, Luxon).
 
 ## Syötteen lukeminen
 
-Node lukee syötettä virtana. Rivit luetaan `readline`-modulilla
+Node lukee syötettä virtana. Rivit luetaan `readline`-moduulilla
 asynkronisena iteraattorina, jolloin koko syötettä ei tarvitse pitää
 muistissa.
 
@@ -191,7 +191,7 @@ Syöte saapuu vähitellen, joten esimerkissä on kaksi asynkronista
 rakennetta, jotka luku 10 selittää tarkasti. `await` odottaa tulosta,
 joka valmistuu myöhemmin (lupaus), pysäyttämättä muuta ohjelmaa.
 `for await` on silmukka, joka odottaa jokaista alkiota samalla tavalla,
-tässä seuraavaa riviä. ES-modulissa `await` kelpaa ylimmällä tasolla,
+tässä seuraavaa riviä. ES-moduulissa `await` kelpaa ylimmällä tasolla,
 ja funktiossa sitä saa käyttää, kun funktio on merkitty sanalla
 `async`. Lukuun 10 asti riittää tietää, että `await`-kohdassa ohjelma
 odottaa ja jatkaa sitten seuraavalta riviltä.

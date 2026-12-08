@@ -34,7 +34,7 @@ ja pikaopas
 `make testaa` tarkistaa rakenteen ja ajaa kaikki esimerkit (C: GCC ja
 Clang sanitoijineen; Bash: ShellCheck; Python: ruff ja mypy --strict).
 Virtuaalikoneet ajetaan QEMU:lla ohjelmallisella TCG-käännöksellä,
-joten laitteistotukea ei tarvita. Nimiavaruuksia ja kyvyjä käyttävät
+joten laitteistotukea ei tarvita. Nimiavaruuksia ja kykyjä käyttävät
 esimerkit vaativat pääkäyttäjän oikeudet ja käynnistävät itsensä
 tarvittaessa `sudo -n`:llä.
 

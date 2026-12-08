@@ -7,7 +7,7 @@ tekniikka on kaikkialla: SQL-kysely käännetään suoritussuunnitelmaksi,
 TypeScript JavaScriptiksi, shaderi GPU:n käskyiksi, laitteistokuvaus
 porttiverkoksi ja säännöllinen lauseke tilakoneeksi. Kääntäjätekniikka
 on siksi yleistaito: sen avulla rakennetaan konfiguraatiokielten
-tulkit, koodigeneraattorit, staattiset analysaattorit, lintterit,
+tulkit, koodigeneraattorit, staattiset analysaattorit, linterit,
 muotoilijat ja kielipalvelimet.
 
 Tässä tutoriaalissa rakennetaan kokonainen kääntäjä pienelle

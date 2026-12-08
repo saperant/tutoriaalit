@@ -106,7 +106,7 @@ virhe pysähtyy heti:
 
 C-toteutusta verrataan referenssiin samalla datalla. Tutoriaalin
 C-lähteet käännetään jaetuksi kirjastoksi, joka ladataan Pythoniin
-`ctypes`-modulilla. Kytkentä vaatii, että Python tuntee C-rakenteiden
+`ctypes`-moduulilla. Kytkentä vaatii, että Python tuntee C-rakenteiden
 kentät ja funktioiden tyypit. Taito *Python ja C/C++ yhteen* esittelee
 muut tavat (CFFI, pybind11); tässä ctypes riittää, koska tarkoitus on
 testata, ei julkaista kirjastoa.

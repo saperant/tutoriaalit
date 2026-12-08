@@ -88,7 +88,7 @@ kolmio         summa 735413f5  peitto  1036/3072  kirkkaus 48
 
 Tarkistussumma on FNV-1a-tiiviste kuvan tavuista. Jotta tulos olisi
 sama kahdella kääntäjällä, esimerkit noudattavat muutamaa sääntöä:
-kierrot annetaan kosinina ja sinina eikä kulmina (trigonometristen
+kierrot annetaan kosinina ja sininä eikä kulmina (trigonometristen
 funktioiden tarkkuus vaihtelee toteutuksittain), kärkipisteet
 pyöristetään kiinteän pilkun ruudukkoon ennen peittotestiä (luku
 *Kolmiot*) ja värit pyöristetään tavuiksi vasta lopuksi. Samat

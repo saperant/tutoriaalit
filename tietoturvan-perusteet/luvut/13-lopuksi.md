@@ -82,7 +82,7 @@
 - ruff ja sen flake8-bandit-säännöt: <https://docs.astral.sh/ruff/>.
 - Bandit, Semgrep ja CodeQL: staattinen analyysi.
 - gitleaks ja trufflehog: salaisuuksien skannaus.
-- Pythonin `secrets`-, `hmac`- ja `hashlib`-modulien dokumentaatio.
+- Pythonin `secrets`-, `hmac`- ja `hashlib`-moduulien dokumentaatio.
 
 ## Lisenssi
 

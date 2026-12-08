@@ -124,7 +124,7 @@ aiheet = [
   "ohjausrakenteet ja funktiot",
   "listat, sanakirjat ja joukot",
   "merkkijonot ja tiedostot",
-  "luokat ja modulit",
+  "luokat ja moduulit",
   "virheet ja poikkeukset",
   "yksikkötestaus pytestillä",
 ]
@@ -165,7 +165,7 @@ aiheet = [
   "etärepositoriot ja pull requestit",
   "historian tarkastelu ja muuttaminen",
   "konfliktien ratkaisu",
-  "tagit, alimodulit ja koukut",
+  "tagit, alimoduulit ja koukut",
 ]
 laajuus = 2
 testaus = "skriptatut Git-esimerkit väliaikaisissa repositorioissa"
@@ -228,7 +228,7 @@ aiheet = [
   "iteraattorit, generaattorit ja kontekstinhallinta",
   "dataluokat, protokollat ja tyyppivihjeet",
   "poikkeukset ja EAFP",
-  "modulit, paketit ja virtuaaliympäristöt",
+  "moduulit, paketit ja virtuaaliympäristöt",
   "rinnakkaisuus: säikeet, prosessit ja asyncio",
   "testaus pytestillä, mypy ja ruff",
 ]

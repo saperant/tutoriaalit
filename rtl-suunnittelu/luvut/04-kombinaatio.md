@@ -89,7 +89,7 @@ Seuraava ALU käyttää luettelotyyppiä operaatiokoodina. Koska
 ```
 
 Etumerkillinen ylivuoto tunnistetaan etumerkkibiteistä: kahden
-samanmerkkisen luvun summa ei saa vaihtaa merkkiä. Sama yhteenlaskin
+samanmerkkisen luvun summa ei saa vaihtaa merkkiä. Sama summain
 toimii sekä etumerkillisille että etumerkittömille luvuille, ja vain
 liput tulkitaan eri tavalla. Muuttuva siirto `a << b[SW-1:0]` tuottaa
 siirtoverkon, jossa on `log2(W)` multiplekseritasoa.

@@ -1,7 +1,7 @@
 # Taustatyöt
 
-Android rajoittaa taustatyötä akun säästämiseksi tiukemmin version
-version jälkeen. Sovellus ei voi pitää omaa säiettään käynnissä
+Android rajoittaa taustatyötä akun säästämiseksi tiukemmin versio
+versiolta. Sovellus ei voi pitää omaa säiettään käynnissä
 taustalla: järjestelmä lopettaa prosessin, ja *Doze*-tila sekä
 sovelluskohtaiset valmiustilan ryhmät (*App Standby Buckets*)
 lykkäävät työtä. Oikea väline riippuu siitä, kuinka pitkä työ on ja

@@ -121,7 +121,7 @@ käännös ajetaan. Verilatorin tuottama ohjelma on kuitenkin tavulleen
 sama kuin ennen, joten simuloinnin syöte ei muuttunut eikä simulointia
 ajeta. Tätä kutsutaan varhaiseksi katkaisuksi (*early cutoff*):
 muutoksen eteneminen pysähtyy vaiheeseen, jonka tulos ei muuttunut.
-Suurissa vuoissa se säästää tunteja, kun esimerkiksi RTL:n kommentin
+Suuressa vuossa se säästää tunteja, kun esimerkiksi RTL:n kommentin
 korjaus ei käynnistä uutta synteesiä ja sijoittelua.
 
 Sama näkyy kuvana, kun vaiheet väritetään ajon tilojen mukaan:
@@ -156,8 +156,8 @@ sen perusteella "ajan tasalla" tai "vanhentunut":
 
 Make ei huomaa parametrin muutosta. `LEVEYS=16` on komentorivin
 muuttuja, ei tiedosto, joten 16-bittisen laskurin synteesiä ei ajeta
-ja vanha 8-bittinen netlista jää voimaan. Tämä on Make-pohjaisten
-vuoiden yleisin virhe. Korjauksena parametrit kirjoitetaan tiedostoon,
+ja vanha 8-bittinen netlista jää voimaan. Tämä on Make-pohjaisen
+vuon yleisin virhe. Korjauksena parametrit kirjoitetaan tiedostoon,
 joka päivitetään vain sisällön muuttuessa, ja tiedosto lisätään
 riippuvuuksiin. Toisaalta pelkkä `touch` ajaa koko vuon uudelleen,
 mikä on hukkaa mutta ei väärin.

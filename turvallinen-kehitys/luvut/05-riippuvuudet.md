@@ -103,7 +103,7 @@ tarkistaa samaan tapaan kuin oikolukija:
 Nimien normalisointi on tärkeää: PyPI:ssä `PyYAML`, `pyyaml` ja
 `py_yaml` ovat sama nimi (PEP 503), joten vertailu tehdään
 normalisoiduilla nimillä. Etäisyysvertailu tuottaa myös vääriä
-hälytyksiä (`urllib` on oikea standardikirjaston moduli, mutta PyPI:ssä
+hälytyksiä (`urllib` on oikea standardikirjaston moduuli, mutta PyPI:ssä
 samanniminen paketti olisi epäilyttävä). Siksi tarkistus on katselmoijan
 apu: se kertoo, että nimi kannattaa tarkistaa käsin.
 

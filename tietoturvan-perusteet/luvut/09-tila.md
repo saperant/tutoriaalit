@@ -31,7 +31,7 @@ symbolista linkkiä:
 ```{.tuloste tiedosto="esimerkit/09-toctou.odotettu"}
 ```
 
-Väliaikaistiedostot kannattaa luoda `tempfile`-modulilla, joka tekee
+Väliaikaistiedostot kannattaa luoda `tempfile`-moduulilla, joka tekee
 tämän oikein ja antaa oikeudet vain omistajalle. Sama periaate koskee
 kaikkea: avaa ja käsittele tiedostokahvaa, älä nimeä, jonka kohde voi
 vaihtua.

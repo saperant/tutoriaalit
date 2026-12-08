@@ -67,7 +67,7 @@ koska hyökkääjä voi laskea väärennökselle uuden tiivisteen:
 
 **MAC** (*message authentication code*) on tiiviste, jonka laskemiseen
 tarvitaan salainen avain. Ilman avainta oikeaa tunnistetta ei voi
-laskea. Pythonissa se on `hmac`-moduli:
+laskea. Pythonissa se on `hmac`-moduuli:
 
 ```{.python tiedosto="esimerkit/04-hmac.py" osa="tarkistus"}
 ```
@@ -152,7 +152,7 @@ parametreilla, ja vanha päivitetään kirjautumisen yhteydessä.
 
 Kryptografiset avaimet, istuntotunnisteet, kertakäyttökoodit ja suolat
 on luotava kryptografisesti turvallisella satunnaislukugeneraattorilla.
-Pythonissa se on `secrets`-moduli. `random`-moduli on tarkoitettu
+Pythonissa se on `secrets`-moduuli. `random`-moduuli on tarkoitettu
 simulaatioihin: sen sisäinen tila (Mersenne Twister) voidaan päätellä
 624 peräkkäisestä 32-bittisestä tulosteesta, minkä jälkeen kaikki
 seuraavat arvot ovat ennustettavissa.
@@ -171,7 +171,7 @@ seuraavat arvot ovat ennustettavissa.
   bcrypt; ei SHA-256:ta, ei MD5:tä.
 - **Vertaile salaisuuksia vakioajassa.** `hmac.compare_digest`, ei
   `==`.
-- **Satunnaisuus `secrets`-modulista.** Ei koskaan `random`-modulista
+- **Satunnaisuus `secrets`-moduulista.** Ei koskaan `random`-moduulista
   tietoturvatarkoituksiin.
 - **Älä kytke varmenteiden tarkistusta pois.** Jos testiympäristössä
   tarvitaan oma varmentaja, lisää se luotettuihin varmentajiin.

@@ -1,8 +1,8 @@
-# Tagit, julkaisut ja alimodulit
+# Tagit, julkaisut ja alimoduulit
 
 Haara liikkuu, tagi ei. Julkaisu sidotaan tagiin, jotta "versio 1.2.0"
 tarkoittaa aina täsmälleen samaa koodia. Tässä luvussa käsitellään myös
-alimodulit, jotka sitovat toisen repositorion tiettyyn versioon.
+alimoduulit, jotka sitovat toisen repositorion tiettyyn versioon.
 
 ## Kevyet ja annotoidut tagit
 
@@ -37,23 +37,23 @@ voi upottaa käännökseen versiotiedoksi:
 Aakkosjärjestyksessä `v1.10.0` tulisi ennen versiota `v1.2.0`.
 `--sort=v:refname` järjestää versionumerot oikein.
 
-## Alimodulit
+## Alimoduulit
 
-Alimoduli on toisen repositorion tietty commit oman repositorion
+Alimoduuli on toisen repositorion tietty commit oman repositorion
 alihakemistona. Pääprojekti tallentaa vain osoittimen: puussa on
-*gitlink*-merkintä (tila `160000`), joka osoittaa alimodulin committiin.
-Tiedosto `.gitmodules` kertoo, mistä alimoduli haetaan:
+*gitlink*-merkintä (tila `160000`), joka osoittaa alimoduulin committiin.
+Tiedosto `.gitmodules` kertoo, mistä alimoduuli haetaan:
 
 ```{.bash tiedosto="esimerkit/09-alimodulit.sh" osa="lisays"}
 ```
 
-Alimoduli ei seuraa lähteensä uusimpia muutoksia itsestään. Päivitys on
+Alimoduuli ei seuraa lähteensä uusimpia muutoksia itsestään. Päivitys on
 oma, tietoinen commitinsa pääprojektissa:
 
 ```{.bash tiedosto="esimerkit/09-alimodulit.sh" osa="paivitys"}
 ```
 
-Kloonattaessa alimodulit eivät tule mukaan ilman valitsinta
+Kloonattaessa alimoduulit eivät tule mukaan ilman valitsinta
 `--recurse-submodules` (tai jälkikäteen `git submodule update --init
 --recursive`):
 
@@ -63,11 +63,11 @@ Kloonattaessa alimodulit eivät tule mukaan ilman valitsinta
 ```{.tuloste tiedosto="esimerkit/09-alimodulit.odotettu"}
 ```
 
-Alimodulit ovat tarkkoja mutta kömpelöitä. Unohtunut `update` jättää
-vanhan version, alimodulin sisällä tehty commit voi jäädä irralliseen
+Alimoduulit ovat tarkkoja mutta kömpelöitä. Unohtunut `update` jättää
+vanhan version, alimoduulin sisällä tehty commit voi jäädä irralliseen
 HEADiin, ja jokainen kehittäjä tarvitsee lisäkomentoja. Kirjastoille
 paketinhallinta (pip, npm, Cargo, Maven) versioineen on lähes aina parempi.
-Alimoduli sopii, kun paketinhallintaa ei ole, kuten laiteohjelmistoissa,
+Alimoduuli sopii, kun paketinhallintaa ei ole, kuten laiteohjelmistoissa,
 HDL-projekteissa ja jaetuissa asetusrepositorioissa. Toinen vaihtoehto on
 `git subtree`, joka kopioi toisen repositorion historian osaksi omaa.
 
@@ -82,15 +82,15 @@ HDL-projekteissa ja jaetuissa asetusrepositorioissa. Toinen vaihtoehto on
 - **Muutosloki commit-viesteistä.** Rakenteiset viestit (esim.
   Conventional Commits) mahdollistavat muutoslokin ja versionumeron
   generoinnin.
-- **Alimoduleille asetus `submodule.recurse true`**, jolloin `pull`,
-  `switch` ja `checkout` päivittävät myös alimodulit.
+- **Alimoduuleille asetus `submodule.recurse true`**, jolloin `pull`,
+  `switch` ja `checkout` päivittävät myös alimoduulit.
 
 ## Itsearviointi
 
 - Osaat tehdä annotoidun tagin, lähettää sen palvelimelle ja selittää,
   miksi julkaistua tagia ei siirretä.
 - Osaat tulkita `git describe`n tulosteen ja järjestää versiot oikein.
-- Osaat lisätä, päivittää ja kloonata alimodulin ja selittää, mitä
+- Osaat lisätä, päivittää ja kloonata alimoduulin ja selittää, mitä
   pääprojekti siitä tallentaa.
-- Osaat perustella, milloin alimoduli on parempi kuin paketinhallinta ja
+- Osaat perustella, milloin alimoduuli on parempi kuin paketinhallinta ja
   milloin huonompi.

@@ -86,8 +86,8 @@ fragmenttivarjostimessa.
 
 ## Kohtaus
 
-Kohtauksessa on kolme kappaletta: tekstuuroitu lattia, joka ulottuu
-kameran taakse, tekstuuroitu kuutio ja kiiltävä pallo. Jokainen
+Kohtauksessa on kolme kappaletta: teksturoitu lattia, joka ulottuu
+kameran taakse, teksturoitu kuutio ja kiiltävä pallo. Jokainen
 kappale on yksi piirtokutsu omilla yhteisillä arvoillaan ja omalla
 materiaalillaan:
 
@@ -103,7 +103,7 @@ materiaalillaan:
 ```{.tuloste tiedosto="esimerkit/12-putki.odotettu"}
 ```
 
-![Koko putken tulos: mipmapattu lattia, tekstuuroitu kuutio ja
+![Koko putken tulos: mipmapattu lattia, teksturoitu kuutio ja
 pikseleittäin valaistu pallo, 2 × 2 -ylinäytteistys. Kirjan kuva on
 renderöity nelinkertaisella tarkkuudella (`make kuvat`); testin
 tarkistussumma on 120 × 80 pikselin kuvasta.](kuvat/12-putki.png){width=80%}

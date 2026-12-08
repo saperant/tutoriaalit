@@ -59,7 +59,7 @@ Skripti ajaa mallin neljällä kvantilla:
 ```
 
 ![Aloittajien oma aika simulaatioajan funktiona. Lävistäjällä
-aloittaja on synkronissa; pystysuora nousu on kulkua simulaatioajan
+aloittaja on tahdissa; pystysuora nousu on kulkua simulaatioajan
 edellä ja vaakasuora siirtymä synkronointi. Nollakvantilla jokainen
 siirto tehdään lävistäjällä. Mikrosekunnin kvantilla kumpikin aloittaja
 tekee koko kvantin siirrot samalla simulaatiohetkellä, tuottaja ensin:

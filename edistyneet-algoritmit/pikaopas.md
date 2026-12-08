@@ -83,7 +83,7 @@ subtitle: Pikaopas · puut, välikyselyt, merkkijonot, virtaukset, satunnaistus 
 - KMP $\le 2n$ vertailua; lyhin jakso $m - \text{vika}[m-1]$.
 - Z: $z[i]$ = pisin etuliite kohdasta $i$; haku jonolla
   `P # T`.
-- Rabin–Karp: moduli $2^{61}-1$, satunnainen kanta, varmistus
+- Rabin–Karp: moduuli $2^{61}-1$, satunnainen kanta, varmistus
   vertailulla. Mod $2^{64}$: Thue–Morse törmää ($2^{11}$).
 - Trie: $O(m)$, etuliitemäärät; pakkaa ketjut.
 - Suffiksitaulukko: tuplaus $O(n \log^2 n)$, SA-IS $O(n)$; Kasain LCP

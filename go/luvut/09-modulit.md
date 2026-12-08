@@ -161,7 +161,7 @@ $ go mod why -m golang.org/x/text
 - **Työtilat.** `go work` yhdistää useita paikallisia moduuleja
   kehityksen ajaksi muuttamatta niiden `go.mod`-tiedostoja.
 
-Kehitystyökalun, kuten koodigeneraattorin tai lintterin, voi Go
+Kehitystyökalun, kuten koodigeneraattorin tai linterin, voi Go
 1.24:stä alkaen kirjata `go.mod`-tiedostoon `tool`-rivillä
 (`go get -tool polku`), jolloin sen versio lukittuu kuten muidenkin
 riippuvuuksien ja se ajetaan komennolla `go tool nimi`. Go 1.23 ei

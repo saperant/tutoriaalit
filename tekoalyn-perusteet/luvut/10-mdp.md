@@ -181,7 +181,7 @@ Politiikkaiteraatio tarvitsee vain viisi parannuskierrosta, koska
 politiikkoja on äärellinen määrä ja jokainen kierros aidosti parantaa.
 Yksi kierros on kuitenkin kalliimpi, sillä arviointi on itse
 iteraatio. Ilman alennusta arviointi edellyttää lisäksi, että
-politiikka päätyy varmasti päätetilaan: täysin liukkaattomalla
+politiikka päätyy varmasti päätetilaan: täysin pitävällä
 lattialla seinää päin ajava politiikka ei pääty koskaan ja sen arvo
 on $-\infty$.
 

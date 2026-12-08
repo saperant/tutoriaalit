@@ -31,7 +31,7 @@ moduulit saavat erilliset signaalit (tulo, lähtö ja lähdön sallinta),
 ja puskuri kirjoitetaan yhteen paikkaan ylimmälle tasolle. Nastojen
 kytkentä kohdepiiriin on taidon *FPGA-toteutus* aihe.
 
-Täysisummain on yhden bitin summain, josta suuremmat rakennetaan:
+Täyssummain on yhden bitin summain, josta suuremmat rakennetaan:
 
 ```{.systemverilog tiedosto="esimerkit/02-summain/taysisummain.sv"}
 ```
@@ -59,7 +59,7 @@ Toistuva rakenne tehdään `generate`-silmukalla. Silmukka avautuu
 käännöksessä: jokainen kierros luo oman laitteistonsa, ja `genvar` on
 käännösaikainen indeksi. Nimetty lohko (`begin : g_bitti`) antaa
 instansseille hierarkkiset nimet `g_bitti[0].u_ts`, `g_bitti[1].u_ts`
-ja niin edelleen. Seuraava summain kytkee N täysisummainta ketjuksi
+ja niin edelleen. Seuraava summain kytkee N täyssummainta ketjuksi
 (ripple-carry):
 
 ```{.systemverilog tiedosto="esimerkit/02-summain/summain.sv"}

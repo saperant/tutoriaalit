@@ -130,7 +130,7 @@ Jokaiselle muodolle tarvitaan lisäksi akselien suuntainen
 - **Palauta kosketus, älä totuusarvoa.** Normaali ja syvyys tarvitaan
   heti, kun muotoja pitää erottaa.
 - **Sovi normaalin suunta kerran.** Tässä normaali osoittaa toisesta
-  muodosta ensimmäiseen. Puolet törmäysvirheistä on väärinpäin olevia
+  muodosta ensimmäiseen. Puolet törmäysvirheistä on väärin päin olevia
   normaaleja.
 - **Käsittele nollaetäisyys.** Kun keskipisteet ovat samassa pisteessä
   tai jana lävistää kolmion, normaalia ei voi laskea jakamalla. Koodin

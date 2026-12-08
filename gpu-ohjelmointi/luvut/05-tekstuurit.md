@@ -37,14 +37,14 @@ koordinaatit kulkevat nollasta yhteen kuvan yli:
 ```
 
 ![Sama 2 × 2 -tekstuuri venytettynä 64 × 64 pikseliin: vasemmalla
-lähin teksel, oikealla lineaarinen
+lähin tekseli, oikealla lineaarinen
 suodatus.](kuvat/05-suodatus.png){width=55%}
 
-Lähin teksel (`GL_NEAREST`) antaa terävät reunat, joten jokainen
-teksel näkyy 32×32-ruutuna. Lineaarinen suodatus (`GL_LINEAR`)
+Lähin tekseli (`GL_NEAREST`) antaa terävät reunat, joten jokainen
+tekseli näkyy 32×32-ruutuna. Lineaarinen suodatus (`GL_LINEAR`)
 interpoloi neljän lähimmän tekselin välillä, jolloin syntyy liukuma.
 Pikselitaiteessa ja tietotaulukoissa (hakutaulut) halutaan lähin
-teksel, valokuvamaisissa pinnoissa lineaarinen.
+tekseli, valokuvamaisissa pinnoissa lineaarinen.
 
 ## Suodatus pienennettäessä ja mip-tasot
 

@@ -122,7 +122,7 @@ suunnitelmaan lisättävä lohko, joka
 3. lähettää puskurin tietokoneelle, joka näyttää sen aaltomuotona.
 
 Valmistajilla on omat ILA-työkalunsa (AMD:n ILA, Intelin SignalTap),
-ja avoimista vuoista esimerkiksi LiteX-kehyksessä on LiteScope.
+ja avoimella puolella esimerkiksi LiteX-kehyksessä on LiteScope.
 Rakenteen voi tehdä myös itse virheenjäljitysytimen päälle: puskuri
 lohko-RAMiin, liipaisu vertailijalla ja luku sarjaportin kautta.
 

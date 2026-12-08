@@ -37,7 +37,7 @@ Välimuisti on taulukko rivejä. Jokaisella rivillä on lohkon data,
 **tagi** (mistä osoitteesta lohko on) ja kelpoisuusbitti. Osoite
 jaetaan kolmeen kenttään:
 
-```{.dot otsikko="Kaksitiinen joukkoassosiatiivinen välimuisti: indeksi valitsee joukon, joukon teiden tagit verrataan rinnakkain osoitteen tagiin, ja osunut tie antaa datan"}
+```{.dot otsikko="Kahden tien joukkoassosiatiivinen välimuisti: indeksi valitsee joukon, joukon teiden tagit verrataan rinnakkain osoitteen tagiin, ja osunut tie antaa datan"}
 digraph {
   rankdir=TB; nodesep=0.35; ranksep=0.38;
   edge [fontsize=8];
@@ -200,7 +200,7 @@ kolmanneksen. 512 tavun välimuistissa 37 ristiriitahutia katoaa jo
 kahdella tiellä, mutta 475 kapasiteettihutia jää, koska työjoukko on
 yli kolme kertaa välimuistin kokoinen.
 
-512 tavun kaksitiinen välimuisti hutii itse asiassa *vähemmän* kuin
+512 tavun kahden tien välimuisti hutii itse asiassa *vähemmän* kuin
 täysin assosiatiivinen LRU-vertailukohta (edellisen taulukon LRU-ilmiö).
 Silloin ristiriitahutien määrä olisi negatiivinen, ja simulaattori
 pyöristää sen nollaan. 3C on siis selittävä malli, ei tarkka mittaus.
@@ -215,7 +215,7 @@ ohjelma pyytää niitä. Yksinkertaisin on seuraavan lohkon esihakija:
 ```{.cpp tiedosto="esimerkit/06-esihaku.cpp" osa="esihaku"}
 ```
 
-Kolme ohjelmaa 256 tavun kaksitiisessä välimuistissa ilman esihakua ja
+Kolme ohjelmaa 256 tavun kahden tien välimuistissa ilman esihakua ja
 sen kanssa:
 
 ```{.tuloste tiedosto="esimerkit/06-esihaku.odotettu"}
@@ -266,7 +266,7 @@ omaa osumatarkkuuttaan ja hiljenevät, kun arvaukset eivät osu.
 - Osaat jakaa osoitteen tagiksi, indeksiksi ja siirtymäksi annetulla
   koolla, lohkokoolla ja assosiatiivisuudella.
 - Osaat simuloida käsin lyhyen viitejonon suoraan kuvatussa ja
-  kaksitiisessä LRU-välimuistissa.
+  kahden tien LRU-välimuistissa.
 - Osaat luokitella hudit 3C-mallilla ja kertoa, mikä muutos auttaa
   kuhunkin lajiin.
 - Osaat selittää, milloin seuraavan lohkon esihaku poistaa hudit ja

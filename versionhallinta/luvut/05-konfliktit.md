@@ -85,7 +85,7 @@ sisällöstä eikä nimistä.
   olla väärin, vaikka tekstikonfliktia ei syntyisi lainkaan (semanttinen
   konflikti). Siksi päähaaran testit ajetaan CI:ssä yhdistämisen jälkeen.
 - **Kysy muutoksen tekijältä.** Jos et ymmärrä toisen puolen muutosta,
-  `git log --merge` kertoo kuka sen teki ja viesti toivottavasti miksi.
+  `git log --merge` kertoo, kuka sen teki, ja viesti toivottavasti, miksi.
 - **Ehkäise rakenteella.** Pienet ja lyhytikäiset haarat, toistuvat
   päivitykset päähaarasta ja pienet tiedostot vähentävät konflikteja.
   Generoituja tiedostoja ei yhdistetä vaan generoidaan uudelleen.

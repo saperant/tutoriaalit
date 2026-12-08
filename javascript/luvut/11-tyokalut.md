@@ -1,7 +1,7 @@
 # Työkalut, testaus ja laatu {.runko-tyokalut}
 
 JavaScriptilla ei ole kääntäjää, joka hylkäisi virheellisen ohjelman
-ennen ajoa. Laadun varmistavat tyyppitarkistin, lintteri, muotoilija ja
+ennen ajoa. Laadun varmistavat tyyppitarkistin, linteri, muotoilija ja
 testit, jotka ajetaan editorissa ja CI:ssä.
 
 ## Tyyppitarkistus
@@ -31,7 +31,7 @@ tyypistä ei näe: yksiköt, sallitut arvot, sivuvaikutukset ja virheet.
 | `@deprecated käytä funktiota x` | editori yliviivaa vanhentuneen kutsun |
 | `{@link Nimi}`, `@see` | viittaus toiseen nimeen tai lähteeseen |
 
-Luvun 9 varastomoduli on dokumentoitu näin. Tehdasfunktio saa
+Luvun 9 varastomoduuli on dokumentoitu näin. Tehdasfunktio saa
 yhteenvedon, tarkennuksen ja esimerkin:
 
 ```{.javascript tiedosto="esimerkit/09-varasto/varasto.js" alkaen="Saldo, jonka" asti="export function luoVarasto"}
@@ -50,7 +50,7 @@ JavaScriptin, tai vanhemmalla `jsdoc`-työkalulla. Lukijat,
 dokumenttityypit ja dokumentaation testaus käsitellään taidossa
 *Tekninen dokumentaatio*.
 
-## Lintteri ja muotoilija
+## Linteri ja muotoilija
 
 ESLint löytää virheet, joita tyyppitarkistin ei näe: käyttämättömät
 muuttujat, `==`-vertailut, unohtuneet `await`-sanat (typescript-eslint)
@@ -66,7 +66,7 @@ Node sisältää testikehyksen (`node:test`) ja vertailukirjaston
 riippuvuuksia. Vitest ja Jest ovat yleisiä vaihtoehtoja, joiden rajapinta
 on lähes sama (`describe`, `it`, `expect`).
 
-Testattava moduli ottaa ulkoisen palvelun parametrina (riippuvuuden
+Testattava moduuli ottaa ulkoisen palvelun parametrina (riippuvuuden
 injektio), jolloin testi voi korvata sen:
 
 ```{.javascript tiedosto="esimerkit/11-testit/hinnoittelu.js"}
@@ -103,7 +103,7 @@ TAP version 13
 ajaa jokaisen omassa prosessissaan ja raportoi tulokset.
 `--test-reporter` vaihtaa raportin muodon (esim. `junit` CI:lle), ja
 `--experimental-test-coverage` mittaa kattavuuden. Ohjelma, joka käyttää
-modulia:
+moduulia:
 
 ```{.javascript tiedosto="esimerkit/11-testit/main.js"}
 ```
@@ -139,7 +139,7 @@ ja winston. Virhe kirjataan kerran, ylimmällä tasolla, syyketjuineen.
 - **Dokumentoi julkinen rajapinta, älä toteutusta.** Viety funktio saa
   yhteenvedon ja tiedon virheistä; yksityinen apufunktio selittää
   itsensä nimellään ja tyypeillään.
-- **Tyyppitarkistus, lintteri, muotoilija ja testit CI:ssä**, ja samat
+- **Tyyppitarkistus, linteri, muotoilija ja testit CI:ssä**, ja samat
   työkalut editorissa, jotta virheet näkyvät heti.
 - **Testaa julkista rajapintaa**, ei toteutusta. Ulkoiset palvelut
   (verkko, kello, satunnaisuus) annetaan parametrina, jolloin testit
@@ -150,7 +150,7 @@ ja winston. Virhe kirjataan kerran, ylimmällä tasolla, syyketjuineen.
   injektoitu kello.
 - **Profiili ennen optimointia.** Useimmiten pullonkaula on I/O tai
   algoritmi, ei kielen piirre.
-- **Hinta.** Tyyppitarkistus ja lintteri eivät maksa ajon aikana mitään;
+- **Hinta.** Tyyppitarkistus ja linteri eivät maksa ajon aikana mitään;
   JSDoc-kommentit ovat pelkkiä kommentteja. Paketoija poistaa ne
   selaimeen lähetettävästä koodista.
 
@@ -162,5 +162,5 @@ ja winston. Virhe kirjataan kerran, ylimmällä tasolla, syyketjuineen.
   yhteenveto, parametrien merkitys, virheet ja esimerkki.
 - Osaat kirjoittaa testejä `node:test`-kehyksellä: taulukkotestit,
   asynkroniset virheet, mock-funktiot ja ajan korvaamisen.
-- Osaat suunnitella modulin testattavaksi riippuvuuden injektiolla.
+- Osaat suunnitella moduulin testattavaksi riippuvuuden injektiolla.
 - Osaat käynnistää debuggerin ja ottaa CPU-profiilin Node-ohjelmasta.

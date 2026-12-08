@@ -33,7 +33,7 @@ Esitiedot: taidot *Java*, *SQL ja relaatiotietokannat* ja *Tietoverkot*.
 ## Esimerkit
 
 `esimerkit/` on Maven-projekti (Java 21, Spring Boot 4.2), jossa on
-kaksi modulia: `http-perusteet` (HTTP pelkällä JDK:lla) ja `kauppa`
+kaksi moduulia: `http-perusteet` (HTTP pelkällä JDK:lla) ja `kauppa`
 (verkkokaupan tuote- ja tilausrajapinta). Kaikki tekstissä näytetty
 koodi on näistä tiedostoista, ja testit varmistavat sen toiminnan.
 

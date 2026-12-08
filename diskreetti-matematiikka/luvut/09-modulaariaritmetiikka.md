@@ -109,7 +109,7 @@ $561 = 3 \cdot 11 \cdot 17$, läpäisevät sen kaikilla jaottomilla
 kannoilla. Käytännön testit (Miller–Rabin) korjaavat tämän ja ovat
 avainten luonnin perusta.
 
-Fermat'n lause yleistyy yhdistetyille moduleille. **Eulerin funktio**
+Fermat'n lause yleistyy yhdistetyille moduuleille. **Eulerin funktio**
 $\varphi(n)$ on niiden lukujen $1, \ldots, n$ määrä, joilla ei ole
 yhteisiä tekijöitä $n$:n kanssa, eli niiden, joilla on käänteisalkio
 modulo $n$. Alkuluvulle $\varphi(p) = p - 1$ ja kahden eri alkuluvun
@@ -171,7 +171,7 @@ jäännös muuttuu aina:
 
 ## Kiinalainen jäännöslause
 
-Jos modulit $m_1, \ldots, m_k$ ovat pareittain jaottomia, kongruenssiryhmällä
+Jos moduulit $m_1, \ldots, m_k$ ovat pareittain jaottomia, kongruenssiryhmällä
 $x \equiv r_i \pmod{m_i}$ on yksikäsitteinen ratkaisu modulo
 $M = m_1 \cdots m_k$. Toisin sanoen luvun $x \bmod M$ ja
 jäännösjonon $(x \bmod m_1, \ldots, x \bmod m_k)$ välillä on bijektio.
@@ -188,7 +188,7 @@ $m = c^d \bmod pq$ lasketaan erikseen alkulukujen $p$ ja $q$ suhteen ja
 yhdistetään, mikä on noin neljä kertaa nopeampaa kuin suora laskenta.
 Esimerkissä $d$ lasketaan Eulerin funktiosta
 $\varphi = (p - 1)(q - 1)$ kuten edellä. Myös suurten lukujen
-aritmetiikka voidaan hajauttaa pieniin moduleihin (*residue number
+aritmetiikka voidaan hajauttaa pieniin moduuleihin (*residue number
 system*).
 
 ```{.python tiedosto="esimerkit/09-kiinalainen.py" osa="rsa"}
@@ -198,7 +198,7 @@ system*).
 ```
 
 Esimerkin luvut ovat opetuskäyttöön. Oikea RSA vaatii vähintään
-2048-bittisen modulin $n = pq$ (kaksi noin 1024-bittistä alkulukua) ja
+2048-bittisen moduulin $n = pq$ (kaksi noin 1024-bittistä alkulukua) ja
 täytteen, eikä sitä kirjoiteta itse (taito *Kryptografia*).
 
 ## Käytännössä
@@ -213,7 +213,7 @@ täytteen, eikä sitä kirjoiteta itse (taito *Kryptografia*).
 - **Käytä valmiita funktioita.** `math.gcd`, `math.lcm`,
   `pow(a, -1, m)` ja `pow(a, e, m)` ovat oikein ja nopeita. Oma
   toteutus kannattaa vain oppimiseksi.
-- **Valitse tarkisteeseen alkulukumoduli.** Alkuluku havaitsee
+- **Valitse tarkisteeseen alkulukumoduuli.** Alkuluku havaitsee
   yksittäiset virheet, ja painotettu summa havaitsee myös
   vierekkäisten merkkien vaihdot. Tarkiste ei ole tietoturvaa:
   kuka tahansa voi laskea sen.

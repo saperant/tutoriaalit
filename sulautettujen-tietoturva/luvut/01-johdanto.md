@@ -61,7 +61,7 @@ ohjelmistolla ja julkisilla testiavaimilla.
   ole työkaluja vieraiden laitteiden tai palvelujen murtamiseen.
 
 Omien tuotteiden koettelu näillä menetelmillä ennen kuin joku muu
-tekee sen on juuri se, mihin tutoriaali kannustaa. Luvussa 12
+tekee sen, on juuri se, mihin tutoriaali kannustaa. Luvussa 12
 kerrotaan, millä välineillä harjoittelun voi aloittaa laillisesti.
 
 ## Laboratorio
@@ -114,6 +114,6 @@ käsittelevät fyysisiä hyökkäyksiä: debug-portteja, sivukanavia ja
 vikahyökkäyksiä. Luku 11 käy läpi standardit ja sääntelyn, ja luku 12
 kokoaa nyrkkisäännöt ja lähteet.
 
-Jokainen luku päättyy osioihin *Käytännössä*, jossa kerrotaan miten
+Jokainen luku päättyy osioihin *Käytännössä*, jossa kerrotaan, miten
 asiat tehdään oikeissa tuotteissa, ja *Itsearviointi*, jonka avulla
 kokenut lukija voi ohittaa luvun, jonka asiat hän jo osaa.

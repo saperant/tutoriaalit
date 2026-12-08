@@ -37,7 +37,7 @@
 8. Satunnaista jakoalkiot ja prioriteetit, ja pidä siemen
    arvaamattomana, kun syöte tulee ulkoa.
 9. Älä luota hajautusarvoon ilman vertailua. Käytä
-   alkulukumodulia ja satunnaista kantaa.
+   alkulukumoduulia ja satunnaista kantaa.
 10. Mallinna ongelma virtauksena tai parituksena ennen oman
     algoritmin keksimistä, ja tulosta leikkaus tai peite todistukseksi.
 11. Tunnista NP-vaikea ongelma reduktiolla, ja valitse sitten

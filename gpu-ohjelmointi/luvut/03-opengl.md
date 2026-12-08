@@ -155,7 +155,7 @@ käyttävät 32-bittisiä indeksejä.
   jääneen virheen. Kehitysversiossa debug-viestit ovat aina päällä.
 - **Tarkista varjostimien käännös ja linkitys aina.** Ajurit eroavat
   siinä, mitä ne hyväksyvät. Koodi, joka kääntyy yhdellä valmistajalla,
-  voi hylkääntyä toisella. `glslangValidator` (luku 8) tarkistaa
+  ei välttämättä käänny toisella. `glslangValidator` (luku 8) tarkistaa
   GLSL:n määrittelyä vasten ilman ajuria.
 - **Indeksoi mallit.** Jaetut kärjet tallennetaan ja varjostetaan
   kerran. Mallien tiedostomuodot ja työkalut tuottavat indeksoitua

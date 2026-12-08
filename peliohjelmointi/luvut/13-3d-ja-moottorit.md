@@ -70,7 +70,7 @@ säikeessään ja interpoloinnin kiinteän askeleen ja näytön välillä.
 
 | Tutoriaalin rakenne | Godot | Unity | Unreal |
 |---------------------|-------|-------|--------|
-| kiinteä askel | `_physics_process` | `FixedUpdate` | fysiikan alaskeleet |
+| kiinteä askel | `_physics_process` | `FixedUpdate` | fysiikan aliaskeleet |
 | piirto ja interpolointi | `_process` | `Update`, interpolointi | `Tick` |
 | entiteetit ja komponentit | solmupuu | GameObject, DOTS | Actor, Component |
 | kohtaukset | scene | Scene | Level |

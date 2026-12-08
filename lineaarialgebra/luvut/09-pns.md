@@ -99,7 +99,7 @@ summa ja Fourier-sarja ovat kaikki sopivia: matriisin sarakkeet ovat
 kantafunktioiden arvot mittauspisteissä. Polynomille matriisi on
 Vandermonden matriisi.
 
-Monimutkaisempi malli sovittuu dataan aina paremmin, mutta se ei
+Monimutkaisempi malli sopii dataan aina paremmin, mutta se ei
 tarkoita parempaa mallia. Kun polynomin aste lähestyy pisteiden määrää,
 käyrä alkaa seurata kohinaa (**ylisovitus**), ja ennuste uusissa
 pisteissä huononee:

@@ -77,8 +77,8 @@ digraph {
 
 Ohjelma lukee tekstin *vakiosyötteestä* `sys.stdin`, jota voi käydä
 läpi rivi kerrallaan `for`-silmukalla kuten tiedostoa. Lause
-`import sys` ottaa käyttöön standardikirjaston modulin `sys`;
-moduleihin palataan luvussa *Modulit ja standardikirjasto*.
+`import sys` ottaa käyttöön standardikirjaston moduulin `sys`;
+moduuleihin palataan luvussa *Moduulit ja standardikirjasto*.
 
 - `lukumaarat.get(sana, 0)` palauttaa arvon tai oletuksen 0, jos avainta
   ei ole. Pelkkä `lukumaarat[sana]` aiheuttaisi puuttuvalla avaimella

@@ -60,7 +60,7 @@ digraph {
 
 Sama liiketoiminta toteutetaan eri tavoin, jotta erot näkyvät:
 
-| Moduli | Luvut | Mitä näyttää |
+| Moduuli | Luvut | Mitä näyttää |
 |--------|-------|--------------|
 | `modulaarinen` | 3 | yksi sovellus, moduulirajat testeinä, tapahtumat prosessin sisällä |
 | `etakutsut` | 5–7, 11 | RPC, aikarajat, uudelleenyritys, katkaisija, kutsuketjut, sopimustestit, yhdyskäytävä |
@@ -102,7 +102,7 @@ koodia, ainoastaan osoitteet.
 
 ```text
 esimerkit/
-├── pom.xml          yhteinen: Spring Boot -versio, Java 21, modulit
+├── pom.xml          yhteinen: Spring Boot -versio, Java 21, moduulit
 ├── mvnw, .mvn/      Maven Wrapper
 ├── Makefile         make = ./mvnw verify
 ├── modulaarinen/    luku 3

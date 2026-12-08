@@ -94,7 +94,7 @@ Prosessin edut ovat nopeus ja se, että päätös tehdään siellä, missä
 tieto on. Sen edellytykset on syytä sanoa ääneen.
 
 - Päätökset kirjataan niin, että muut löytävät ne. Ilman kirjausta
-  prosessi on vain ”jokainen tekee mitä haluaa”.
+  prosessi on vain ”jokainen tekee, mitä haluaa”.
 - Neuvon pyytäminen on velvollisuus, ei kohteliaisuus. Joku seuraa,
   että se tapahtuu.
 - Arkkitehdit siirtyvät päättäjistä neuvonantajiksi, jotka pitävät

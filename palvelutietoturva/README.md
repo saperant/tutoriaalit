@@ -39,7 +39,7 @@ eivät vastaa materiaalin väärinkäytöstä.
 ## Esimerkit
 
 `esimerkit/` on Maven-projekti (Java 21, Spring Boot 4.2,
-BouncyCastle), jossa on viisi modulia: `luottamus`, `salaisuudet`,
+BouncyCastle), jossa on viisi moduulia: `luottamus`, `salaisuudet`,
 `kaytannot`, `havainnointi` ja `palvelu`. Testit eivät tarvitse
 Dockeria eivätkä verkkoa riippuvuuksien latauksen jälkeen.
 Näytösajot (`NaytosTest.java`) kirjoittavat kokeiden tulokset

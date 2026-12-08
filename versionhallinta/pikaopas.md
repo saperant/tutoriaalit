@@ -118,7 +118,7 @@ Kultainen sääntö: ei jaetun historian uudelleenkirjoitusta.
 | Tagi | `git tag -a v1.2.0 -m "…"`, `git push --follow-tags` |
 | Versio | `git describe --tags --dirty` |
 | Järjestys | `git tag -l --sort=v:refname` |
-| Alimoduli | `git submodule add url polku`, `update --init --recursive` |
+| Alimoduuli | `git submodule add url polku`, `update --init --recursive` |
 | Ohitus | `git check-ignore -v t`, `git rm --cached t` |
 | Attribuutit | `git check-attr -a -- t`, `git ls-files --eol` |
 | Osittainen työpuu | `git sparse-checkout set hak1 hak2` |

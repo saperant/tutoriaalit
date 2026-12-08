@@ -118,7 +118,7 @@ ja katselmoinnin paikkana:
    (merge, squash tai rebase, tiimin sopimuksen mukaan) ja poistetaan.
 
 Avoimessa lähdekoodissa ei yleensä ole kirjoitusoikeutta alkuperäiseen
-repositorioon. Silloin työ tehdään omaan *forkkiin*, eli palvelimella
+repositorioon. Silloin työ tehdään omaan *forkiin*, eli palvelimella
 tehtyyn kopioon, ja pull request avataan sieltä. Paikallisesti
 alkuperäinen lisätään toiseksi etärepositorioksi (`git remote add
 upstream …`), josta haetaan päivitykset.

@@ -64,7 +64,7 @@ merkityt rivit poistetaan.
 | Rajapinta | funktio-osoitintaulu | virtuaalifunktiot, konseptit | piirre: `dyn` tai geneerinen |
 | Mallit | makrot | `template` | geneeriset tyypit ja makrot |
 | Hajotin | `_tuhoa`-funktio | hajotin | `Drop`-piirre |
-| Modulit | otsikkotiedostot | otsikot, modulit | `mod`, `use`, crate-paketit |
+| Moduulit | otsikkotiedostot | otsikot, moduulit | `mod`, `use`, crate-paketit |
 | Kääntäjä ja paketit | make, CMake | CMake, vcpkg, Conan | Cargo ja crates.io |
 
 `Option` ja `Result` korvaavat C:n paluuarvokäytännöt. Funktio, joka voi

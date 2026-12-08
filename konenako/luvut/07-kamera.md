@@ -147,7 +147,7 @@ maailman välinen silta.
   yleensä epätarkasta laudasta, liike-epäterävyydestä tai väärästä
   kuviokoosta.
 - **Älä mallinna enempää kuin objektiivi tarvitsee.** Ylimääräiset
-  vääristymätermit sovittuvat kohinaan ja voivat pilata reunojen
+  vääristymätermit mukautuvat kohinaan ja voivat pilata reunojen
   korjauksen.
 - **Testaa synteettisellä kameralla.** Tunnettu kamera paljastaa, ovatko
   virheet algoritmissa, datassa vai odotuksissa, ennen kuin oikeita kuvia

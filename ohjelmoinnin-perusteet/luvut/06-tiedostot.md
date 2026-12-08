@@ -77,7 +77,7 @@ lukea pienen tiedoston kerralla (`read_text`), yhdistää polkuja
 
 CSV (*comma-separated values*) on yleisin taulukkomuotoisen datan
 siirtomuoto. Suomalaisissa ohjelmissa erottimena on usein puolipiste,
-koska pilkku on desimaalierotin. Standardikirjaston `csv`-moduli
+koska pilkku on desimaalierotin. Standardikirjaston `csv`-moduuli
 jäsentää CSV:n oikein, myös lainausmerkeissä olevat erottimet:
 
 ```{.python tiedosto="esimerkit/06-saa.py"}
@@ -105,7 +105,7 @@ luku korjaa tämän.
 CSV sopii taulukoille. Sisäkkäiset rakenteet (luku *Kokoelmat*)
 tallennetaan yleensä JSON-muodossa (*JavaScript Object Notation*), jota
 käyttävät asetustiedostot ja lähes kaikki verkkorajapinnat.
-Standardikirjaston `json`-moduli muuntaa Pythonin sanakirjat, listat,
+Standardikirjaston `json`-moduuli muuntaa Pythonin sanakirjat, listat,
 merkkijonot, luvut ja totuusarvot JSON-tekstiksi ja takaisin:
 
 ```{.python tiedosto="esimerkit/06-json.py"}
@@ -139,8 +139,8 @@ aina merkkijonoja, ja monikko palaa luettaessa listana.
   ehkäisevät virheitä, jotka näkyvät vasta toisella koneella tai
   kuormituksessa.
 - **Älä jäsennä CSV:tä `split(",")`-kutsulla.** Ensimmäinen
-  lainausmerkeissä oleva pilkku rikkoo sen. Käytä `csv`-modulia, ja
-  JSONille `json`-modulia.
+  lainausmerkeissä oleva pilkku rikkoo sen. Käytä `csv`-moduulia, ja
+  JSONille `json`-moduulia.
 - **Viittaa sarakkeisiin nimellä, ei indeksillä.** `rivi["pvm"]` on
   luettavampi ja kestää sarakkeiden lisäämisen.
 - **Normalisoi syöte heti luettaessa.** Poista välilyönnit, yhtenäistä
@@ -148,7 +148,7 @@ aina merkkijonoja, ja monikko palaa luettaessa listana.
   eteenpäin. Muun koodin ei tarvitse silloin varautua eri muotoihin.
 - **Kokoa teksti f-merkkijonolla tai `join`-metodilla**, ei
   `+`-operaattorilla silmukassa.
-- **Polut `pathlib`-modulilla**, ei merkkijonoja yhdistelemällä, jotta
+- **Polut `pathlib`-moduulilla**, ei merkkijonoja yhdistelemällä, jotta
   koodi toimii sekä Windowsissa että Linuxissa.
 
 ## Itsearviointi
@@ -159,5 +159,5 @@ aina merkkijonoja, ja monikko palaa luettaessa listana.
 - Osaat lukea CSV-tiedoston `csv.DictReader`illa ja laskea siitä
   yhteenvedon.
 - Osaat tallentaa sisäkkäisen rakenteen JSON-tiedostoon ja lukea sen
-  takaisin `json`-modulilla.
+  takaisin `json`-moduulilla.
 - Osaat kertoa, millä syötteillä oma ohjelmasi kaatuu.

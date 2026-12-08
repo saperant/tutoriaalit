@@ -44,7 +44,7 @@ askeleella. Se on painojen jakamista ajassa, samaan tapaan kuin
 konvoluutio jakaa painot paikassa: malli toimii minkä tahansa pituiselle
 jonolle, ja parametrien määrä ei riipu pituudesta.
 
-```{.dot otsikko="Takaisinkytketty verkko aukikerittynä kolmelle askeleelle (periaatekuva). Jokainen laatikko on sama kerros samoilla painoilla." leveys="82%"}
+```{.dot otsikko="Takaisinkytketty verkko auki kerittynä kolmelle askeleelle (periaatekuva). Jokainen laatikko on sama kerros samoilla painoilla." leveys="82%"}
 digraph {
   rankdir=LR; nodesep=0.3; ranksep=0.45;
   node [shape=box];
@@ -76,7 +76,7 @@ tilaa.
 
 ## Gradientti ajassa
 
-Aukikeritty verkko on syvä verkko, jossa on yksi kerros jokaista
+Auki keritty verkko on syvä verkko, jossa on yksi kerros jokaista
 aika-askelta kohti. Luvun 6 ongelma on siis mukana pahimmassa
 muodossaan: 30 merkin jono on 30-kerroksinen verkko, ja jokainen kerros
 kertoo gradientin **samalla** matriisilla. Tilan $\mathbf{h}_t$
@@ -190,7 +190,7 @@ mihin tahansa aiempaan kohtaan, ja kaikki kohdat lasketaan yhtä aikaa.
   upotustaulukko oppii.
 - Osaat kirjoittaa takaisinkytketyn verkon päivityssäännön ja
   toteuttaa sen silmukkana.
-- Osaat perustella aukikerityn verkon avulla, miksi gradientti katoaa
+- Osaat perustella auki kerityn verkon avulla, miksi gradientti katoaa
   tai räjähtää pitkissä jonoissa.
 - Osaat kirjoittaa GRU:n tilan päivityksen ja selittää, miten
   päivitysportti säilyttää gradientin.

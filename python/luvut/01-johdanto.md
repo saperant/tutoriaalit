@@ -99,7 +99,7 @@ python3 esimerkki.py
 virhemallit, ja se myös muotoilee koodin (`ruff format`). *Mypy*
 tarkistaa tyyppiannotaatiot. Python itse ei tarkista annotaatioita
 ajon aikana, joten ilman mypyä ne ovat pelkkää dokumentaatiota.
-Asetukset ovat paketin tiedostossa `pyproject.toml` (luku *Modulit,
+Asetukset ovat paketin tiedostossa `pyproject.toml` (luku *Moduulit,
 paketit ja projektin rakenne*). Luvussa *Työkalut* esitellään lisäksi
 pytest, debuggeri ja profiloija.
 

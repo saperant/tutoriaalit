@@ -166,7 +166,7 @@ standardikirjastoa. Keinoja:
   kauppa toisin päin.
 - **Esikäännetyt otsakkeet** (CMaken `target_precompile_headers`)
   jäsentävät yleiset otsakkeet kerran.
-- **Modulit** (C++20, `import std;` C++23:sta) korvaavat tekstuaalisen
+- **Moduulit** (C++20, `import std;` C++23:sta) korvaavat tekstuaalisen
   sisällyttämisen käännetyllä rajapinnalla. Kääntäjätuki on valmistunut
   vähitellen (GCC 15, Clang 18 libc++:n kanssa, MSVC).
 

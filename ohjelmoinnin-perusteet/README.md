@@ -28,7 +28,7 @@ ja pikaopas
    `raise`, validointi, virheen etsiminen
 8. Luokat ja oliot – invariantti, kapselointi, dataluokat,
    koostaminen
-9. Modulit ja standardikirjasto – oma moduli, `__main__`,
+9. Moduulit ja standardikirjasto – oma moduuli, `__main__`,
    `sys.argv`, `datetime`, virtuaaliympäristö
 10. Testaus – pytest, parametrisointi, testitapausten valinta, testit
     ensin

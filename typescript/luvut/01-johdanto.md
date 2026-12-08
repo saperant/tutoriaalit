@@ -105,7 +105,7 @@ ja CI). Tarvittavat työkalut:
 | Editori (VS Code) | Sama kääntäjä taustalla: virheet, täydennys, uudelleennimeäminen |
 | typescript-eslint | Tyyppitietoa hyödyntävät lint-säännöt |
 
-Esimerkkien `package.json` merkitsee tiedostot ES-moduleiksi
+Esimerkkien `package.json` merkitsee tiedostot ES-moduuleiksi
 (`"type": "module"`), ja `tsconfig.json` sisältää samat asetukset, joilla
 testaaja tarkistaa esimerkit. Asetukset käydään läpi luvussa 3.
 

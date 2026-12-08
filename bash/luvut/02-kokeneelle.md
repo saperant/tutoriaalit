@@ -35,7 +35,7 @@ vastaavuudet tuttuihin kieliin, hinnat ja tärkeimmät sudenkuopat.
 | Onnistuminen | poikkeus tai `None` | paluuarvo `return 1` |
 | Poikkeus | `raise`, `try` | `set -e`, `if ! komento`, `trap … ERR` (luku 7) |
 | `finally`, `with` | `try … finally` | `trap siivoa EXIT` (luku 7) |
-| Modulit | `import` | `source tiedosto.sh` (luku 8) |
+| Moduulit | `import` | `source tiedosto.sh` (luku 8) |
 | Argumentit | `argparse` | `getopts` tai `while`/`case` (luku 8) |
 | Säikeet | `threading`, `asyncio` | taustaprosessit `&` ja `wait` (luku 9) |
 | Merkkijonon käsittely | `s.split()`, `re` | parametrilaajennukset, `[[ =~ ]]` (luku 3) |

@@ -1,7 +1,7 @@
 # Työkalut ja testaus {.runko-tyokalut}
 
 TypeScript-projektin työkalut jakautuvat kahteen ryhmään: ne, jotka
-ymmärtävät tyypit (kääntäjä, tyyppitietoinen lintteri, editori), ja
+ymmärtävät tyypit (kääntäjä, tyyppitietoinen linteri, editori), ja
 ne, jotka vain poistavat ne (Node, paketoijat). Tässä luvussa kootaan
 ketju, testataan sekä koodi että tyypit ja valitaan lint-säännöt,
 jotka paikkaavat kääntäjän aukot.

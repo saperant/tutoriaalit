@@ -66,7 +66,7 @@ tason syvyyttä vältetään, kuten Sassissa.
   valitsin ja nimestä näkee rakenteen. *Utility-first* (Tailwind):
   luokat ovat yksittäisiä ominaisuuksia (`p-4 flex gap-2`) suoraan
   HTML:ssä, jolloin CSS ei kasva sivuston mukana, mutta HTML pitenee.
-  *Rajatut tyylit* (CSS-modulit, Vue- ja Svelte-komponentit) tekevät
+  *Rajatut tyylit* (CSS-moduulit, Vue- ja Svelte-komponentit) tekevät
   luokkanimistä yksilöllisiä automaattisesti. Valinta riippuu tiimistä
   ja kehyksestä; tärkeintä on käyttää yhtä tapaa johdonmukaisesti.
 - **Kerrokset** (luku 6) järjestävät nollauksen, perustyylit,

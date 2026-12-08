@@ -148,7 +148,7 @@ voi jäädä vanhan välimuistirivin taakse. Säännöt:
 - **Puskuri tasataan välimuistirivin rajalle** (Cortex-M7:ssä
   32 tavua) ja sen koko pyöristetään rivin monikertaan. Muuten
   mitätöinti tuhoaa samalla rivillä olevan toisen muuttujan.
-- Vaihtoehto on sijoittaa DMA-puskurit alueelle, jota ei välimuisteta:
+- Vaihtoehto on sijoittaa DMA-puskurit alueelle, jota ei välimuistiteta:
   MPU:n määrittämälle alueelle tai tiiviisti kytkettyyn muistiin
   (TCM), jos DMA pääsee siihen.
 

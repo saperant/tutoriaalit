@@ -9,7 +9,7 @@ rajapinta-asiakkaan ja hookin, jotka hoitavat ne.
 ## Pieni REST-palvelin
 
 Kehitystä ja testejä varten esimerkeissä on rajapinta pelkällä Noden
-`http`-modulilla. Se jakaa validoinnin selaimen kanssa (luku 5) ja
+`http`-moduulilla. Se jakaa validoinnin selaimen kanssa (luku 5) ja
 palauttaa virheet HTTP-tiloina: 404 tuntemattomalle tilalle, 409
 päällekkäiselle varaukselle ja 422 virheelliselle luonnokselle.
 Tuotannon taustapalvelimen rakentaminen on oma taitonsa

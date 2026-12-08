@@ -97,7 +97,7 @@ perf stat -e cycles,instructions,branch-misses ./a.out
 - `inline` = saa olla monessa käännösyksikössä (ODR), ei käsky.
 - `consteval` taulukoille: vain data jää ohjelmaan.
 - PGO: `-fprofile-generate`, edustava ajo, `-fprofile-use`.
-- Käännösaika: ennakkoesittelyt, pimpl, PCH, modulit,
+- Käännösaika: ennakkoesittelyt, pimpl, PCH, moduulit,
   Clangin `-ftime-trace`.
 
 # Muotoilu ja haku

@@ -136,7 +136,7 @@ kirjoitettu C-API-koodi.
 Python-otsakkeet sisältävät tulkin sisäisiä rakenteita, jotka
 muuttuvat versioiden välillä. Siksi laajennus on käännettävä jokaiselle
 Python-versiolle erikseen. *Rajoitettu API* (*Limited API*) on
-osajoukko, joka on lupattu vakaaksi: makro `Py_LIMITED_API` ennen
+osajoukko, joka on luvattu vakaaksi: makro `Py_LIMITED_API` ennen
 otsaketta piilottaa kaiken muun. Sillä käännetty laajennus toimii
 kaikissa myöhemmissä 3.x-versioissa. Binäärimuotoa kutsutaan *vakaaksi
 ABI:ksi*, ja pyörän tunniste on `abi3` (luku 12).

@@ -94,7 +94,7 @@ tiukassa tilassa. Tämän paketin asetukset:
 | `erasableSyntaxOnly` | Vain poistettavaa syntaksia (luku 2) |
 | `verbatimModuleSyntax` | Tyyppituonnit merkitään `import type` -sanoin (luku 10) |
 | `allowImportingTsExtensions` | Tuonnit `./x.ts`-päätteellä, kuten Node vaatii |
-| `module: nodenext` | Noden moduliresoluutio; `package.json` ratkaisee ESM:n |
+| `module: nodenext` | Noden moduuliresoluutio; `package.json` ratkaisee ESM:n |
 | `target: es2024` | Kielitaso ja standardikirjaston tyypit (esim. `Object.groupBy`) |
 
 `noImplicitAny` vaatii merkitsemään parametrien tyypit, kun niitä ei
@@ -144,7 +144,7 @@ merkkijonoa. Luvuksi muuttaminen tarkistetaan: `Number("abc")` on
 ```{.tuloste tiedosto="esimerkit/03-syote.odotettu"}
 ```
 
-Ylätason `await` (`for await`) on sallittu ES-moduleissa. Virheet ja
+Ylätason `await` (`for await`) on sallittu ES-moduuleissa. Virheet ja
 ohitetut rivit kirjoitetaan `console.error`illa virhevirtaan, jotta ne
 eivät sekoitu varsinaiseen tulosteeseen.
 

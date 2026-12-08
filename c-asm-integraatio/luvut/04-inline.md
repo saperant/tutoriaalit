@@ -246,7 +246,7 @@ x86-64:lle.
   tyypitetyt parametrit, kuten esimerkeissä. Silloin rajoitteet
   kirjoitetaan ja tarkistetaan kerran.
 - **Testaa `-O2`:lla ja `-O3`:lla.** Virheelliset rajoitteet tulevat
-  esiin vasta, kun optimoija alkaa uudelleenkäyttää rekistereitä ja
+  esiin vasta, kun optimoija alkaa käyttää rekistereitä uudelleen ja
   poistaa lauseita.
 - **Suosi sisäisiä funktioita.** Jos kääntäjällä on käskylle
   sisäinen funktio (`__rdtsc`, `_mm_pause`, `__builtin_riscv_pause`), se on aina parempi kuin inline-assembly,

@@ -144,7 +144,7 @@ linkitys ja ABI*.
 ## Käytännössä
 
 - **Pieni `unsafe`, turvallinen rajapinta.** `unsafe`-lohkot pidetään
-  lyhyinä ja kapseloidaan moduliin, jonka julkinen rajapinta on
+  lyhyinä ja kapseloidaan moduuliin, jonka julkinen rajapinta on
   turvallinen. Tarkastus kohdistuu silloin muutamaan riviin.
   `#![forbid(unsafe_code)]` kieltää `unsafe`-koodin kokonaan craten
   sisällä, jossa sitä ei tarvita.

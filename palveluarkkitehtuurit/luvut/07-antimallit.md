@@ -72,7 +72,7 @@ Kaksi palvelua lukee ja kirjoittaa samoja tauluja. Seuraukset:
 
 Jaettu tietokantapalvelin ei sinänsä ole ongelma, jos jokaisella
 palvelulla on oma skeemansa ja käyttäjänsä, kuten esimerkin
-`viestit`-modulissa. Ongelma on jaettu *skeema*.
+`viestit`-moduulissa. Ongelma on jaettu *skeema*.
 
 ## Muut tunnusmerkit
 

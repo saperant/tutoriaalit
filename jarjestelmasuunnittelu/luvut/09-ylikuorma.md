@@ -92,7 +92,7 @@ Kaksi korjausta:
 Uudelleenyritykset kertautuvat myös kerroksittain: jos käyttöliittymä,
 yhdyskäytävä ja kolme palvelukerrosta yrittävät kukin kolmesti, alin
 palvelu saa pahimmillaan 3^5^ = 243 kutsua yhtä käyttäjän pyyntöä kohden.
-Siksi uudelleenyritetään yhdessä kerroksessa, yleensä lähimpänä
+Siksi uudelleen yritetään vain yhdessä kerroksessa, yleensä lähimpänä
 käyttäjää tai lähimpänä vikaa, ei kaikissa.
 
 ## Kuorman pudotus ja siisti heikentyminen
@@ -132,12 +132,12 @@ mittakaavassa: erilliset palvelinryhmät eri asiakkaille tai toiminnoille
 
 - **Rajoita nopeutta reunalla.** Token bucket asiakasta kohden, `429` ja
   `Retry-After`; jaettu raja, kun palvelimia on monta.
-- **Uudelleenyritä budjetilla, viiveellä ja hajonnalla.** Eksponentiaalinen
+- **Yritä uudelleen budjetilla, viiveellä ja hajonnalla.** Eksponentiaalinen
   viive ilman hajontaa synkronoi asiakkaat, ja ne yrittävät taas yhtä
   aikaa.
 - **Välitä määräaika.** Palvelimen ei pidä tehdä työtä, jonka tulosta
   kukaan ei enää odota.
-- **Uudelleenyritä yhdessä kerroksessa.** Kerrosten uudelleenyritykset
+- **Yritä uudelleen yhdessä kerroksessa.** Kerrosten uudelleenyritykset
   kertautuvat.
 - **Hylkää aikaisin ja priorisoi.** Rajaa samanaikaiset pyynnöt ja
   pudota vähiten tärkeä työ ensin.

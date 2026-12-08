@@ -186,8 +186,8 @@ siirtymäbiteistä, jotka eivät muutu käännöksessä, ja tagi verrataan
 fyysiseen osoitteeseen, kun TLB on vastannut. Haku ja käännös tapahtuvat
 rinnakkain. Rajoitus: indeksi ja lohkon siirtymä yhdessä saavat olla
 enintään 12 bittiä, joten L1:n koko on enintään teiden määrä × 4 KiB.
-Tästä johtuu, että 32 KiB:n L1 on tyypillisesti 8-tiinen ja 48 KiB:n
-12-tiinen. Applen M-sarjan 16 KiB:n sivut sallivat 128 KiB:n L1:n.
+Tästä johtuu, että 32 KiB:n L1:ssä on tyypillisesti 8 tietä ja 48 KiB:n
+L1:ssä 12. Applen M-sarjan 16 KiB:n sivut sallivat 128 KiB:n L1:n.
 
 ## Käytännössä
 

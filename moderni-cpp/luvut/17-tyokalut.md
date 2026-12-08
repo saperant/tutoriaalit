@@ -11,7 +11,7 @@ testaus ja CI*.
 CMake on C++-projektien yleisin käännösjärjestelmä. Se ei itse käännä,
 vaan tuottaa käännösohjeet esimerkiksi Ninjalle tai Makelle. Projektin
 kuvaus kirjoitetaan tiedostoon `CMakeLists.txt`. Luvun
-[Ohjelman rakenne ja modulit](#ohjelman-rakenne-ja-modulit)
+[Ohjelman rakenne ja moduulit](#ohjelman-rakenne-ja-moduulit)
 mittauslokille se on tällainen:
 
 ```{.cmake tiedosto="esimerkit/14-mittausloki/CMakeLists.txt"}

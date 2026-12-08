@@ -175,7 +175,7 @@ ohjelmiin Octavessa on `glpk`.
   erotusosamäärät.
 - **Skaalaa muuttujat** samaan suuruusluokkaan. Huono skaalaus näkyy
   Hessen matriisin ehtolukuna ja hidastaa kaikkia menetelmiä.
-- **Käynnistä usesta alkupisteestä**, jos funktio ei ole konveksi.
+- **Käynnistä useasta alkupisteestä**, jos funktio ei ole konveksi.
   Paikallinen menetelmä löytää vain lähimmän paikallisen minimin.
 - **Lue `minimize`-tuloksen `success` ja `message`.** Pysähtyminen
   iteraatiorajaan ei ole minimi.

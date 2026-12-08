@@ -43,9 +43,9 @@ tulosta taulukko, suurimmat menot ja virheet
 ```
 
 Vaiheista tulee funktioita, ja toisiinsa liittyvät funktiot kootaan
-moduleiksi:
+moduuleiksi:
 
-| Moduli | Vastuu |
+| Moduuli | Vastuu |
 |--------|--------|
 | `tapahtuma.py` | tietomalli ja rivin jäsennys; ei tulosta mitään |
 | `raportti.py` | koosteiden laskenta ja rahan muotoilu |
@@ -154,7 +154,7 @@ funktioiksi ja testaa ne erikseen ennen kuin ajat tarkistimen.
 
 - Osaat tarkentaa epämääräisen tehtävän konkreettisilla esimerkeillä
   ja kysymyksillä.
-- Osaat pilkkoa ohjelman vaiheisiin, funktioihin ja moduleihin ja
+- Osaat pilkkoa ohjelman vaiheisiin, funktioihin ja moduuleihin ja
   perustella vastuunjaon.
 - Osaat mallintaa syötteen dataluokaksi ja jäsentää sen ohjelman
   reunalla.

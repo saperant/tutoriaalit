@@ -53,7 +53,7 @@ subtitle: Pikaopas · logiikka, kombinatoriikka, lukuteoria ja graafit
 | käänteisalkio | `pow(a, -1, m)` (vaatii syt = 1) |
 | modulaaripotenssi | `pow(a, e, m)`, $O(\log e)$ |
 | Fermat | $a^{p-1} \equiv 1 \pmod{p}$ |
-| CRT | jaottomat modulit → yksikäsitteinen $x \bmod \prod m_i$ |
+| CRT | jaottomat moduulit → yksikäsitteinen $x \bmod \prod m_i$ |
 
 # Rekursio
 

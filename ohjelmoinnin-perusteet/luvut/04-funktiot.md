@@ -28,8 +28,8 @@ Funktion osat:
 Kutsu `rivin_hinta(2, 189)` sijoittaa argumentit parametreihin
 järjestyksessä, suorittaa rungon ja korvautuu paluuarvolla.
 
-Pääohjelma on nyt lyhyt ja luettava: se kertoo *mitä* tehdään, ja
-funktiot kertovat *miten*. Jos ALV-laskenta muuttuu, muutos tehdään
+Pääohjelma on nyt lyhyt ja luettava: se kertoo, *mitä* tehdään, ja
+funktiot kertovat, *miten*. Jos ALV-laskenta muuttuu, muutos tehdään
 yhteen paikkaan.
 
 ## Paluuarvo vai tulostus

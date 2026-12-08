@@ -53,7 +53,7 @@ vapaasti luettavissa: <https://www.rfc-editor.org/>.
 - Linuxin man-sivut: `ip(8)`, `ip-netns(8)`, `ss(8)`, `tcpdump(1)`,
   `pcap-filter(7)`, `dig(1)`, `dnsmasq(8)`.
 - Wiresharkin käyttöopas: <https://www.wireshark.org/docs/>.
-- Pythonin `socket`-, `ipaddress`- ja `ssl`-modulien dokumentaatio:
+- Pythonin `socket`-, `ipaddress`- ja `ssl`-moduulien dokumentaatio:
   <https://docs.python.org/3/library/>.
 - IANA:n porttinumerot ja protokollanumerot:
   <https://www.iana.org/protocols>.

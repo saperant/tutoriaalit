@@ -8,7 +8,7 @@
   `kesto_s`. Vakiot isoilla kirjaimilla, ei taikanumeroita.
 - Funktio tekee yhden asian, palauttaa tuloksen eikä tulosta sitä.
 - Pääohjelma funktioon `main` ja `if __name__ == "__main__":`.
-- Yksi moduli, yksi aihe.
+- Yksi moduuli, yksi aihe.
 
 **Data**
 
@@ -20,7 +20,7 @@
 **Syöte ja virheet**
 
 - Syöte on tekstiä, ja se tarkistetaan ja jäsennetään reunalla.
-- Tiedostot `with open(..., encoding="utf-8")`, CSV `csv`-modulilla.
+- Tiedostot `with open(..., encoding="utf-8")`, CSV `csv`-moduulilla.
 - Nosta poikkeus kuvaavalla viestillä; sieppaa vain poikkeukset, jotka
   osaat käsitellä. Älä niele virheitä.
 

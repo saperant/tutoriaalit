@@ -25,7 +25,7 @@ ja pikaopas
    `--force-with-lease`, pull requestit
 8. Historian tutkiminen ja korjaaminen – blame, bisect, reflog, revert,
    reset, cherry-pick
-9. Tagit, julkaisut ja alimodulit
+9. Tagit, julkaisut ja alimoduulit
 10. Koukut, `.gitignore` ja `.gitattributes`
 11. Työnkulut ja repositorion rakenne – runkopohjainen kehitys,
     monorepo, sparse-checkout, worktree

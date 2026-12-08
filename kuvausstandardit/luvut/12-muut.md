@@ -102,7 +102,7 @@ laskevat signaalien kytkentäaktiivisuuden simuloinnista.
 - **SDC ja UPF ovat lähdekoodia.** Ne versioidaan, katselmoidaan ja
   tarkistetaan kuten RTL, koska niiden virheet näkyvät vasta myöhään.
 - **Tarkista Tcl-kuvaukset kevyesti jokaisessa muutoksessa.**
-  Komentojen nimet ja syntaksi tarkistuvat sekunnissa, vaikka
+  Komentojen nimet ja syntaksi tarkistetaan sekunnissa, vaikka
   varsinainen työkalu olisi vain lisenssipalvelimen takana.
 - **Älä muokkaa valmistajan kuvauksia.** Liberty-, LEF- ja
   GDSII-tiedostot ovat piirivalmistajan sopimusaineistoa; poikkeamat

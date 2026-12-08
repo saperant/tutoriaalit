@@ -21,7 +21,7 @@ Tiivis suomenkielinen Rust-tutoriaali C- ja C++-ohjelmoijalle (Rust
 8. Virheenkäsittely – `?`, oma virhetyyppi, syyketju, paniikki
 9. Älykkäät osoittimet ja elinajat – `Box`, `Deref`, `Rc`/`Weak`,
    `RefCell`, nollakopioinen jäsennin
-10. Modulit, paketit ja Cargo – näkyvyys, invariantit, `Cargo.toml`
+10. Moduulit, paketit ja Cargo – näkyvyys, invariantit, `Cargo.toml`
 11. Säikeet, `Send`, `Sync` ja async – `scope`, kanavat, `Mutex`,
     atomiset tyypit, minimaalinen suorittaja
 12. `unsafe` ja C-rajapinta – turvallinen kääre, `extern "C"`,

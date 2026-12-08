@@ -41,7 +41,7 @@ Seuraukset:
 - Ajastimen viive on vähimmäisaika, ei lupaus. Raskas laskenta tai
   loputon mikrotehtävien ketju viivästyttää kaikkea muuta.
 - Noden `process.nextTick` ajetaan ennen lupauksia CommonJS-koodissa,
-  mutta ES-modulin ylimmällä tasolla vasta niiden jälkeen. Järjestykseen
+  mutta ES-moduulin ylimmällä tasolla vasta niiden jälkeen. Järjestykseen
   ei kannata nojata; tarvittaessa käytetään `queueMicrotask`-funktiota.
 
 Selaimen silmukka on sama, mutta makrotehtävien välissä selain voi
@@ -169,7 +169,7 @@ virhe tai peruutus sulkee kaikki vaiheet.
 ## Tiedostot
 
 Tähän asti I/O:ta on simuloitu ajastimella. Oikea tiedosto-I/O
-toimii samoin: moduli `node:fs/promises` palauttaa lupauksia, ja
+toimii samoin: moduuli `node:fs/promises` palauttaa lupauksia, ja
 tiedostokahvan rivit luetaan `for await` -silmukalla.
 
 ```{.javascript tiedosto="esimerkit/10-tiedostot.js" osa="kirjoitus"}
@@ -250,7 +250,7 @@ hyödyntäminen I/O-painotteisessa palvelussa tehdään yleensä prosesseilla
 
 - **`async`/`await` takaisinkutsujen ja `.then`-ketjujen sijaan.**
   Vanhat takaisinkutsurajapinnat muunnetaan `util.promisify`-funktiolla,
-  ja Noden moduleista käytetään lupausversioita (`node:fs/promises`,
+  ja Noden moduuleista käytetään lupausversioita (`node:fs/promises`,
   `node:timers/promises`).
 - **Riippumattomat työt rinnakkain** (`Promise.all`), mutta rajoitettuna,
   kun töitä on paljon.

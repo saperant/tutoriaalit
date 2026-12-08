@@ -105,12 +105,12 @@ uuden.
 - Oma poikkeus: `class KateEiRiita(Exception): ...`
 - Koostaminen ennen periytymistä.
 
-# Modulit
+# Moduulit
 
 | Rakenne | Käyttö |
 |---------|--------|
 | `import math` | `math.ceil(x)` |
-| `from rahat import euroina` | oma moduli `rahat.py` |
+| `from rahat import euroina` | oma moduuli `rahat.py` |
 | `if __name__ == "__main__":` | ajo vain ohjelmana |
 
 Standardikirjasto: `math statistics datetime pathlib csv json sys`.

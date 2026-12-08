@@ -57,7 +57,7 @@ Testitiedoston rakenteet:
 - Kommentti `# 1*7 + 0*3 + 3*1 = 10` kertoo, miksi odotettu tulos on
   oikea. Testi on samalla esimerkki laskusäännöstä.
 
-Pääohjelma käyttää samaa modulia:
+Pääohjelma käyttää samaa moduulia:
 
 ```{.python tiedosto="esimerkit/10-viite/main.py"}
 ```
@@ -129,7 +129,7 @@ virhe pääsee läpi, tarkistin kertoo, mitä testeistä puuttuu.
 
 - **Testaa funktioita, älä tulosteita.** Laskevat funktiot, jotka
   palauttavat arvon (luku *Funktiot*), on helppo testata. Siksi
-  esimerkin `main` on ohut, ja logiikka on modulissa `viite`.
+  esimerkin `main` on ohut, ja logiikka on moduulissa `viite`.
 - **Testin nimi kertoo, mitä vaaditaan.**
   `test_tarkiste_nolla_kun_summa_tasakymmenia` dokumentoi säännön;
   `test_3` ei kerro mitään.

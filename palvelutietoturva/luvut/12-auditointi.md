@@ -95,7 +95,7 @@ auditoinnin pysäytys estetään organisaatiotasolla (luku 9).
   pois kaikista kopioista; se on kierrettävä.
 - **Säilytys ja tietosuoja.** Auditointilokit sisältävät
   henkilötietoja. Säilytysaika perustellaan, ja pääsy rajataan.
-- **Kellot synkronissa.** NTP kaikkialla; muuten aikajana on väärä.
+- **Kellot samassa ajassa.** NTP kaikkialla; muuten aikajana on väärä.
 
 ## Itsearviointi
 

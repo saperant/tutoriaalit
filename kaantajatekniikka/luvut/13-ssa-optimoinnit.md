@@ -206,8 +206,8 @@ haarassa ja niiden jälkeen:
 
 Odotettu tulos on sama kuin syöte. Kumpikaan haaroista ei dominoi
 lohkoa L3, joten L3 ei voi käyttää `x`:ää eikä `y`:tä: se ei tiedä,
-kumpi niistä on laskettu. Tulo on silti L3:ssa aina valmiina jompaa
-kumpaa reittiä; tällaisen **osittaisen redundanssin** poisto
+kumpi niistä on laskettu. Tulo on silti L3:ssa aina valmiina
+jompaakumpaa reittiä; tällaisen **osittaisen redundanssin** poisto
 (*partial redundancy elimination*) vaatisi phin lisäämistä, eikä Kide
 tee sitä. Kutsuja `g(a)` ei yhdistetä, koska kutsu ei ole puhdas
 operaatio: `g` voi tulostaa.

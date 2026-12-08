@@ -74,7 +74,7 @@ Lyhyillä lukualueilla tavallinen `std::mutex` on usein nopeampi. Jaettu
 lukko kannattaa, kun lukeminen kestää kauan (esimerkiksi haku suuresta
 rakenteesta) ja lukijoita on monta. Toteutukset eroavat myös siinä,
 pääseekö odottava kirjoittaja lukijoiden ohi; huono yhdistelmä voi
-nääntyttää kirjoittajan. Jos data on pieni ja vaihtuu kokonaan, luvun
+näännyttää kirjoittajan. Jos data on pieni ja vaihtuu kokonaan, luvun
 *Muistin takaisinotto* kopioi ja vaihda -malli on parempi: lukijat eivät
 lukitse lainkaan.
 

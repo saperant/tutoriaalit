@@ -5,7 +5,7 @@ jokaiselle tilalle ja toiminnolle. Usein mallia ei ole. Kukaan ei
 ole mitannut, kuinka liukas lattia on, tai ympäristö on liian
 monimutkainen kirjoitettavaksi tauluksi. Vahvistusoppimisessa
 (*reinforcement learning*) agentti oppii toimimalla: se kokeilee,
-näkee mihin päätyi ja minkä palkkion sai, ja parantaa arviotaan
+näkee, mihin päätyi ja minkä palkkion sai, ja parantaa arviotaan
 kokemuksen perusteella.
 
 ## Ympäristö ilman mallia

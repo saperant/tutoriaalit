@@ -9,7 +9,7 @@ käsittelee jonon, kun se palaa.
 
 ## Välittäjä esimerkeissä
 
-Esimerkin `viestit`-moduli upottaa ActiveMQ Artemis -välittäjän
+Esimerkin `viestit`-moduuli upottaa ActiveMQ Artemis -välittäjän
 sovellukseen. Riippuvuuksina on Spring Bootin Artemis-starter ja
 välittäjän palvelinosa:
 

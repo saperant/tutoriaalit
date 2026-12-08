@@ -15,7 +15,7 @@ näytettä, koska näytteitä on tyypillisesti 2–8 symbolia kohti, ja
 paras hetki osuu niiden väliin. Siksi arvo **interpoloidaan**
 näytteiden välistä, ja interpolointikohtaa säädetään silmukalla.
 Rakenne on sama kuin luvun 7 vaihelukitussa silmukassa: virheilmaisin,
-silmukkasuodin ja NCO, joka nyt kertyttää aikaa vaiheen sijaan.
+silmukkasuodin ja NCO, joka nyt kerryttää aikaa vaiheen sijaan.
 
 ## Gardnerin ajoitusvirheilmaisin
 

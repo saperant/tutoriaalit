@@ -1,28 +1,28 @@
-# Modulit, paketit ja Cargo {.runko-modulit}
+# Moduulit, paketit ja Cargo {.runko-modulit}
 
 Rustin käännösyksikkö on *crate*: kirjasto tai ohjelma, joka käännetään
-kerralla. Crate jaetaan *moduleihin*, jotka muodostavat nimiavaruuden
+kerralla. Crate jaetaan *moduuleihin*, jotka muodostavat nimiavaruuden
 ja näkyvyysrajat. *Paketti* (*package*) on Cargon hallitsema
 kokonaisuus, jossa on `Cargo.toml` ja yksi tai useampi crate.
-Otsikkotiedostoja ei ole: kääntäjä lukee kaikki modulit ja tarkistaa
+Otsikkotiedostoja ei ole: kääntäjä lukee kaikki moduulit ja tarkistaa
 rajapinnat itse.
 
-## Modulit ja näkyvyys
+## Moduulit ja näkyvyys
 
 `mod nimi;` ottaa mukaan tiedoston `nimi.rs` tai `nimi/mod.rs`.
-Kaikki on oletuksena yksityistä: modulin ulkopuolelle näkyy vain se,
+Kaikki on oletuksena yksityistä: moduulin ulkopuolelle näkyy vain se,
 mikä on merkitty `pub`. Rakenteen kentät ovat yksityisiä, vaikka
 rakenne olisi julkinen.
 
 | Merkintä | Näkyy |
 |----------|-------|
-| (ei mitään) | samassa modulissa ja sen alimoduleissa |
-| `pub(super)` | yläpuolisessa modulissa |
+| (ei mitään) | samassa moduulissa ja sen alimoduuleissa |
+| `pub(super)` | yläpuolisessa moduulissa |
 | `pub(crate)` | koko cratessa, ei ulkoisille käyttäjille |
-| `pub` | kaikkialla, minne modulikin näkyy |
+| `pub` | kaikkialla, minne moduulikin näkyy |
 
 Yksityiset kentät ovat Rustin kapselointikeino. Kun kentät ovat
-yksityisiä, arvon voi luoda vain modulin omilla funktioilla, ja ne voivat
+yksityisiä, arvon voi luoda vain moduulin omilla funktioilla, ja ne voivat
 taata invariantin:
 
 ```{.rust tiedosto="esimerkit/10-nakyvyys.ei-kaanny.rs"}
@@ -32,15 +32,15 @@ taata invariantin:
 error[E0451]: field `tunnit` of struct `aika::Kellonaika` is private
 ```
 
-## Esimerkki: modulijako
+## Esimerkki: moduulijako
 
 Varastokirjanpito on jaettu kolmeen tiedostoon. Juuri (`main.rs`)
-esittelee modulit ja tuo niistä tarvittavat nimet `use`-lauseilla:
+esittelee moduulit ja tuo niistä tarvittavat nimet `use`-lauseilla:
 
 ```{.rust tiedosto="esimerkit/10-varasto/main.rs" osa="juuri"}
 ```
 
-Modulissa `varasto` on validoitu tuotekoodi. Koska kenttä on
+Moduulissa `varasto` on validoitu tuotekoodi. Koska kenttä on
 yksityinen, jokainen `Tuotekoodi`-arvo on kelvollinen, eikä muu koodi
 tarkista sitä uudelleen:
 
@@ -48,16 +48,16 @@ tarkista sitä uudelleen:
 ```
 
 Varasto pitää saldot ei-negatiivisina, koska ainoa muuttava metodi
-tarkistaa ne. `saldot` on `pub(crate)`: raporttimoduli saa käydä saldot
+tarkistaa ne. `saldot` on `pub(crate)`: raporttimoduuli saa käydä saldot
 läpi, mutta jos crate olisi kirjasto, metodi ei näkyisi sen
 käyttäjille:
 
 ```{.rust tiedosto="esimerkit/10-varasto/varasto.rs" osa="varasto"}
 ```
 
-Raporttimoduli viittaa varastoon polulla `crate::varasto::Varasto`.
+Raporttimoduuli viittaa varastoon polulla `crate::varasto::Varasto`.
 Polku voi alkaa `crate`-sanalla (craten juuri), `super`-sanalla
-(yläpuolinen moduli) tai `self`-sanalla (nykyinen moduli):
+(yläpuolinen moduuli) tai `self`-sanalla (nykyinen moduuli):
 
 ```{.rust tiedosto="esimerkit/10-varasto/raportti.rs" osa="raportti"}
 ```
@@ -166,7 +166,7 @@ komentoriviä ja tulostusta.
 
 ## Itsearviointi
 
-- Osaat jakaa ohjelman moduleihin ja tiedostoihin ja viitata niiden
+- Osaat jakaa ohjelman moduuleihin ja tiedostoihin ja viitata niiden
   nimiin `crate`-, `super`- ja `use`-poluilla.
 - Osaat valita näkyvyyden `pub`, `pub(crate)` ja yksityinen välillä.
 - Osaat taata tyypin invariantin yksityisillä kentillä ja validoivalla

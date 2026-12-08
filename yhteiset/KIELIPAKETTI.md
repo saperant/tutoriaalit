@@ -53,7 +53,7 @@ Jokaisen luvun pääotsikkoon merkitään, mitä rungon osaa se edustaa:
 | `runko-kokoelmat` | Kokoelmat, merkkijonot ja standardikirjaston ydin algoritmeineen |
 | `runko-omat-tyypit` | Rakenteet, luokat, rajapinnat ja geneerisyys |
 | `runko-virheet` | Virheenkäsittely |
-| `runko-modulit` | Modulit, projektin rakenne, rajapinnat ja riippuvuudet |
+| `runko-modulit` | Moduulit, projektin rakenne, rajapinnat ja riippuvuudet |
 | `runko-rinnakkaisuus` | Rinnakkaisuus kielen keinoin |
 | `runko-tyokalut` | Käännös, debuggaus, profilointi, testaus ja koodin laatu |
 | `runko-kaytannot` | Idiomit, mallit ja nyrkkisäännöt koottuina |

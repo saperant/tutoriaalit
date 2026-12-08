@@ -103,7 +103,7 @@ suorittimilla, koska käskyt ja summausjärjestys vaihtelevat. Siksi
 tämän tutoriaalin testit vertaavat liukulukuja toleranssilla.
 
 Grafiikkasuorittimella kiihdyttämiseen OpenCV tarjoaa `UMat`-tyypin, joka
-ajaa funktiot OpenCL:llä läpinäkyvästi, sekä CUDA-modulit lisämoduleissa.
+ajaa funktiot OpenCL:llä läpinäkyvästi, sekä CUDA-moduulit lisämoduuleissa.
 Siirto suorittimen ja grafiikkasuorittimen välillä maksaa, joten kiihdytys
 kannattaa vain, kun koko ketju pysyy grafiikkasuorittimella. Taito
 *GPU-laskenta* käsittelee aihetta yleisesti.

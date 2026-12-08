@@ -134,7 +134,7 @@ suorittimen debug-yhteytenä.
   nollaus ovat testitilassa testerin ohjattavissa. Sisäisesti
   generoidut kellot ja asynkroniset nollaukset tarvitsevat
   ohitusmultiplekserit.
-- **Scan-ketjut uudelleenjärjestetään sijoittelun jälkeen.** Ketjun
+- **Scan-ketjut järjestetään uudelleen sijoittelun jälkeen.** Ketjun
   järjestys valitaan fyysisen läheisyyden mukaan, jotta ketju ei
   lisää johdinpituutta; testivektorit generoidaan uudelleen.
 - **Pitoaika scan-ketjussa.** Ketjun kiikkujen välissä ei ole

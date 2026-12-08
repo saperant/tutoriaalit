@@ -16,7 +16,7 @@ Piste on varjossa, jos valolta katsottuna sen edessä on jotain.
 Varjokartta ratkaisee tämän kahdessa vaiheessa:
 
 1. Kohtaus piirretään **valon näkökulmasta** pelkkään syvyyspuskuriin.
-   Jokainen kartan teksel tallentaa valoa lähimmän pinnan syvyyden.
+   Jokainen kartan tekseli tallentaa valoa lähimmän pinnan syvyyden.
 2. Kohtaus piirretään **kameran näkökulmasta**. Jokainen pikseli
    muunnetaan valon koordinaatteihin, ja sen syvyyttä verrataan
    karttaan: jos kartassa on lähempi pinta, pikseli on varjossa.

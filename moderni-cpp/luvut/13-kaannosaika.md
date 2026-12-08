@@ -16,7 +16,7 @@ C++14:stä alkaen silmukat ja paikalliset muuttujat ovat sallittuja.
 ```
 
 `static_assert` tarkistaa ehdon käännösaikana. Jos laskenta
-ylivuotaisi, esimerkiksi `kertoma(21)`, ylivuoto olisi
+vuotaisi yli, esimerkiksi `kertoma(21)`, ylivuoto olisi
 määrittelemätöntä käyttäytymistä, eikä `static_assert` kääntyisi.
 Heittomerkit `'` ovat C++14:n numeroerottimia, jotka helpottavat
 pitkien lukujen lukemista.

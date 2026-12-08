@@ -12,8 +12,8 @@ moduuli vie ulos, ja `require` tuo toisen moduulin nimet. Kaikki
 viemätön on yksityistä.
 
 Esimerkkinä on muuttumaton FIFO-jono, joka on toteutettu kahdella
-listalla. Lisäys tehdään käännetyn loppuosan etuun ja poisto alkuosan
-etusta. Kun alkuosa tyhjenee, loppuosa käännetään. Jokainen alkio
+listalla. Lisäys tehdään käännetyn loppuosan alkuun ja poisto alkuosan
+alusta. Kun alkuosa tyhjenee, loppuosa käännetään. Jokainen alkio
 käännetään vain kerran, joten operaatiot ovat **tasoitetusti** O(1).
 
 ```{.scheme tiedosto="esimerkit/06-jono/jono.rkt" osa="toteutus"}
@@ -140,7 +140,7 @@ keskeytystä (`exn:break`), ja niin pitääkin olla.
 - **Tarkista rajalla, luota sisällä.** Syöte validoidaan, kun se tulee
   järjestelmään (rajapinta, tiedosto, verkko). Sisäiset funktiot
   saavat luottaa tyyppeihinsä. Jos jokainen funktio tarkistaa kaiken,
-  koodi hidastuu ja ehdot alkavat ristiriidella.
+  koodi hidastuu ja ehdot alkavat olla ristiriidassa keskenään.
 - **Poikkeuksen hinta riippuu kielestä.** Racketin poikkeus on
   kevyt, mutta odotettu epäonnistuminen ilmaistaan silti arvona, jotta
   se näkyy kutsujalle. Rust (`Result`), Go (virhearvo) ja funktionaaliset

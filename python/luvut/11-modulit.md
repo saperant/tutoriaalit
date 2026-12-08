@@ -1,4 +1,4 @@
-# Modulit, paketit ja projektin rakenne {.runko-modulit}
+# Moduulit, paketit ja projektin rakenne {.runko-modulit}
 
 Python-ohjelma koostuu moduuleista: jokainen `.py`-tiedosto on moduuli
 ja jokainen hakemisto, jossa on moduuleja, voi olla paketti. Tässä

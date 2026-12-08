@@ -38,7 +38,7 @@ ajonaikainen ympäristö:
 | Virheet | poikkeukset | poikkeukset, `std::expected` | paluuarvo, `errno` (luku 11) |
 | Resurssien vapautus | GC, `with`, `try-with-resources` | RAII | `goto`-siivous, init/destroy-parit |
 | Geneerisyys | dynaaminen tyypitys, generics | mallit | `void *`, makrot, `_Generic` |
-| Modulit | `import` | otsikot, C++20-modulit | otsikkotiedostot ja linkitys |
+| Moduulit | `import` | otsikot, C++20-moduulit | otsikkotiedostot ja linkitys |
 
 ## Hinnat
 

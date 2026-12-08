@@ -98,7 +98,7 @@ Funktio $x \mapsto 3x \bmod 8$ sekoittaa luvut 0–7 mutta säilyttää
 ne kaikki, kun taas $x \mapsto 2x \bmod 8$ menettää tietoa: parittomat
 luvut eivät ole saavutettavissa, ja kaksi syötettä kuvautuu aina
 samaan. Ero johtuu siitä, onko kertoimella yhteisiä tekijöitä
-modulin kanssa (luku *Modulaariaritmetiikka*).
+moduulin kanssa (luku *Modulaariaritmetiikka*).
 
 Funktiot $f: A \to B$ ja $g: B \to C$ voidaan **yhdistää**:
 $(g \circ f)(x) = g(f(x))$, eli ensin sovelletaan $f$ ja tulokseen $g$.

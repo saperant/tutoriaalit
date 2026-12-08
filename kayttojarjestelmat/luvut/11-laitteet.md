@@ -153,7 +153,7 @@ tasaa kulumista ja siivoaa vapautuneita lohkoja taustalla.
 Tiedostojärjestelmä auttaa kertomalla `TRIM`-käskyllä, mitkä lohkot
 se on vapauttanut.
 Linuxin vuorontajat (`mq-deadline`, `bfq`, `kyber` tai `none`)
-painottavat siksi muuta: määräaikoja, jotta pyynnöt eivät nääny,
+painottavat siksi muuta: määräaikoja, jotta pyynnöt eivät näänny,
 reiluutta prosessien kesken ja lukujen suosimista kirjoitusten edellä.
 Nykyinen vuorontaja näkyy tiedostossa
 `/sys/block/<laite>/queue/scheduler`.

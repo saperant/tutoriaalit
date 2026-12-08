@@ -79,7 +79,7 @@ asetuksiin, jotka vaihtelevat ajoittain.
 
 `source tiedosto` (POSIX-nimeltään `.`) suorittaa tiedoston nykyisessä
 kuoressa, jolloin sen funktiot ja muuttujat tulevat käyttöön. Tämä on
-Bashin modulijärjestelmä. Siinä ei ole nimiavaruuksia, joten kirjaston
+Bashin moduulijärjestelmä. Siinä ei ole nimiavaruuksia, joten kirjaston
 nimet erotetaan etuliitteellä tai alaviivalla (`_LOKI_TASOT`).
 
 Pääohjelma lataa kirjastot omasta hakemistostaan, jotta skriptin voi

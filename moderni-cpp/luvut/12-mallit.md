@@ -150,7 +150,7 @@ Konseptit toimivat myös dokumentaationa: mallin esittely kertoo,
 millaisia tyyppejä se hyväksyy. Sanallinen kuvaus vaatimuksista
 kirjoitetaan konseptin yhteyteen samalla tavalla kuin funktion
 rajapintakommentti (luku
-[Ohjelman rakenne ja modulit](#ohjelman-rakenne-ja-modulit)).
+[Ohjelman rakenne ja moduulit](#ohjelman-rakenne-ja-moduulit)).
 
 ## Tyyppien pyyhintä
 

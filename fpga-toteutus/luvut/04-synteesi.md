@@ -91,7 +91,7 @@ miettiminen, mitkä tapaukset riittäisivät:
 | asynkroninen nollaus | `SB_DFFR`; nollaussignaali yleensä globaaliin verkkoon |
 | `if (sallittu) q <= d;` | `SB_DFFE`: sallinta kiikun tuloon, ei multiplekseriä |
 | summain, vähennys, vertailu | LUT:t ja kantoketju |
-| `case` tilakoneessa | Yosys voi uudelleenkoodata tilat (`fsm`) |
+| `case` tilakoneessa | Yosys voi koodata tilat uudelleen (`fsm`) |
 | kombinatorinen silmukka | virhe tai salpa; ajoitusanalyysi ei toimi |
 
 Valmistajat dokumentoivat omat mallinsa (AMD:llä "HDL coding

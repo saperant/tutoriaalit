@@ -94,7 +94,7 @@ alaiset, haetaan rekursiivisella kyselyllä (luku 7).
 ## Rivien moninkertaistuminen
 
 Kun tauluun liitetään kaksi eri 1–N-yhteyttä, jokainen vasemman puolen
-rivi parittuu jokaisen oikean puolen rivin kanssa. Lisätään malliin
+rivi pariutuu jokaisen oikean puolen rivin kanssa. Lisätään malliin
 maksut:
 
 ```{.sql tiedosto="esimerkit/05-moninkertaistuminen.sql" osa="maksu"}

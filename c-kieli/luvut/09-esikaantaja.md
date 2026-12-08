@@ -269,4 +269,4 @@ korvataan laskurilla.
   toteutuksen muuttamatta käyttäjiä.
 - Osaat kirjoittaa turvallisen makron ja tunnistaa kaksoisevaluoinnin
   vaaran.
-- Osaat pitää luettelon ja sen tekstit synkronissa X-makrolla.
+- Osaat pitää luettelon ja sen tekstit yhtäpitävinä X-makrolla.

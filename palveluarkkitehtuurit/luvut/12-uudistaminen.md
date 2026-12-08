@@ -6,7 +6,7 @@ järjestelmän tilalle. Vanha järjestelmä on *perintöjärjestelmä*
 dokumentaatiossa, ja kukaan ei uskalla muuttaa sitä. Kiusaus on kirjoittaa
 kaikki uudelleen kerralla. Kokemus on tylyä: kokonaan uudelleen
 kirjoittaminen (*big bang rewrite*) kestää vuosia, vanhan järjestelmän
-on samaan aikaan pysyttävä hengissä ja kehittyttävä, ja uusi järjestelmä
+on samaan aikaan pysyttävä hengissä ja kehityttävä, ja uusi järjestelmä
 toteuttaa harvoin kaikki vanhan unohtuneet säännöt. Turvallisempi tapa
 on korvata vanha pala kerrallaan.
 

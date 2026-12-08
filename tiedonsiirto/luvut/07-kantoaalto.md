@@ -78,7 +78,7 @@ loop*). Silmukassa on kolme osaa:
    arvion jäljellä olevasta vaihevirheestä.
 2. **Silmukkasuodin** (PI-säädin) suodattaa virhearvion. Sen
    integroiva osa oppii taajuusvirheen.
-3. **NCO** (*numerically controlled oscillator*) kertyttää vaiheen ja
+3. **NCO** (*numerically controlled oscillator*) kerryttää vaiheen ja
    kiertää seuraavaa symbolia sen verran takaisin.
 
 Toisen asteen silmukan vahvistukset lasketaan halutusta

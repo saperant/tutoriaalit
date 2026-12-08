@@ -70,7 +70,7 @@ Jokainen näkymä alkaa neljällä jaollisesta tavusta, koska muoto vaatii
 liukulukujen alkavan omalla tasatulla kohdallaan.
 
 Taso näyttää kaksi tavallista käytäntöä. Sama kuution verkko on monen
-solmun käytössä eri muunnoksilla (*instansointi*), ja tyhjät solmut
+solmun käytössä eri muunnoksilla (*instansiointi*), ja tyhjät solmut
 ovat pelin *merkkejä*: aloituspaikka ja kerättävät lyhdyt ovat tasossa
 nimettyinä pisteinä, eivät pelikoodissa lukuina. Tason tekijä voi
 siirtää lyhtyä mallinnusohjelmassa kääntämättä peliä.

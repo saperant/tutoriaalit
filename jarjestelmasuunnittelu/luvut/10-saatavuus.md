@@ -3,7 +3,7 @@
 Saatavuus (*availability*) on osuus ajasta tai pyynnöistä, jolloin
 palvelu toimii. Se ilmoitetaan "ysiluokkina": 99,9 % on kolme ysiä ja
 sallii noin 43 minuuttia katkoa kuukaudessa, 99,99 % neljä minuuttia.
-Jokainen lisäysi maksaa moninkertaisesti, koska se vaatii kahdennuksen
+Jokainen uusi ysi maksaa moninkertaisesti, koska se vaatii kahdennuksen
 jokaiseen kerrokseen, automaattisen vaihdon ja käyttöönotot ilman
 katkoa. Siksi tavoite valitaan sen mukaan, mitä katko maksaa, eikä
 mahdollisimman suureksi. SLI-, SLO- ja SLA-käsitteet ja
@@ -143,7 +143,7 @@ käsitellään kokonaisuutena taidossa *Jatkuva integraatio ja toimitus*.
   kokonaisuutta. Etsi yhden kappaleen osat ja tee niistä kahdennettuja
   tai ohitettavia.
 - **Hajauta vikaantumisalueittain.** Kopiot samassa paikassa eivät suojaa
-  paikan violta.
+  paikan vioilta.
 - **Varo yhteisiä vikoja.** Sama asetus, versio ja riippuvuus kaikilla
   kopioilla kumoaa kahdennuksen. Ota muutokset käyttöön vähitellen.
 - **Valitse SLO katkon hinnan mukaan.** Jokainen ysi maksaa enemmän kuin

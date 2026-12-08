@@ -25,7 +25,7 @@ ja tarkistetaan TypeScript-kääntäjällä. Valmis dokumentti:
    kentät, prototyypit, erotellut unionit, geneeriset tyypit
 8. Virheenkäsittely – virhehierarkia, `cause`, resurssien vapautus
    (`using`), käsittelemätön hylkäys, poikkeus vai paluuarvo
-9. Modulit ja paketit – ES-modulit, tehdasfunktio, `import()`,
+9. Moduulit ja paketit – ES-moduulit, tehdasfunktio, `import()`,
    CommonJS, npm
 10. Asynkronisuus ja rinnakkaisuus – tapahtumasilmukka, lupaukset,
     rajoitin, `AbortController`, putket, tiedostot, `EventEmitter`,

@@ -68,7 +68,7 @@ digraph {
 
 Mittausdatalle määritellään yksinkertainen muoto: otsake, lomitetut
 16-bittiset näytteet ja lopussa CRC-32-tarkistussumma. Muodon kuvaus
-kirjoitetaan modulin alkuun, koska se on rajapinta muihin työkaluihin.
+kirjoitetaan moduulin alkuun, koska se on rajapinta muihin työkaluihin.
 Julkaistavan muodon kuvaus kuuluu myös työkalun dokumentaatioon (taito
 *Tekninen dokumentaatio*).
 

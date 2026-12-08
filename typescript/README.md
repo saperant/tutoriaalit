@@ -24,7 +24,7 @@ pikaopas [typescript-pikaopas.pdf](https://saperant.github.io/tutoriaalit/materi
    `satisfies`, `as const`, `Object.keys`
 9. Virheet ja ulkoisen datan jäsentäminen – `catch`, `Tulos`-tyyppi,
    jäsennys reunalla, tyyppi skeemasta, brändätyt tyypit
-10. Modulit, esittelytiedostot ja projektit – `import type`, `.d.ts`,
+10. Moduulit, esittelytiedostot ja projektit – `import type`, `.d.ts`,
     TSDoc-kommentit, tyypin täydennys, `@types`, projektiviittaukset,
     siirtyminen JavaScriptistä
 11. Työkalut ja testaus – node:test, tyyppitestit, typescript-eslint
@@ -33,7 +33,7 @@ pikaopas [typescript-pikaopas.pdf](https://saperant.github.io/tutoriaalit/materi
 ## Esimerkit
 
 Hakemistossa `esimerkit/` on 39 testattua esimerkkiä. Tiedostot ovat
-ES-moduleita (`package.json`), ja `tsconfig.json` sisältää samat
+ES-moduuleita (`package.json`), ja `tsconfig.json` sisältää samat
 asetukset, joilla testaaja tarkistaa ne.
 
 ```

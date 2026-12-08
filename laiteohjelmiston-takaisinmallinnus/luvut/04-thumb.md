@@ -83,7 +83,7 @@ tunnistaa algoritmit vakioista), joten funktio laskee tarkisteen.
 
 ## Käytännössä
 
-- **Tunnista Thumb-tila paritosta osoitteesta.** Vektoritaulun ja
+- **Tunnista Thumb-tila parittomasta osoitteesta.** Vektoritaulun ja
   funktio-osoittimien alin bitti on 1. Purussa on kerrottava
   `-b 16`/Thumb, tai käskyt menevät sekaisin.
 - **Seuraa literaalivarantoja.** `ldr rX, [pc, #n]` lataa vakion tai

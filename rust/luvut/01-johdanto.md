@@ -165,6 +165,6 @@ nopean kuvan kielestä. Luvut 3 ja 4 käsittelevät tyypit, ohjausrakenteet
 ja Rustin tärkeimmän rakenteen, `enum`-tyypin ja `match`-lausekkeen.
 Luku 5 opettaa omistajuuden ja lainaamisen, joihin kaikki muu perustuu.
 Luvuissa 6–9 käsitellään kokoelmat, piirteet, virheenkäsittely ja
-älykkäät osoittimet, luvuissa 10–12 modulit, säikeet ja `unsafe`-koodi
+älykkäät osoittimet, luvuissa 10–12 moduulit, säikeet ja `unsafe`-koodi
 C-rajapintoineen ja luvussa 13 työkalut. Luku 14 kokoaa idiomit ja
 lähteet.

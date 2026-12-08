@@ -1,4 +1,4 @@
-# Ohjelman rakenne ja modulit {.runko-modulit}
+# Ohjelman rakenne ja moduulit {.runko-modulit}
 
 Suurempi C++-ohjelma jaetaan käännösyksiköihin: jokainen lähdetiedosto
 (`.cpp`) käännetään erikseen objektitiedostoksi, ja linkittäjä yhdistää

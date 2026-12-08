@@ -72,7 +72,7 @@ Ominaisuuden arvo on tavujono, ja sen tyyppi riippuu ominaisuudesta:
 - **merkkijonolista**: `compatible = "arm,pl011", "arm,primecell"`;
   purettuna merkkijonot näkyvät NUL-merkillä erotettuina (`\0`)
 - **32-bittisiä soluja** kulmasulkeissa: `reg = <0x00 0x9000000 0x00
-  0x1000>`; solut tallennetaan isoendiantisina
+  0x1000>`; solut tallennetaan big-endian-järjestyksessä
 - **phandle**: viittaus toiseen solmuun sen numerolla, kuten
   `clocks = <0x8000 0x8000>`
 - **tyhjä**: totuusarvo, kuten `interrupt-controller;`.

@@ -215,7 +215,7 @@ taustaan sekä louhoksen kaivuujärjestyksen.
 - Kokonaislukukapasiteetit takaavat kokonaislukuisen ratkaisun. Älä
   muuta niitä liukuluvuiksi, jos ratkaisua tulkitaan valintoina.
 - Tulosta minimileikkaus tai solmupeite virran rinnalla. Ne
-  selittävät, miksi vastaus on se mikä on, ja ne ovat helppoja
+  selittävät, miksi vastaus on se, mikä on, ja ne ovat helppoja
   tarkistaa.
 - Rekursiivinen syvyyshaku voi ylittää pinon koon miljoonien solmujen
   verkossa. Silloin syvyyshaku kirjoitetaan iteratiiviseksi tai pinon

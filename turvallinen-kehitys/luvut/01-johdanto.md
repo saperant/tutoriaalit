@@ -81,7 +81,7 @@ make pdf         # tämä dokumentti ja pikaopas
 ```
 
 Kehityskontti (`.devcontainer/turvallinen-kehitys`) sisältää Pythonin,
-ruffin, mypyn, ShellCheckin, gitin ja OpenSSH:n. Kontin avaaminen
+ruffin, mypyn, ShellCheckin, Gitin ja OpenSSH:n. Kontin avaaminen
 neuvotaan taidossa *Kehitysympäristöt ja Dev Containers*.
 
 ## Kolme periaatetta

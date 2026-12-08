@@ -68,7 +68,7 @@ lopusta, jota ei voinut pilkkoa pienimmän lohkokoon alle. Ne ovat
 sisäistä pirstoutumista.
 
 Best fit ei ole aina parempi: se jättää pieniä käyttökelvottomia
-paloja, ja toisilla varaussarjoilla first fit pirstouttaa vähemmän.
+paloja, ja toisilla varaussarjoilla first fit pirstoo vähemmän.
 
 ## Nopeammat rakenteet
 

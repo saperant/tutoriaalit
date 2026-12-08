@@ -11,7 +11,7 @@ lukujen kertominen on helppoa mutta tulon jakaminen tekijöihin vaikeaa.
 
 ## RSA pienillä luvuilla
 
-Avaimen luonti valitsee kaksi alkulukua *p* ja *q* ja laskee modulin
+Avaimen luonti valitsee kaksi alkulukua *p* ja *q* ja laskee moduulin
 *n = pq*. Salainen eksponentti *d* on julkisen eksponentin *e*
 käänteisluku modulo φ(n):
 

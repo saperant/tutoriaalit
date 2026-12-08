@@ -21,7 +21,7 @@
 | Kuvaaja | `Figure`-olio ja `savefig`, ei `pyplot`ia työkalussa |
 | Jakelu | `pyproject.toml`, src-asettelu, venv ja pipx |
 | Luotettavuus | `mypy --strict`, ruff, pytest, tilannekuvat raporteille |
-| Ohje | modulin dokumentaatiomerkkijono `--help`in kuvauksena, paluuarvot mukana |
+| Ohje | moduulin dokumentaatiomerkkijono `--help`in kuvauksena, paluuarvot mukana |
 
 ## Mallit
 

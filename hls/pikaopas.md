@@ -102,7 +102,7 @@ joten ne eivät ole bittitarkkoja malleja.
 | `virta<int>& x` | `axis` | `x_TDATA`, `x_TVALID`, `x_TREADY` |
 | paluuarvo | `ap_return` | voimassa, kun `ap_done` |
 | (Vitis) skalaarit prosessorilta | `s_axilite` | rekisterikartta, ohjaus osoitteessa 0 |
-| (Vitis) DRAM | `m_axi` | AXI4-pursket |
+| (Vitis) DRAM | `m_axi` | AXI4-purskeet |
 
 AXI-Stream: siirto, kun `TVALID` ja `TREADY` ovat 1; `TVALID` ei saa
 odottaa `TREADY`:tä; data pysyy, kunnes siirto tapahtuu.

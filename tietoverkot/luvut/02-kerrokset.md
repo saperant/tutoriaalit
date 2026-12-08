@@ -68,7 +68,7 @@ Algoritmi on nopea ja havaitsee yksittäiset bittivirheet, mutta ei
 kaikkia virheitä. Tahallista muuttamista se ei estä lainkaan: siihen
 tarvitaan kryptografinen tarkiste (TLS, taito *Kryptografia*).
 
-Otsakkeet ladotaan `struct`-modulilla. Muotomerkkijonon `!` tarkoittaa
+Otsakkeet ladotaan `struct`-moduulilla. Muotomerkkijonon `!` tarkoittaa
 verkon tavujärjestystä (*big-endian*): kaikki Internetin protokollat
 lähettävät eniten merkitsevän tavun ensin, vaikka x86- ja ARM-suorittimet
 tallentavat luvut muistiin päinvastoin. Tavujärjestysvirhe on
@@ -133,7 +133,7 @@ bitti käännetään, tarkistussumma paljastaa sen.
   osoitteen sekä tavallisimmat protokollat.
 - Osaat selittää kapseloinnin ja sen, mistä kentistä vastaanottaja
   tietää seuraavan kerroksen protokollan.
-- Osaat rakentaa ja jäsentää otsakkeita `struct`-modulilla verkon
+- Osaat rakentaa ja jäsentää otsakkeita `struct`-moduulilla verkon
   tavujärjestyksessä.
 - Osaat laskea ja tarkistaa Internetin tarkistussumman ja kertoa, mitä
   se suojaa ja mitä ei.

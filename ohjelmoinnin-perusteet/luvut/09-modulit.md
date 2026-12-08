@@ -1,14 +1,14 @@
-# Modulit ja standardikirjasto
+# Moduulit ja standardikirjasto
 
 Kun ohjelma kasvaa yli muutaman sadan rivin, se jaetaan useaan
-tiedostoon. Jokainen `.py`-tiedosto on *moduli*, jonka funktioita ja
-luokkia muut modulit voivat käyttää. Moduleihin jakaminen pitää
+tiedostoon. Jokainen `.py`-tiedosto on *moduuli*, jonka funktioita ja
+luokkia muut moduulit voivat käyttää. Moduuleihin jakaminen pitää
 tiedostot ymmärrettävän kokoisina ja tekee koodista uudelleenkäytettävää.
 
-## Oma moduli
+## Oma moduuli
 
 Luvuissa *Funktiot* ja *Virheet ja poikkeukset* kirjoitettiin rahan
-jäsennys ja muotoilu. Kun ne siirretään omaan moduliinsa, niitä voi
+jäsennys ja muotoilu. Kun ne siirretään omaan moduuliinsa, niitä voi
 käyttää mistä tahansa ohjelmasta kopioimatta:
 
 ```{.python tiedosto="esimerkit/09-kuitti/rahat.py"}
@@ -25,18 +25,18 @@ Syöte ja tuloste:
 ```{.tuloste tiedosto="esimerkit/09-kuitti.odotettu"}
 ```
 
-- `from rahat import euroina, jasenna_summa` tuo modulista `rahat`
+- `from rahat import euroina, jasenna_summa` tuo moduulista `rahat`
   (tiedosto `rahat.py` samassa hakemistossa) kaksi funktiota. Vaihtoehto
-  `import rahat` tuo modulin, jolloin funktiot kutsutaan muodossa
+  `import rahat` tuo moduulin, jolloin funktiot kutsutaan muodossa
   `rahat.euroina(...)`.
-- Kun moduli tuodaan, sen koodi suoritetaan kerran. Siksi modulissa on
+- Kun moduuli tuodaan, sen koodi suoritetaan kerran. Siksi moduulissa on
   vain määrittelyjä.
 - Ehto `if __name__ == "__main__":` on tosi vain, kun tiedosto ajetaan
   ohjelmana (`python3 rahat.py`). Tuotaessa ehdon lohkoa ei suoriteta.
   Sama rakenne pääohjelmassa kutsuu `main`-funktiota, jonka paluuarvo
   välitetään käyttöjärjestelmälle `sys.exit`-kutsulla.
-- Pääohjelma on funktio `main` eikä modulin päätason koodia. Näin
-  pääohjelman nimet ovat paikallisia, ja muutkin modulit (esimerkiksi
+- Pääohjelma on funktio `main` eikä moduulin päätason koodia. Näin
+  pääohjelman nimet ovat paikallisia, ja muutkin moduulit (esimerkiksi
   testit) voivat tuoda pääohjelman tiedoston ajamatta sitä.
 
 Pääohjelma `main.py` olettaa, että jokaisella rivillä on kolme kenttää.
@@ -45,7 +45,7 @@ budjettiohjelma käsittelee tämän.
 
 ## Komentoriviargumentit
 
-Ohjelma saa lähtötietoja syötteen lisäksi komentoriviltä. Modulin `sys`
+Ohjelma saa lähtötietoja syötteen lisäksi komentoriviltä. Moduulin `sys`
 lista `sys.argv` sisältää komentorivin sanat: ensimmäisenä ohjelman
 nimi ja sen jälkeen argumentit merkkijonoina.
 
@@ -65,11 +65,11 @@ standardikirjaston `argparse` jäsentää ne ja tuottaa ohjeen (taito
 
 ## Standardikirjasto
 
-Pythonin mukana tulee laaja *standardikirjasto*, jonka modulit ovat
+Pythonin mukana tulee laaja *standardikirjasto*, jonka moduulit ovat
 käytettävissä ilman asennusta. Ennen kuin kirjoitat jotain itse,
 tarkista, löytyykö se valmiina:
 
-| Moduli | Käyttö |
+| Moduuli | Käyttö |
 |--------|--------|
 | `math` | matemaattiset funktiot: `sqrt`, `ceil`, `floor`, `pi` |
 | `statistics` | keskiarvo, mediaani, keskihajonta |
@@ -81,7 +81,7 @@ tarkista, löytyykö se valmiina:
 | `collections` | lisäkokoelmat, kuten `Counter` ja `deque` |
 | `re` | säännölliset lausekkeet |
 
-Projektin aikataulu lasketaan `datetime`-modulilla:
+Projektin aikataulu lasketaan `datetime`-moduulilla:
 
 ```{.python tiedosto="esimerkit/09-aikataulu.py"}
 ```
@@ -118,24 +118,24 @@ riippuvuuksien hallinnan ja paketoinnin.
 
 1. **Viikonpäivä** (`09-1`). Funktio `viikonpaiva` palauttaa
    ISO-muotoisen päivämäärän (`2026-11-25`) viikonpäivän nimen
-   `datetime`-modulin avulla.
+   `datetime`-moduulin avulla.
 2. **Tilastot standardikirjastolla** (`09-2`). Funktio `tunnusluvut`
-   palauttaa listan keskiarvon ja mediaanin modulilla `statistics`.
-3. **Modulista ohjelmaksi** (`09-3`). Pohja toimii ohjelmana, mutta
-   sitä ei voi tuoda modulina. Siirrä pääohjelma funktioon `main` ja
+   palauttaa listan keskiarvon ja mediaanin moduulilla `statistics`.
+3. **Moduulista ohjelmaksi** (`09-3`). Pohja toimii ohjelmana, mutta
+   sitä ei voi tuoda moduulina. Siirrä pääohjelma funktioon `main` ja
    ehdon `if __name__ == "__main__":` taakse.
 
 ## Käytännössä
 
-- **Yksi moduli, yksi aihe.** `rahat.py` käsittelee rahasummia,
-  `raportti.py` raportteja. Modulin nimi on lyhyt ja kirjoitetaan
+- **Yksi moduuli, yksi aihe.** `rahat.py` käsittelee rahasummia,
+  `raportti.py` raportteja. Moduulin nimi on lyhyt ja kirjoitetaan
   pienillä kirjaimilla.
 - **Tuonnit tiedoston alkuun**, ensin standardikirjasto, sitten
-  ulkoiset kirjastot ja viimeisenä omat modulit (ruff järjestää ne).
-  Ei `from moduli import *`, koska silloin lukija ei näe, mistä nimet
+  ulkoiset kirjastot ja viimeisenä omat moduulit (ruff järjestää ne).
+  Ei `from moduuli import *`, koska silloin lukija ei näe, mistä nimet
   tulevat.
 - **Pääohjelma funktioon `main` ja `if __name__ == "__main__":`.**
-  Moduli, jonka tuominen tekee jotain, yllättää käyttäjänsä.
+  Moduuli, jonka tuominen tekee jotain, yllättää käyttäjänsä.
 - **Standardikirjasto ensin.** Valmis, testattu `datetime` on parempi
   kuin oma päivämäärälaskenta, joka unohtaa karkausvuodet.
 - **Ulkoinen kirjasto on riippuvuus**, jota pitää päivittää ja
@@ -145,12 +145,12 @@ riippuvuuksien hallinnan ja paketoinnin.
 
 ## Itsearviointi
 
-- Osaat jakaa ohjelman useaan moduliin ja tuoda modulin funktiot
+- Osaat jakaa ohjelman useaan moduuliin ja tuoda moduulin funktiot
   `import`-lauseella.
 - Osaat selittää, mitä `if __name__ == "__main__":` tekee ja miksi
   sitä käytetään.
-- Osaat etsiä tehtävään sopivan standardikirjaston modulin ja laskea
-  päivämäärillä `datetime`-modulilla.
+- Osaat etsiä tehtävään sopivan standardikirjaston moduulin ja laskea
+  päivämäärillä `datetime`-moduulilla.
 - Osaat luoda virtuaaliympäristön ja asentaa siihen kirjaston.
 - Osaat lukea komentoriviargumentit listasta `sys.argv` ja tarkistaa
   ne.

@@ -20,7 +20,7 @@ tai C++:aa ja haluaa päästä JavaScriptissa nopeasti tuottavaksi.
   ja ajastimet tulevat selaimelta tai Nodelta.
 - **Taaksepäin yhteensopivuus on ehdoton.** Kielestä ei poisteta mitään.
   Huonot osat (`var`, `==`, `arguments`, `with`) jätetään käyttämättä,
-  ja tiukka tila (aina päällä ES-moduleissa) poistaa pahimmat.
+  ja tiukka tila (aina päällä ES-moduuleissa) poistaa pahimmat.
 
 ## Tyypit tarkistetaan JSDocilla
 

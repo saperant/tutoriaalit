@@ -52,7 +52,7 @@ joten siirto vaikuttaa pisteisiin mutta ei suuntiin:
 ```
 
 Perusmuunnokset ovat siirto, skaalaus ja kierto. Kierrot annetaan
-kosinina ja sinina, mikä pitää tulokset samoina eri kääntäjillä ja
+kosinina ja sininä, mikä pitää tulokset samoina eri kääntäjillä ja
 on usein muutenkin kätevää: kulman kosini ja sini saadaan monesti
 suoraan vektoreista ilman trigonometriaa.
 

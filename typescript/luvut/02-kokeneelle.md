@@ -57,7 +57,7 @@ Muut periaatteet:
 | Geneerisyys | rakenteellinen, poistetaan | poistetaan / säilyy | monomorfisoidaan |
 | Rajapinnan toteutus | rakenteellinen, `implements` vapaaehtoinen | nimellinen | `impl Trait` |
 | Tyypin tarkistus ajossa | `typeof`, `in`, oma vartija | `instanceof` | `match` |
-| Moduli | ES-moduli, `import type` | paketti / nimiavaruus | `mod`, `use` |
+| Moduuli | ES-moduuli, `import type` | paketti / nimiavaruus | `mod`, `use` |
 
 ## Hinnat
 
@@ -139,5 +139,5 @@ Nämä opetetaan JavaScript-paketissa. Asynkronisen koodin *tyypit*
 | Datan mallintaminen | 5, 6 |
 | Geneerisyys ja tyyppien johtaminen | 7, 8 |
 | Ulkoisen datan käsittely turvallisesti | 9 |
-| Modulit, `.d.ts`, testaus | 10, 11 |
+| Moduulit, `.d.ts`, testaus | 10, 11 |
 | Kaikki säännöt koottuna | 12 |

@@ -88,7 +88,7 @@ Efektejä käytetään usein väärin. Nämä tapaukset eivät tarvitse efektiä
 | datan haku | `useEffect` + `fetch` ilman peruutusta | peruutettava haku (luku 7) tai kirjasto |
 
 Nyrkkisääntö: efekti on oikea työkalu, kun komponentin pitää pysyä
-synkronissa jonkin Reactin ulkopuolisen kanssa niin kauan kuin se on
+tahdissa jonkin Reactin ulkopuolisen kanssa niin kauan kuin se on
 näkyvissä. Kaikki muu on joko renderöintiä tai tapahtumankäsittelyä.
 
 ## Käytännössä

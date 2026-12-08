@@ -47,7 +47,7 @@ luvun 4 putki, mutta asynkroninen. Se käsitellään taidossa
 10. Jokainen lupaus odotetaan tai käsitellään; pitkä työ ottaa
     `AbortSignal`-signaalin.
 11. Älä tuki tapahtumasilmukkaa: I/O asynkronisesti, laskenta säikeisiin.
-12. ES-modulit, nimetyt viennit, ei sivuvaikutuksia tuonnissa.
+12. ES-moduulit, nimetyt viennit, ei sivuvaikutuksia tuonnissa.
 13. Riippuvuudet harkiten, lukitustiedosto versionhallintaan.
 
 ## Hinnat koottuina
@@ -86,7 +86,7 @@ luvun 4 putki, mutta asynkroninen. Se käsitellään taidossa
 - TC39-ehdotukset ja niiden vaiheet. <https://github.com/tc39/proposals>
 - MDN Web Docs: JavaScript-opas ja -viite (CC BY-SA 2.5).
   <https://developer.mozilla.org/fi/docs/Web/JavaScript>
-- Node.js-dokumentaatio (rajapinnat, `node:test`, modulit).
+- Node.js-dokumentaatio (rajapinnat, `node:test`, moduulit).
   <https://nodejs.org/docs/latest/api/>
 - TypeScript: *JSDoc Reference* ja *Type Checking JavaScript Files*.
   <https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html>

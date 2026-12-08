@@ -27,7 +27,7 @@ Testaaja tekee seuraavat tarkistukset:
    virheinä (esim. GCC/Clang sanitoijineen, ruff ja mypy --strict,
    ShellCheck, Clippy, go vet ja gofmt, javac -Xlint, kotlinc -Werror,
    tsc --strict myös JavaScriptille JSDoc-tyyppeineen, Verilator -Wall).
-   JavaScript- ja TypeScript-esimerkit ovat ES-moduleita: esimerkki-
+   JavaScript- ja TypeScript-esimerkit ovat ES-moduuleita: esimerkki-
    hakemistossa on package.json, jossa "type": "module".
 4. Ohjelma ajetaan tyhjässä väliaikaisessa työhakemistossa, ja sen
    tulostetta verrataan tiedostoon `<nimi>.odotettu`. Paluuarvon on
@@ -271,7 +271,7 @@ KIELET: dict[str, Kieli] = {
     "kotlin": Kieli((".kt",), (), "main.kt", (Toteutus(
         "kotlin", ("kotlinc", "/opt/kotlinc/bin/kotlinc"), kotlin_tarkistus,
         lambda a: ["java", "-jar", str(a.tyohak / "ohjelma.jar")]),)),
-    # JavaScript ja TypeScript: ES-modulit (esimerkkihakemistossa
+    # JavaScript ja TypeScript: ES-moduulit (esimerkkihakemistossa
     # package.json, jossa "type": "module"). TypeScript tarkistaa myös
     # JavaScriptin; Node ajaa TypeScriptin suoraan tyypit poistaen, joten
     # käytetään vain poistettavaa syntaksia (--erasableSyntaxOnly).

@@ -80,7 +80,7 @@ ennustettava nimi jaetussa hakemistossa on tietoturvariski.
 
 ## Kopiointi, siirto ja arkistointi
 
-Tiedostojen sisältöön koskemattomat operaatiot ovat modulissa `shutil`:
+Tiedostojen sisältöön koskemattomat operaatiot ovat moduulissa `shutil`:
 
 | Funktio | Tehtävä |
 |---------|---------|
@@ -116,4 +116,4 @@ Tiedostojen sisältöön koskemattomat operaatiot ovat modulissa `shutil`:
 - Osaat kirjoittaa tiedoston atomisesti ja perustella, miksi
   tilapäistiedosto on kohteen vieressä.
 - Osaat käyttää tilapäishakemistoja välituotteille ja testeille.
-- Osaat kopioida, siirtää ja arkistoida tiedostoja `shutil`-modulilla.
+- Osaat kopioida, siirtää ja arkistoida tiedostoja `shutil`-moduulilla.

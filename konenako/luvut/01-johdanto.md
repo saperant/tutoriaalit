@@ -109,7 +109,7 @@ luvussa.
 
 Esimerkit ovat Python 3.12 -ohjelmia, jotka käyttävät NumPya ja
 OpenCV:n Python-pakettia `opencv-python-headless` (versio 5.1, ilman
-käyttöliittymämoduleja). Paketissa on tyyppitiedot, joten ruff ja mypy
+käyttöliittymämoduuleja). Paketissa on tyyppitiedot, joten ruff ja mypy
 (`--strict`) tarkistavat jokaisen esimerkin. Testaaja ajaa esimerkin ja
 vertaa tulostetta tallennettuun. Luvun 7 kalibrointiesimerkki on
 hakemisto, jonka renderöijä testataan pytestillä.
@@ -120,7 +120,7 @@ tarkoituksellinen valinta: Python-esimerkit seuraavat OpenCV:n nykyistä
 linjaa, ja C++-esimerkki näyttää, miten sama ohjelma rakennetaan
 jakelun paketista ilman omaa käännöstä. Kirjastojen rajapinta on tässä
 käytetyiltä osin sama. Suurin ero näkyy luvussa 11: OpenCV 5 siirsi
-vanhan koneoppimismodulin `ml` lisämoduleihin.
+vanhan koneoppimismoduulin `ml` lisämoduuleihin.
 
 Kaikki kuvat ovat synteettisiä: ohjelma piirtää ne itse kiinteillä
 siemenillä. Näin oikea vastaus tunnetaan, tulokset toistuvat joka

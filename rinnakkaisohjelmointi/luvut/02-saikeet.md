@@ -34,7 +34,7 @@ operaatiot*). Säännöt:
 
 - Säikeelle annettavan lambdan sieppaukset luetellaan nimeltä.
 - Jokaisen viitatun olion on elettävä säiettä pidempään. `jthread`-oliot
-  määritellään siksi *viittamiensa olioiden jälkeen*, jolloin ne
+  määritellään siksi *viittaamiensa olioiden jälkeen*, jolloin ne
   tuhoutuvat (ja odottavat säikeensä) ensin.
 - Arvot, joita säie vain lukee ja jotka ovat pieniä, siepataan arvoina.
 

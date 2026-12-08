@@ -169,7 +169,7 @@ lisätään ja poistetaan jatkuvasti, sopii Cassandralle huonosti.
 
 Ehdollinen kirjoitus (`IF NOT EXISTS`, `IF sarake = arvo`) on
 *kevyt transaktio* (*lightweight transaction*, LWT). Se toteutetaan
-Paxos-konsensuksella kopioiden kesken, joten se on lineaarisoituva,
+Paxos-konsensuksella kopioiden kesken, joten se on linearisoituva,
 mutta vaatii useita edestakaisia matkoja:
 
 ```{.python tiedosto="esimerkit/luku07/poistot.py" osa="lwt"}

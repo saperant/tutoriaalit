@@ -92,7 +92,7 @@ tavalliseen työjonoon.
 ## Riskivetoinen suunnittelu
 
 Riskejä ei vain kirjata, vaan ne ohjaavat työn järjestystä. Boehmin
-spiraalimallin ydin (luku 3) on tehdä riskialtein asia ensin, kun
+spiraalimallin ydin (luku 3) on tehdä riskialttein asia ensin, kun
 suunnan muuttaminen on vielä halpaa.
 
 - **Tekninen kokeilu** (*spike*) on lyhyt, aikarajattu selvitys, jonka
@@ -224,7 +224,7 @@ aika loppuu, karsitaan laajuutta, ei testejä.
   välein.
 - **Tee pre-mortem ennen sitoutumista.** Tunti koko tiimin kanssa
   tuottaa riskilistan, jota projektipäällikkö ei yksin keksi.
-- **Riskialtein työ ensin.** Jos jokin voi kaataa hankkeen, selvitä se
+- **Riskialttein työ ensin.** Jos jokin voi kaataa hankkeen, selvitä se
   ensimmäisellä viikolla.
 - **Mitoita varaus jakaumasta ja näytä se.** Puskuri ei ole
   pehmustetta vaan laskettu varaus nimetyille riskeille.

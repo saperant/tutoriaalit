@@ -107,7 +107,7 @@ ovat hertsejä, jotta normitukset eivät sekoitu.
 ## Työkalut
 
 Esimerkit ovat Python 3.12 -ohjelmia, jotka käyttävät NumPya ja SciPyn
-modulia `scipy.signal`. Ruff ja mypy (`--strict`, tyypitykset paketista
+moduulia `scipy.signal`. Ruff ja mypy (`--strict`, tyypitykset paketista
 `scipy-stubs`) tarkistavat jokaisen esimerkin, ja testaaja ajaa sen ja
 vertaa tulostetta tallennettuun. Satunnaisuus tuotetaan kiinteällä
 siemenellä, ja liukulukujen vertailu tehdään toleranssilla, joten tulosteet

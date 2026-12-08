@@ -70,7 +70,7 @@ keruu on harvinaisempaa ja kalliimpaa.
 Muistivuoto syntyy, kun tarpeettomaan olioon jää viite. Tavallisimmat
 syyt palvelimessa:
 
-- rajaton välimuisti tai taulukko modulin tasolla
+- rajaton välimuisti tai taulukko moduulin tasolla
 - tapahtumankuuntelija tai ajastin, jota ei poisteta ja joka kaappaa
   suuren olion sulkeumaansa
 - keskeneräiset lupaukset, jotka eivät koskaan täyty.

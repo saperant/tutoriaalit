@@ -78,7 +78,7 @@ palvelintietokannoista enemmän.
 
 ## Esimerkkiprojekti
 
-Esimerkit ovat yksi Maven-projekti, jossa on kaksi modulia:
+Esimerkit ovat yksi Maven-projekti, jossa on kaksi moduulia:
 
 ```text
 esimerkit/
@@ -105,7 +105,7 @@ Paketointi on *ominaisuuksittain* (tuote, tilaus) eikä kerroksittain
 (controllers, services). Kun ominaisuus muuttuu, muutokset ovat samassa
 paketissa, ja paketin sisäiset luokat voi pitää paketin näkyvyydellä.
 
-Kauppa-modulin riippuvuudet ovat Spring Bootin *startereita*: kukin tuo
+Kauppa-moduulin riippuvuudet ovat Spring Bootin *startereita*: kukin tuo
 yhden ominaisuuden kirjastot ja automaattisen konfiguraation. Versioita
 ei kirjoiteta, koska ylätason `spring-boot-starter-parent` kiinnittää
 ne yhteensopiviksi.

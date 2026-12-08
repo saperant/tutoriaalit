@@ -95,7 +95,7 @@ Ratkaisut: `Object.values` ja `Object.entries`, kun tarvitaan arvot;
   literaalityypit säilyvät.
 - **Johda tyyppi datasta, kun data on lähde.** `keyof typeof`,
   `(typeof T)[number]` ja `typeof X` pitävät tyypin ja datan
-  synkronissa.
+  yhtäpitävinä.
 - **Muista indeksoinnin `undefined`.** Hakutulos `Map.get` ja
   `Record`-indeksointi voivat puuttua; käsittele puuttuminen `??`- tai
   `if`-lauseella.

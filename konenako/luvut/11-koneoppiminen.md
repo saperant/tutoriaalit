@@ -26,8 +26,8 @@ Luokittelija on **k lähintä naapuria** (*k-NN*): uusi näyte saa sen
 luokan, joka on yleisin sen $k$ lähimmän opetusnäytteen joukossa.
 Piirteet normitetaan ensin samaan mittakaavaan, koska muuten suurin
 piirre määrää etäisyyden. Normitusparametrit lasketaan vain
-opetusjoukosta. OpenCV 4:ssä k-NN oli modulissa `cv2.ml`, mutta
-OpenCV 5 siirsi koneoppimisen lisämoduleihin, joten esimerkki toteuttaa
+opetusjoukosta. OpenCV 4:ssä k-NN oli moduulissa `cv2.ml`, mutta
+OpenCV 5 siirsi koneoppimisen lisämoduuleihin, joten esimerkki toteuttaa
 sen muutamalla NumPy-rivillä.
 
 ```{.python tiedosto="esimerkit/11-luokittelu.py" osa="opetus"}
@@ -43,7 +43,7 @@ jakaumasta kuin opetusjoukko, luokittelija on virheetön. Kun samat muodot
 ovat pieniä (3–6 pikseliä), osuvuus putoaa 62 prosenttiin, ja ympyrät
 tunnistetaan kolmioiksi ja neliöiksi. Pienet ympyrät ovat pikseleinä
 monikulmioita, joten "kokoon nähden muuttumattomat" piirteet eivät
-olekaan sitä pienillä kooilla.
+olekaan sitä pienillä ko'oilla.
 
 Neuroverkoille sama pätee vielä voimakkaammin. Malli on yhtä hyvä kuin
 aineisto, josta se oppi, ja arvio on yhtä hyvä kuin testijoukko, jolla se
@@ -60,8 +60,8 @@ mitattiin. Siksi:
 
 ## Esikäsittely neuroverkolle
 
-OpenCV:n `dnn`-moduli ajaa valmiiksi opetettuja malleja: ONNX-muotoisia
-malleja ja useiden kehysten omia muotoja. Moduli ei opeta malleja, vaan
+OpenCV:n `dnn`-moduuli ajaa valmiiksi opetettuja malleja: ONNX-muotoisia
+malleja ja useiden kehysten omia muotoja. Moduuli ei opeta malleja, vaan
 on päättelymoottori (*inference*), joka toimii samalla ohjelmalla
 palvelimessa ja sulautetussa laitteessa. Verkon syöte on yleensä
 **NCHW-taulukko**: kuvat × kanavat × korkeus × leveys, liukulukuina.

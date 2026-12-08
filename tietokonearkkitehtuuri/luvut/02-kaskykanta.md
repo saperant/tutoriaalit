@@ -5,7 +5,7 @@ ja laitteiston välillä. Se määrää, mitä ohjelmoija ja kääntäjä saavat
 olettaa, ja jättää kaiken muun toteutuksen päätettäväksi. Samaa
 käskykantaa voi toteuttaa pieni mikro-ohjain, jossa ei ole edes
 välimuistia, ja palvelinsuoritin, joka suorittaa satoja käskyjä
-yhtäaikaa. Molemmilla sama binääri tuottaa saman tuloksen.
+yhtä aikaa. Molemmilla sama binääri tuottaa saman tuloksen.
 
 ## Mitä käskykanta määrää
 

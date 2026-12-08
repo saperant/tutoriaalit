@@ -51,16 +51,16 @@ ja yksittäinen poikkeus merkitään perusteltuna attribuuttina, kuten
 
 Rustin testikehys on kielessä. `#[test]`-attribuutilla merkitty funktio
 on testi, joka onnistuu, jos se palaa, ja epäonnistuu, jos se
-paniikoi. Yksikkötestit kirjoitetaan samaan tiedostoon modulin
+paniikoi. Yksikkötestit kirjoitetaan samaan tiedostoon moduulin
 `tests` sisään, joka käännetään vain testejä varten (`#[cfg(test)]`).
-Ne näkevät modulin yksityiset funktiot.
+Ne näkevät moduulin yksityiset funktiot.
 
 Seuraava esimerkki on kirjoitettu niin, että se toimii sekä tavallisena
 ohjelmana että testinä. Attribuutti `#[cfg_attr(test, test)]` tekee
 funktiosta testin vain, kun ohjelma käännetään testeiksi (`rustc --test`
 tai `cargo test`), ja tavallisessa käännöksessä `main` ajaa samat
 funktiot. Tavallisessa projektissa attribuutti on suoraan `#[test]` ja
-moduli merkitään `#[cfg(test)]`.
+moduuli merkitään `#[cfg(test)]`.
 
 ```{.rust tiedosto="esimerkit/13-testit.rs" osa="toteutus"}
 ```
@@ -119,7 +119,7 @@ jätetään pois sivulta; yllä se antaa lohkolle paluutyypin, jotta
 `?` toimii.
 
 Funktion dokumentaatio alkaa yhden virkkeen tiivistelmällä, joka näkyy
-myös modulin sisällysluettelossa. Sen jälkeen tulevat vakiintuneet
+myös moduulin sisällysluettelossa. Sen jälkeen tulevat vakiintuneet
 osiot: `# Examples`, `# Errors` (milloin funktio palauttaa virheen),
 `# Panics` (milloin se paniikoi) ja `unsafe`-funktioilla `# Safety`
 (luku 12). Hakasulkeissa oleva nimi, kuten `` [`muotoile`] ``, on linkki

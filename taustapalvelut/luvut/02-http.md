@@ -2,7 +2,7 @@
 
 Kehys piilottaa HTTP:n, mutta sen virheet näkyvät HTTP:nä: väärä
 tilakoodi, puuttuva otsake tai toistuva POST. Siksi ensimmäinen
-palvelu tehdään pelkällä JDK:lla. Moduli `http-perusteet` on
+palvelu tehdään pelkällä JDK:lla. Moduuli `http-perusteet` on
 muistiinpanojen rajapinta, joka käyttää JDK:n `HttpServer`-luokkaa,
 ja sen testit kutsuvat sitä `java.net.http.HttpClient`-asiakkaalla.
 

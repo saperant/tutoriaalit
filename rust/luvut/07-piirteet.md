@@ -35,7 +35,7 @@ tyypit, joten metrejä ja sekunteja ei voi sekoittaa:
 ```{.tuloste tiedosto="esimerkit/07-rakenteet.odotettu"}
 ```
 
-Operaattorit kuormitetaan toteuttamalla `std::ops`-modulin piirteitä
+Operaattorit kuormitetaan toteuttamalla `std::ops`-moduulin piirteitä
 (`Add`, `Mul`, `Index`, `Neg` …). Vertailut tulevat piirteistä
 `PartialEq`, `Eq`, `PartialOrd` ja `Ord`, jotka voi yleensä johtaa
 `derive`-attribuutilla.

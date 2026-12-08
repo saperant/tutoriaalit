@@ -130,7 +130,7 @@ tunnistaa tilanteen ympäristömuuttujista `LISTEN_FDS` ja `LISTEN_PID`:
 
 Järjestelystä on kolme hyötyä. Portti on auki heti käynnistyksessä,
 joten palveluja ei tarvitse käynnistää tietyssä järjestyksessä. Yhteys,
-joka tulee palvelun käynnistyessä tai uudelleenkäynnistyessä, jää
+joka tulee palvelun käynnistyessä tai käynnistyessä uudelleen, jää
 ytimen jonoon eikä katkea. Palvelu ei myöskään tarvitse oikeutta avata
 porttia itse, joten se voidaan ajaa tavallisena käyttäjänä myös
 portissa 443.

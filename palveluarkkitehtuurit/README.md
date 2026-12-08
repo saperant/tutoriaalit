@@ -38,7 +38,7 @@ Esitiedot: taidot *Taustapalvelut* ja *Kontit ja pilvi-infrastruktuuri*.
 ## Esimerkit
 
 `esimerkit/` on Maven-projekti (Java 21, Spring Boot 4.2), jossa on
-neljä modulia: `modulaarinen`, `etakutsut`, `viestit` (upotettu ActiveMQ
+neljä moduulia: `modulaarinen`, `etakutsut`, `viestit` (upotettu ActiveMQ
 Artemis) ja `uudistus`. Testit eivät tarvitse Dockeria eivätkä
 ulkoverkkoa riippuvuuksien latauksen jälkeen.
 

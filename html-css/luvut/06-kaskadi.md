@@ -199,7 +199,7 @@ väistyä, kuten `prefers-reduced-motion`-sääntö.
 - **Nimeämiskäytäntö pitää spesifisyyden kurissa.** BEM
   (`.kortti__otsikko--korostettu`) välttää sisäkkäiset valitsimet.
   Utility-first-kehykset (Tailwind) käyttävät pelkkiä yhden ominaisuuden
-  luokkia. CSS-modulit ja Vue/Svelte-komponenttien rajatut tyylit
+  luokkia. CSS-moduulit ja Vue/Svelte-komponenttien rajatut tyylit
   tuottavat yksilölliset luokkanimet automaattisesti. Kaikki ratkaisevat
   saman ongelman: globaalin nimiavaruuden.
 - **`!important` on hälytysmerkki.** Se kertoo, että spesifisyys on

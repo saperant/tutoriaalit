@@ -27,7 +27,7 @@ Valmiit dokumentit: [python.pdf](https://saperant.github.io/tutoriaalit/materiaa
 9. Tyypitys – geneerisyys (3.12), `TypedDict`, `NewType`, mypy
 10. Virheenkäsittely – EAFP, poikkeushierarkiat, ketjutus,
     `ExceptionGroup`
-11. Modulit, paketit ja projektin rakenne – kerrokset,
+11. Moduulit, paketit ja projektin rakenne – kerrokset,
     `pyproject.toml`, virtuaaliympäristöt
 12. Rinnakkaisuus – GIL, säikeet, prosessit, `asyncio`
 13. Työkalut – pytest, doctest, ruff, mypy, pdb, `logging`, cProfile

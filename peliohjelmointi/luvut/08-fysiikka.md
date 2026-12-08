@@ -43,7 +43,7 @@ ratkaisun päällä.](kuvat/energia.png){width=95%}
 
 Integraattorin vakaus riippuu askeleen pituudesta suhteessa
 järjestelmän jäykkyyteen. Jäykkä jousi tarvitsee lyhyemmän askeleen
-tai alaskeleita (substepping). Kiinteä aika-askel on siksi myös
+tai aliaskeleita (substepping). Kiinteä aika-askel on siksi myös
 fysiikan edellytys: muuttuvalla askeleella yksi hidas ruutu voi viedä
 vakaan simulaation epävakaalle alueelle. Menetelmien virheen
 kertaluvut ja vakausalueet käsittelee taito *Numeeriset menetelmät*,
@@ -202,7 +202,7 @@ kaikille iteroiville ratkaisijoille vaikeita.
 - **Lepotila** (sleeping): paikallaan pysyvät kappaleet jätetään pois
   simulaatiosta, kunnes jokin osuu niihin. Se säästää laskentaa ja
   poistaa värinän.
-- **Hinta:** tarkempi integraattori tai alaskeleet maksavat laskentaa
+- **Hinta:** tarkempi integraattori tai aliaskeleet maksavat laskentaa
   jokaisella askeleella. Valitse tarkkuus sen mukaan, mitä pelaaja
   huomaa.
 

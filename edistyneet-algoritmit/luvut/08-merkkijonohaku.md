@@ -84,7 +84,7 @@ olla sama arvo.
 ```{.cpp tiedosto="esimerkit/08-rabinkarp.cpp" osa="rk"}
 ```
 
-Modulina on Mersennen alkuluku $p = 2^{61} - 1$. Funktio `kerro()`
+Moduulina on Mersennen alkuluku $p = 2^{61} - 1$. Funktio `kerro()`
 laskee tulon 128-bittisenä ja saa jakojäännöksen bittisiirroilla,
 koska $2^{61} \equiv 1 \pmod p$. Funktio `summaa()` vähentää $p$:n
 tarvittaessa. Kantaluku $k$ arvotaan. Kahden eri $m$-merkkisen
@@ -102,7 +102,7 @@ osumaa. Niitä ei 300 tekstissä tullut yhtään.
 
 Moni toteutus laskee hajautuksen 64-bittisillä etumerkittömillä
 luvuilla ja antaa ylivuodon hoitaa jakojäännöksen modulo $2^{64}$.
-Tämä on nopeaa, mutta moduli ei ole alkuluku, eikä edellinen
+Tämä on nopeaa, mutta moduuli ei ole alkuluku, eikä edellinen
 juuriargumentti päde. *Thuen–Morsen jono* ($t_i$ = $i$:n ykkösbittien
 määrän pariteetti) ja sen komplementti törmäävät millä tahansa
 parittomalla kantaluvulla jo pituudella $2^{11}$. Parillinen kanta on
@@ -160,7 +160,7 @@ aiheensa (taito *Kääntäjätekniikka*: automaatit).
   takuu.
 - Älä luota hajautusarvoon ilman vertailua, ellei virheen
   todennäköisyys ole laskettu ja hyväksytty. Arvo kanta satunnaisesti
-  ja käytä alkulukumodulia.
+  ja käytä alkulukumoduulia.
 - Vikafunktio ja Z-funktio ovat hyödyllisiä yksinäänkin: merkkijonon
   lyhin jakso on $m - \text{vika}[m-1]$, ja Z-funktio löytää kaikki
   kohdat, joissa merkkijono toistaa alkuaan.
@@ -178,6 +178,6 @@ aiheensa (taito *Kääntäjätekniikka*: automaatit).
 - Osaat toteuttaa Z-algoritmin ja käyttää sitä hakuun erottimen
   avulla.
 - Osaat toteuttaa liukuvan polynomihajautuksen ja arvioida
-  törmäystodennäköisyyden alkulukumodulilla ja satunnaisella kannalla.
+  törmäystodennäköisyyden alkulukumoduulilla ja satunnaisella kannalla.
 - Osaat selittää, miksi hajautus modulo $2^{64}$ on haavoittuva, ja
   valita tehtävään sopivan hakualgoritmin.

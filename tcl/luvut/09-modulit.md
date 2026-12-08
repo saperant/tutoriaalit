@@ -42,7 +42,7 @@ mistä hakemistosta se käynnistetään:
 ```{.tuloste tiedosto="esimerkit/09-paketti.odotettu"}
 ```
 
-Vaihtoehto `pkgIndex.tcl`-tiedostolle on *Tcl-moduli*: tiedosto
+Vaihtoehto `pkgIndex.tcl`-tiedostolle on *Tcl-moduuli*: tiedosto
 `nimi-1.0.tm` hakemistossa, joka on lisätty komennolla
 `::tcl::tm::path add`. Yksinkertaisimmillaan kirjasto ladataan
 `source`-komennolla, kuten luvun 11 esimerkissä.

@@ -11,7 +11,7 @@ Lähes kaikki laitteistot noudattavat IEEE 754 -standardia (versiot 1985,
 2008 ja 2019). Standardi määrittelee bittiesityksen, pyöristyksen,
 erikoisarvot ja sen, että perusoperaatiot ($+ - \times /$ ja
 neliöjuuri) tuottavat tarkan tuloksen *pyöristettynä*. Siksi
-liukulukulaskenta on deterministista: sama laskutoimitus samassa
+liukulukulaskenta on determinististä: sama laskutoimitus samassa
 järjestyksessä antaa joka koneella saman tuloksen.
 
 ## Kentät

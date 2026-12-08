@@ -1,6 +1,6 @@
-# Modulit, esittelytiedostot ja projektit {.runko-modulit}
+# Moduulit, esittelytiedostot ja projektit {.runko-modulit}
 
-TypeScript käyttää JavaScriptin ES-moduleita. Tyyppejä varten mukana on
+TypeScript käyttää JavaScriptin ES-moduuleita. Tyyppejä varten mukana on
 kaksi lisäkäsitettä: tyyppituonnit, jotka poistetaan ajosta, ja
 esittelytiedostot (`.d.ts`), jotka kuvaavat JavaScript-koodin tyypit.
 
@@ -13,7 +13,7 @@ yksittäiselle nimelle (`import { tilaus, type Tilaus }`).
 
 Asetus `verbatimModuleSyntax` vaatii merkinnän. Sääntö on yksinkertainen:
 kaikki `type`-merkityt tuonnit poistetaan, kaikki muut säilyvät. Tuonnin
-poistaminen ei siis riipu siitä, mitä tuodussa modulissa on, ja tyypit
+poistaminen ei siis riipu siitä, mitä tuodussa moduulissa on, ja tyypit
 voi poistaa tiedosto kerrallaan ilman koko ohjelman analyysiä.
 
 ```{.typescript tiedosto="esimerkit/10-tuonti.ei-kaanny.ts"}
@@ -33,7 +33,7 @@ ja ohjelma kaatuisi.
 
 ## Esittelytiedostot
 
-JavaScript-modulin tyypit kuvataan `.d.ts`-tiedostossa. Se sisältää
+JavaScript-moduulin tyypit kuvataan `.d.ts`-tiedostossa. Se sisältää
 pelkät esittelyt (`declare`) ilman toteutusta. Kääntäjä etsii
 tuonnille `./hinnoittelu.js` esittelyn `./hinnoittelu.d.ts`, ja Node
 ajaa JavaScript-tiedoston.
@@ -136,8 +136,8 @@ lisäksi:
 - **Kirjasto julkaistaan JavaScriptinä** ja esittelyineen (`outDir`,
   `declaration`). npm-pakettiin ei julkaista `.ts`-lähteitä ajettavaksi,
   koska Node ei poista tyyppejä `node_modules`-hakemiston tiedostoista.
-- **`package.json`in `exports`** määrittää modulin julkiset
-  tuontipolut; se on modulin rajapinta samalla tavalla kuin
+- **`package.json`in `exports`** määrittää moduulin julkiset
+  tuontipolut; se on moduulin rajapinta samalla tavalla kuin
   `export`-lauseet ovat tiedoston rajapinta.
 
 ## JavaScript-projektista TypeScriptiin
@@ -149,7 +149,7 @@ on siksi syntaksin vaihto, jonka voi tehdä tiedosto kerrallaan:
 1. **Molemmat kielet samaan projektiin.** Asetukset `allowJs` ja
    `checkJs` pitävät vanhat tiedostot tarkistettuina, ja `.ts`- ja
    `.js`-tiedostot voivat tuoda toisiaan.
-2. **Lehdet ensin.** Aloita moduleista, joita muut tuovat mutta jotka
+2. **Lehdet ensin.** Aloita moduuleista, joita muut tuovat mutta jotka
    eivät itse tuo paljon: tyyppimäärittelyt ja apufunktiot. Nimeä
    tiedosto uudelleen ja siirrä tyypit kommenteista koodiin:
    `@typedef` muuttuu `type`-määrittelyksi, `@param {T} x` muotoon
@@ -172,22 +172,22 @@ joten keskeneräinenkin tila on tarkistettu.
   tyyppi ei kerro: yksiköt, ehdot ja virheet.
 - **`import type` aina tyypeille.** `verbatimModuleSyntax` tekee
   tuonneista ennustettavia ja on edellytys tyyppien poistolle.
-- **Yksi moduli, yksi vastuu.** Tyyppimoduli (`tyypit.ts`), puhtaat
-  funktiot ja reunan I/O erillisiin tiedostoihin. Syklit modulien välillä
+- **Yksi moduuli, yksi vastuu.** Tyyppimoduuli (`tyypit.ts`), puhtaat
+  funktiot ja reunan I/O erillisiin tiedostoihin. Syklit moduulien välillä
   ovat merkki väärästä jaosta.
 - **`.d.ts` vain JavaScriptille.** Uusi koodi kirjoitetaan
   TypeScriptillä, jolloin esittelyt tuotetaan koodista eivätkä voi erota
   siitä.
 - **Kirjastojen tyypeille ei luoteta sokeasti.** Ulkoisen API:n tyypit
   ovat lupauksia; data jäsennetään silti reunalla (luku 9).
-- **Ei `namespace`a eikä `require`a.** ES-modulit hoitavat
+- **Ei `namespace`a eikä `require`a.** ES-moduulit hoitavat
   nimiavaruudet; vanhat muodot eivät ole poistettavaa syntaksia.
 
 ## Itsearviointi
 
-- Osaat kirjoittaa ES-modulituonnit `.ts`-päätteineen ja merkitä
+- Osaat kirjoittaa ES-moduulituonnit `.ts`-päätteineen ja merkitä
   tyyppituonnit `type`-sanalla.
-- Osaat kirjoittaa `.d.ts`-esittelyn JavaScript-modulille ja kertoa sen
+- Osaat kirjoittaa `.d.ts`-esittelyn JavaScript-moduulille ja kertoa sen
   rajoitukset.
 - Osaat selittää, mistä kirjastojen tyypit tulevat ja miten
   `@types`-paketin versio valitaan.

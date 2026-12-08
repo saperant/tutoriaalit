@@ -78,7 +78,7 @@ Ohjeen tarkka muotoilu vaihtelee Python-versioittain ja päätteen
 leveyden mukaan, joten sitä ei kannata verrata testeissä.
 
 `--help` on työkalun käyttäjädokumentaatio, ja usein ainoa, jonka
-käyttäjä lukee. Sen kuvaus tulee modulin dokumentaatiomerkkijonosta
+käyttäjä lukee. Sen kuvaus tulee moduulin dokumentaatiomerkkijonosta
 (`description=__doc__`), joten sama teksti näkyy ohjeessa, komennolla
 `pydoc` ja lähdekoodia lukevalle, eikä kopioita ole pidettävä ajan
 tasalla. `RawDescriptionHelpFormatter` säilyttää merkkijonon
@@ -141,5 +141,5 @@ aja-sim: error: argument --kello: virheellinen taajuus '100XHz', esim. 100MHz
 - Osaat erottaa tulokset ja diagnostiikan tulosteen ja
   virhetulosteen välillä ja asettaa lokituksen tason valitsimella.
 - Osaat suunnitella paluuarvot ja käsitellä suljetun putken.
-- Osaat kirjoittaa modulin dokumentaatiomerkkijonon, josta työkalun
+- Osaat kirjoittaa moduulin dokumentaatiomerkkijonon, josta työkalun
   `--help` saa kuvauksensa ja paluuarvojen selityksen.

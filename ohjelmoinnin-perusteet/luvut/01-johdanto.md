@@ -8,7 +8,7 @@ ajattelun lopputulos.
 
 Tämä tutoriaali opettaa ohjelmoinnin perusteet lukijalle, joka ei ole
 ohjelmoinut aiemmin. Kieli on Python, mutta käsitteet (arvot, tyypit,
-ohjausrakenteet, funktiot, tietorakenteet, virheet, luokat, modulit ja
+ohjausrakenteet, funktiot, tietorakenteet, virheet, luokat, moduulit ja
 testit) ovat samat kaikissa yleisissä ohjelmointikielissä.
 
 ## Esitiedot ja rajaus
@@ -111,7 +111,7 @@ Python-tulkki huomaa monet virheet vasta, kun virheellinen rivi
 suoritetaan. Ammattilaiset tarkistavat koodin ennen ajamista kahdella
 työkalulla, joita tämäkin tutoriaali käyttää:
 
-- **ruff** on *lintteri*: se etsii koodista virheitä ja epäilyttäviä
+- **ruff** on *linteri*: se etsii koodista virheitä ja epäilyttäviä
   rakenteita, kuten käyttämättömiä muuttujia ja nimiä, joita ei ole
   määritelty.
 - **mypy** on *tyyppitarkistin*: se varmistaa, että arvoja käytetään
@@ -141,7 +141,7 @@ $ source .venv/bin/activate
 ```
 
 Windowsissa aktivointikomento on `.venv\Scripts\activate`.
-Virtuaaliympäristöihin ja `pip`-työkaluun palataan luvussa *Modulit ja
+Virtuaaliympäristöihin ja `pip`-työkaluun palataan luvussa *Moduulit ja
 standardikirjasto*.
 
 ## Esimerkkien testaus
