@@ -202,7 +202,7 @@ esimerkin käännösvirheen.
 Konfiguraatiot ovat hakemistossa `.devcontainer/`: yhteinen `Dockerfile`
 sekä tutoriaalikohtaiset `devcontainer.json`-tiedostot. Konfiguraatio
 *Tutoriaalien kirjoittaminen* sisältää lisäksi pandocin, XeLaTeXin ja
-Graphvizin PDF:ien rakentamiseen.
+Graphvizin PDF:ien rakentamiseen sekä Voikon oikolukuun.
 
 ## Rakenne
 
@@ -213,6 +213,8 @@ yhteiset/                 kaikille tutoriaaleille yhteiset työkalut
   sisallyta.lua           pandoc-suodatin koodin sisällyttämiseen
   KIELIPAKETTI.md         kielipakettien yhteinen runko ja säännöt
   tarkista_paketti.py     kielipaketin rakenteen tarkistin
+  oikoluku.py             Markdownin oikoluku Voikolla
+  oikoluku-sanat.txt      oikoluvun hyväksymät erikoissanat
   pikaopas.yaml           pikaoppaiden (kaksipalstainen PDF) asetukset
   testaa_esimerkit.py     esimerkkikoodin testaaja
   taitopuu.py             taitopuun tarkistin ja generaattori
@@ -249,7 +251,18 @@ Tutoriaalin omassa hakemistossa:
 make testaa   # kääntää, ajaa ja tarkistaa esimerkit
 make pdf      # rakentaa PDF:n
 make          # molemmat
+make oikoluku # oikolukee Markdown-tiedostot
 ```
+
+`make oikoluku` tarkistaa Markdown-tiedostojen proosan Voikolla
+(`sudo apt install python3-libvoikko voikko-fi`); juurihakemistossa se
+käy läpi kaikki tutoriaalit. Koodi, kaavat ja linkit ohitetaan.
+Erikoisalan termit, erisnimet ja vieraskieliset sanat, joita Voikko ei
+tunne, ovat sanalistassa `yhteiset/oikoluku-sanat.txt`. Kun tarkistus
+löytää tuntemattomia sanoja, korjaa kirjoitusvirheet ja lisää oikeat
+sanat listaan komennolla `python3 yhteiset/oikoluku.py --hyvaksy`.
+Epävarmoissa tapauksissa ratkaisee
+[Kielitoimiston sanakirja](https://www.kielitoimistonsanakirja.fi/).
 
 Taitopuukartan selaintestit tarvitsevat Playwrightin
 (`npm install playwright`); ilman sitä ne ohitetaan. `make -C sivusto

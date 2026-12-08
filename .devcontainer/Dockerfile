@@ -58,7 +58,7 @@ RUN apt-get update \
             pandoc graphviz texlive-xetex texlive-latex-recommended \
             texlive-latex-extra texlive-fonts-recommended \
             texlive-lang-european lmodern fonts-dejavu fonts-inter \
-            fonts-jetbrains-mono; \
+            fonts-jetbrains-mono python3-libvoikko voikko-fi; \
     fi \
     && if [ -n "$PIP_PAKETIT" ]; then \
         apt-get install -y --no-install-recommends python3-pip \

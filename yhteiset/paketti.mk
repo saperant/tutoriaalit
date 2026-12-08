@@ -22,7 +22,7 @@ ESIMERKIT := $(shell find esimerkit -type f -not -path '*/bin/*' \
                   -not -path '*/dist/*' -not -path '*/.gradle/*' \
                   -not -path '*/test-results/*')
 
-.PHONY: kaikki testaa pdf siivoa
+.PHONY: kaikki testaa pdf oikoluku siivoa
 
 kaikki: testaa pdf
 
@@ -49,6 +49,10 @@ $(NIMI)-pikaopas.pdf: pikaopas.md $(ESIMERKIT) $(wildcard kuvat/*) \
         $(wildcard $(YHTEISET)/*)
 	pandoc --defaults=$(YHTEISET)/pikaopas.yaml -V 'header-includes=$(KOROSTUS)' \
 	    pikaopas.md -o $@
+
+# Oikolukee paketin Markdown-tiedostot (ks. oikoluku.py).
+oikoluku:
+	python3 $(YHTEISET)/oikoluku.py
 
 siivoa:
 	rm -rf $(NIMI).pdf $(NIMI)-pikaopas.pdf .kaaviot

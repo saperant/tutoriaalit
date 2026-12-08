@@ -214,3 +214,20 @@ joka varmistaa, että
   tässä järjestyksessä,
 - itsearvioinnissa on vähintään kolme osaamisväitettä, ja
 - pikaopas on olemassa.
+
+## Oikoluku
+
+`make oikoluku` tarkistaa paketin Markdown-tiedostojen proosan Voikolla
+(`yhteiset/oikoluku.py`). Aja se ennen kuin viet muutoksen
+versionhallintaan. Tarkistus ei kuulu `make testaa` -kohteeseen, koska
+se vaatii Voikon asennuksen.
+
+- Korjaa kirjoitusvirheet. Epävarmoissa tapauksissa ratkaisee
+  Kielitoimiston sanakirja: jos sanalla on siellä vakiintunut asu,
+  käytetään sitä (esimerkiksi *moduuli*, ei `moduli`).
+- Lisää oikeat erikoissanat sanalistaan `yhteiset/oikoluku-sanat.txt`
+  komennolla `python3 ../yhteiset/oikoluku.py --hyvaksy` ja tarkista
+  lisäykset `git diff`illä. Listalle kuuluvat termit, erisnimet ja
+  vieraskieliset sanat taivutusmuotoineen, ei kirjoitusvirheitä.
+- Tunnisteet ja komennot kirjoitetaan koodina (`` `git rebase` ``),
+  jolloin niitä ei oikolueta.

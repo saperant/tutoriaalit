@@ -4,7 +4,7 @@
 PAKETIT := $(filter-out sivusto,$(patsubst %/Makefile,%,$(wildcard */Makefile)))
 TUTORIAALIT := $(PAKETIT) sivusto
 
-.PHONY: kaikki testaa pdf $(addprefix pdf/,$(PAKETIT))
+.PHONY: kaikki testaa pdf oikoluku $(addprefix pdf/,$(PAKETIT))
 
 # PDF:t ovat toisistaan riippumattomia, joten ne voi rakentaa
 # rinnakkain: make -k -j4 pdf.
@@ -27,3 +27,9 @@ kaikki testaa:
 	  $(MAKE) -C $$t $@ || virheet="$$virheet $$t"; \
 	done; \
 	if [ -n "$$virheet" ]; then echo "VIRHE ($@):$$virheet"; exit 1; fi
+
+# Oikolukee kaikkien Markdown-tiedostojen proosan Voikolla. Hyväksytyt
+# erikoissanat ovat tiedostossa yhteiset/oikoluku-sanat.txt (ks.
+# yhteiset/oikoluku.py).
+oikoluku:
+	python3 yhteiset/oikoluku.py
