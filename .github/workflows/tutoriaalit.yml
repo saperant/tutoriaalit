@@ -198,6 +198,25 @@ jobs:
         with:
           path: sivusto/rakennus
 
+  # Oikoluku on oma nopea työnsä: se tarkistaa aina kaikki Markdown-
+  # tiedostot eikä odota testejä. Sana, jota Voikko ei tunne ja joka ei
+  # ole sanalistassa yhteiset/oikoluku-sanat.txt, kaataa ajon.
+  oikoluku:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Asenna Voikko
+        run: |
+          sudo rm -f /var/lib/man-db/auto-update
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
+            --no-install-recommends make python3 python3-libvoikko voikko-fi
+
+      - name: Oikolue Markdown-tiedostot
+        run: make oikoluku
+
   julkaise:
     needs: testaa-ja-rakenna
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'

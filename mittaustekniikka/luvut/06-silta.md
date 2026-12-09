@@ -18,7 +18,7 @@ piirissä. Siinä on kaksi jännitteenjakoa rinnakkain, ja lähtö otetaan
 jakojen keskipisteiden väliltä.
 
 ![Neljännessilta: venymäliuska Rg ja kolme kiinteää vastusta. Solmujen
-nimet ovat samat kuin netlistissä.](kuvat/silta-kytkenta.png){width=48%}
+nimet ovat samat kuin netlistassa.](kuvat/silta-kytkenta.png){width=48%}
 
 Kun kaikki neljä vastusta ovat yhtä suuret, keskipisteet ovat samassa
 jännitteessä ja lähtö on nolla. Kun liuskan resistanssi kasvaa määrän
@@ -31,7 +31,7 @@ U_\text{ulos} = U_\text{ex} \left( \frac{R(1 + x)}{R + R(1 + x)}
   = U_\text{ex}\, \frac{x}{2\,(2 + x)} \approx U_\text{ex}\, \frac{x}{4} .
 $$
 
-Netlistissä liuskan resistanssia kasvatetaan silmukassa. Komento
+Netlistassa liuskan resistanssia kasvatetaan silmukassa. Komento
 `alter` muuttaa komponentin arvoa, `op` laskee toimintapisteen uudelleen
 ja `let` nimeää solmujen erotuksen, jotta apumoduuli löytää sen
 tulosteesta. Ohjauskieli on tuttu taidosta *Elektroniikan perusteet ja
@@ -129,7 +129,7 @@ Nelijohdinkytkennässä mittausvirta kulkee eri johtimia kuin jännite
 mitataan, eikä jännitejohtimissa kulje
 virtaa.](kuvat/johtimet-kytkenta.png){width=100%}
 
-Netlistissä ovat rinnakkain kaikki kolme kytkentää. Anturi on
+Netlistassa ovat rinnakkain kaikki kolme kytkentää. Anturi on
 100 °C:ssa, jokaisen johtimen resistanssi on 0,5 Ω ja
 kolmijohdinkytkennän paluujohdin poikkeaa muista 0,02 Ω.
 

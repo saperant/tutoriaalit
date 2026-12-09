@@ -55,7 +55,7 @@ Sen osat ovat hakemistossa `esimerkit/yhteinen/`:
   viitattiin ja minne hypättiin.
 - `liukuhihna.hpp`: viisivaiheisen liukuhihnan ajoitusmalli ja
   haarautumisen ennustimet.
-- `valimuisti.hpp`: parametrisoitava välimuistimalli.
+- `valimuisti.hpp`: parametroitava välimuistimalli.
 - `ohjelmat.hpp`: testiohjelmat assemblynä.
 
 Malli on *jälkiohjattu* (trace-driven): ensin ISS ajaa ohjelman ja

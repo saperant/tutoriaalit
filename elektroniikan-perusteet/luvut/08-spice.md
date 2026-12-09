@@ -2,15 +2,15 @@
 
 SPICE (*Simulation Program with Integrated Circuit Emphasis*) syntyi
 Berkeleyssä 1970-luvulla, ja lähes kaikki piirisimulaattorit
-perustuvat siihen. Netlist-kieli on vakiintunut: sama piiri toimii
+perustuvat siihen. Netlistakieli on vakiintunut: sama piiri toimii
 pienin muutoksin ngspicessä, LTspicessä, Xycessä ja kaupallisissa
 simulaattoreissa. Tämä luku kokoaa aiempien lukujen SPICE-käytön ja
 lisää aliohjelmat, parametrit, silmukat, Monte Carlo -analyysin sekä
 simuloinnin rajat.
 
-## Netlistin rakenne
+## Netlistan rakenne
 
-Netlistin ensimmäinen rivi on aina otsikko, ja viimeinen `.end`.
+Netlistan ensimmäinen rivi on aina otsikko, ja viimeinen `.end`.
 Komponenttirivin ensimmäinen kirjain kertoo lajin:
 
 | Kirjain | Komponentti | Muoto |
@@ -98,7 +98,7 @@ Luvun 2 huonoimman tapauksen analyysi kertoi tuloksen äärirajat. Monte
 Carlo -analyysi kertoo *jakauman*: komponenttien arvot arvotaan
 toleranssien sisältä, piiri simuloidaan monta kertaa, ja tuloksista
 lasketaan tilastot. ngspicessä on omat satunnaisfunktiot (`agauss`,
-`aunif`), mutta Python on joustavampi: se tuottaa netlistin, jossa on
+`aunif`), mutta Python on joustavampi: se tuottaa netlistan, jossa on
 500 itsenäistä jakajaa, ja simulaattori ratkaisee ne kerralla.
 
 ```{.python tiedosto="esimerkit/08-montecarlo.py" osa="netlist"}
@@ -162,18 +162,18 @@ piirikaavio piirretään ja simuloidaan samassa ohjelmassa, ja sama
 kaavio jatkaa piirilevyksi. **LTspice** on Analog Devicesin ilmainen
 (mutta suljettu) simulaattori, jossa on laajat mallikirjastot. **Xyce**
 on Sandia National Laboratoriesin rinnakkaislaskentaan kykenevä
-avoin simulaattori suurille piireille. Kaikki lukevat SPICE-netlistejä,
+avoin simulaattori suurille piireille. Kaikki lukevat SPICE-netlistoja,
 joten tämän tutoriaalin piirit siirtyvät niihin pienin muutoksin.
 
 Tulosten käsittely Pythonilla on tämän tutoriaalin perusmalli: simulaattori
 kirjoittaa datan (`wrdata` tai raakatiedosto `-r`), ja Python vertaa,
 sovittaa ja piirtää. Paketin kuvat on tehty skriptillä `kuvat/piirra.py`
-samoista netlisteistä, ja piirikaaviot piirretään avoimella
+samoista netlistoista, ja piirikaaviot piirretään avoimella
 `schemdraw`-kirjastolla (MIT-lisenssi).
 
 ## Käytännössä
 
-- Kirjoita netlist kuten koodi: kommentoi piirin tarkoitus, nimeä
+- Kirjoita netlista kuten koodi: kommentoi piirin tarkoitus, nimeä
   solmut kuvaavasti ja pidä mallit erillisessä kirjastossa.
 - Tarkista simuloinnin tulos käsinlaskulla tai yksinkertaisemmalla
   mallilla. Jos tulokset eroavat, selvitä syy ennen kuin luotat
@@ -188,7 +188,7 @@ samoista netlisteistä, ja piirikaaviot piirretään avoimella
 
 ## Itsearviointi
 
-- Osaat kirjoittaa netlistin, jossa on lähteitä, passiivikomponentteja,
+- Osaat kirjoittaa netlistan, jossa on lähteitä, passiivikomponentteja,
   puolijohteita ja aliohjelmia.
 - Osaat valita oikean analyysin (op, dc, ac, tran) ja mitata tuloksista
   `meas`-komennoilla.

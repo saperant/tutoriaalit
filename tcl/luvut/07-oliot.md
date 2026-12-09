@@ -60,7 +60,7 @@ kertovat olion ja luokan rakenteen.
 - `oo::objdefine` lisää yksittäiselle oliolle metodeja tai mixinejä.
 - `forward` ohjaa metodin suoraan komentoon:
   `forward loki puts stderr`.
-- `oo::define` muuttaa luokkaa ajonaikana. Muutos koskee myös
+- `oo::define` muuttaa luokkaa ajon aikana. Muutos koskee myös
   olemassa olevia olioita.
 - Luokkamuuttujia ei ole sellaisenaan. Jaettu tila sijoitetaan luokan
   nimiavaruuteen tai erilliseen olioon.

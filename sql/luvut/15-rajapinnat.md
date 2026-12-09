@@ -65,12 +65,12 @@ Palvelukerroksen sääntö ei näe SQL:ää:
 ```
 
 Rajapinnan ansiosta palvelun voi testata muistiin tehdyllä
-testikaksoisella:
+testikaksosella:
 
 ```{.python tiedosto="esimerkit/15-dao.py" osa="muisti"}
 ```
 
-Testikaksoinen on nopea, mutta se ei tarkista SQL:ää, rajoitteita
+Testikaksonen on nopea, mutta se ei tarkista SQL:ää, rajoitteita
 eikä murre-eroja. Ero näkyy, kun palvelua kutsutaan virheellisellä
 arvolla:
 
@@ -186,7 +186,7 @@ Kerrosjako määrää myös, mitä vasten kukin osa testataan:
 
 | Testattava | Mitä vasten | Mitä testi löytää |
 |------------|-------------|-------------------|
-| palvelukerroksen säännöt | testikaksoinen | logiikkavirheet, nopeasti |
+| palvelukerroksen säännöt | testikaksonen | logiikkavirheet, nopeasti |
 | tietovarasto, kyselyt | oikea tietokanta | SQL-virheet, rajoitteet, murre-erot |
 | migraatiot | tyhjä tietokanta, sama järjestelmä kuin tuotannossa | rikkinäinen tai puuttuva migraatio |
 | kyselyjen määrä | lauselaskuri | N+1 |
@@ -216,7 +216,7 @@ löytää, löytyvät vasta tuotannosta.
   joukkopäivityksiin samassa sovelluksessa.
 - **Mittaa kyselyjen määrä testeissä.** Esimerkin laskuri on halpa tapa
   havaita N+1 ennen tuotantoa.
-- **Testaa tietovarastot oikeaa tietokantaa vasten.** Testikaksoinen
+- **Testaa tietovarastot oikeaa tietokantaa vasten.** Testikaksonen
   sopii palvelukerroksen yksikkötesteihin, mutta SQL, rajoitteet ja
   murre-erot testataan samalla tietokantajärjestelmällä kuin
   tuotannossa.
@@ -229,10 +229,10 @@ löytää, löytyvät vasta tuotannosta.
 - Osaat kuvata tietokantarajapinnan tasot ajurista ORM:ään ja kertoa,
   mitä kukin piilottaa.
 - Osaat eristää tietokantakoodin tietovarastoon ja testata palvelun
-  testikaksoisella.
+  testikaksosella.
 - Osaat rakentaa kyselyn kyselynrakentajalla ja tarkistaa, millaista
   SQL:ää se tuottaa eri tietokannoille.
 - Osaat selittää ORM:n työyksikön, identiteettikartan ja laiskan
   latauksen sekä korjata N+1-ongelman ennakkolatauksella.
-- Osaat valita, mikä osa tietokantakoodista testataan testikaksoisella
+- Osaat valita, mikä osa tietokantakoodista testataan testikaksosella
   ja mikä oikeaa tietokantaa vasten.

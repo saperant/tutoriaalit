@@ -7,7 +7,7 @@ subtitle: Pikaopas · mallit, menetelmät, rajat ja tarkistukset
 
 | Vaihe | Kysymys | Tarkistus |
 |-------|---------|-----------|
-| tase + aineen laki | mikä säilyy, mitä reunan läpi kulkee | käsilasku, yksiköt |
+| tase + aineen laki | mikä säilyy, mitä reunan läpi kulkee | käsinlasku, yksiköt |
 | yhtälö + reunaehdot | mitä oletetaan | dimensiottomat luvut |
 | diskretointi | hila vai verkko, mikä kertaluku | kertaluvun mittaus |
 | ratkaisu | suora vai iteratiivinen, mikä askel | tase, symmetria |

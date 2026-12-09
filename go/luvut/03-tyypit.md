@@ -43,7 +43,7 @@ olisivat kokonaislukuja. Muunnos kirjoitetaan `T(x)`:
   Tyypittömän vakion `int(2.99)` kääntäjä hylkää, koska arvo ei mahdu
   tyyppiin tarkasti.
 - Kokonaislukujen ylivuoto kiertää hiljaa (kahden komplementti), eikä
-  sitä tarkisteta ajonaikana. Kun ylivuoto on mahdollinen, käytä
+  sitä tarkisteta ajon aikana. Kun ylivuoto on mahdollinen, käytä
   `math/bits`-paketin funktioita tai tarkista rajat itse.
 - Kapeampaan tyyppiin muunnettaessa ylimmät bitit katoavat.
 

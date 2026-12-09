@@ -34,7 +34,7 @@ protokollat: IPv4 ja IPv6, portit, TCP:n kättelyn ja tilakoneen, UDP:n,
 DNS:n ja liikenteen analyysin tcpdumpilla. Niitä ei toisteta, vaan
 tässä katsotaan, miltä samat asiat näyttävät ohjelman sisältä.
 *Käyttöjärjestelmät* opettaa tiedostokuvaajat, prosessit ja `fork`-kutsun,
-säikeet ja synkronoinnin, signaalit, putket ja UNIX-soketit. Soketti on
+säikeet ja synkronoinnin, signaalit, putket ja Unix-soketit. Soketti on
 tiedostokuvaaja, joten kaikki sieltä opittu pätee: `read`, `write`,
 `close`, `dup` ja `poll` toimivat soketeille sellaisinaan.
 

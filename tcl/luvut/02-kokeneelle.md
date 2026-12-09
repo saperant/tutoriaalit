@@ -60,7 +60,7 @@ Hinnat syntyvät siitä, mitä kääntäjä ei voi tehdä etukäteen:
 - **`exec` ja `open |…`** käynnistävät prosessin, mikä maksaa
   millisekunteja. EDA-työkalun komennot (raportit, haut) ovat usein
   vielä kalliimpia: tulos kannattaa hakea kerran ja käsitellä Tcl:ssä.
-- **`uplevel`, `eval` ja `subst`** jäsentävät koodin ajonaikana.
+- **`uplevel`, `eval` ja `subst`** jäsentävät koodin ajon aikana.
   Ne ovat oikea työkalu ohjausrakenteisiin, mutta eivät kuumaan
   silmukkaan.
 

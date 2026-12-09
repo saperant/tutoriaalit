@@ -144,7 +144,7 @@ subtitle: Pikaopas · POSIX-kutsut, ytimen algoritmit ja sudenkuopat
 | Kanava | Valitse kun |
 |------------------------------|------------------------------------------|
 | `pipe` | vanhempi ja lapsi, yksisuuntainen virta |
-| `socketpair`, UNIX-soketti | kaksisuuntainen, viestit, kuvaajien siirto |
+| `socketpair`, Unix-soketti | kaksisuuntainen, viestit, kuvaajien siirto |
 | `shm_open` + `mmap` | suuri data; synkronoi itse |
 | `mq_open` | viestit prioriteeteilla, vastapaine |
 

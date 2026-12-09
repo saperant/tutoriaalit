@@ -46,9 +46,9 @@ aggregaattinsa:
 ```
 
 Tilaus on aggregaatti, johon rivit kuuluvat: rivejä ei tallenneta eikä
-haeta erikseen, eikä niillä ole omaa repositoryä. Viittaus tuotteeseen
+haeta erikseen, eikä niillä ole omaa repositorya. Viittaus tuotteeseen
 on pelkkä tunniste (`tuoteId`), ei olioviittaus: toinen aggregaatti
-ladataan tarvittaessa omalla repositoryllään.
+ladataan tarvittaessa omalla repositoryllaan.
 
 ```{.dot otsikko="Kaksi aggregaattia: rivit kuuluvat tilaukseen, tuotteeseen viitataan tunnisteella"}
 digraph {

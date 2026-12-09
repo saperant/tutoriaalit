@@ -99,7 +99,7 @@ mistäkin lohkosta.
 
 Laskut tehdään Pythonilla, NumPylla ja SciPylla. Mittausketjun piirit
 simuloidaan ngspicellä samalla tavalla kuin taidossa *Elektroniikan
-perusteet ja SPICE*: piiri kirjoitetaan netlistinä `.cir`-tiedostoon,
+perusteet ja SPICE*: piiri kirjoitetaan netlistana `.cir`-tiedostoon,
 apumoduuli `spice.py` ajaa ngspicen eräajona ja poimii tulokset, ja
 funktio `vertaa` tulostaa simuloidun ja kaavasta lasketun arvon
 rinnakkain:
@@ -119,7 +119,7 @@ kalibroitava paineanturi on moduulissa `paineanturi.py`.
 Kehityskontissa on valmiina ngspice ja Pythonin kirjastot. Esimerkit
 ajetaan esimerkkihakemistossa komennolla `python3 01-lampotila.py`, ja
 kaikki tarkistukset ajaa paketin juuressa `make testaa`. Ohjelmien
-tulosteissa ja netlisteissä yksiköt kirjoitetaan ASCII-merkein: `u` on
+tulosteissa ja netlistoissa yksiköt kirjoitetaan ASCII-merkein: `u` on
 mikro (µ) ja `ohm` ohmi (Ω).
 
 ## Esitiedot ja rajaus

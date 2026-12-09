@@ -30,7 +30,7 @@ from spice import Tulos, simuloi  # noqa: E402
 KOROSTUS = "#3E7F3C"
 TOINEN = "#B07A2A"
 HARMAA = "#5B6B70"
-# Solmun nimi netlistissä: sama nimi kaaviossa ja .cir-tiedostossa.
+# Solmun nimi netlistassa: sama nimi kaaviossa ja .cir-tiedostossa.
 SOLMU = {"color": HARMAA, "fontsize": 9}
 # Sama suurissa kaavioissa, jotka ladotaan pienemmässä mittakaavassa.
 ISO_SOLMU = {"color": HARMAA, "fontsize": 12}
@@ -632,7 +632,7 @@ def vertailija_kaavio(kohde: Path) -> None:
 
 
 def _ajo(piiri: str, lisays: str) -> Tulos:
-    """Ajaa netlistin niin, että .endc:n eteen on lisätty komentoja."""
+    """Ajaa netlistan niin, että .endc:n eteen on lisätty komentoja."""
     return simuloi(piiri.replace(".endc", lisays + "\n.endc"))
 
 
@@ -1037,7 +1037,7 @@ def saadin_pudotus(kohde: Path) -> None:
 
 
 def _saadin_ajo(esr: str, ohjaus: str) -> Tulos:
-    """Ajaa stabiilisuusnetlistin yhdellä ESR:n arvolla ja omalla
+    """Ajaa stabiilisuusnetlistan yhdellä ESR:n arvolla ja omalla
     .control-lohkolla."""
     perus = (ESIMERKIT / "08-vakaus.cir").read_text("utf-8")
     perus = perus[:perus.index(".control")].replace(

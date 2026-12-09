@@ -96,7 +96,7 @@ läpi:
 Testiajuri kääntää ohjelman kuudella eri valintayhdistelmällä ja ajaa
 sen myös tulkilla; tulosteen on oltava joka kerta sama. Viimeinen
 rivi on erityisen kiinnostava: `100 / nolla` lasketaan `-O0`:lla
-ajonaikana `div`-käskyllä, mutta `-O1`:llä laskostus näkee, että
+ajon aikana `div`-käskyllä, mutta `-O1`:llä laskostus näkee, että
 `nolla` on vakio, ja laskee tuloksen käännösaikana.
 
 Yhteenlaskun toteutus etumerkittömänä ei ole kikka vaan välttämättömyys:

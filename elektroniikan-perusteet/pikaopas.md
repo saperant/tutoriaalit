@@ -11,7 +11,7 @@ subtitle: Pikaopas · kaavat, ngspice ja Python
 | teho | $P = U I = I^2 R = U^2 / R$ |
 | sarjaan / rinnan | $R_1 + R_2$ / $R_1 R_2 / (R_1 + R_2)$ |
 | jännitteenjako | $U_\text{ulos} = U R_2 / (R_1 + R_2)$ |
-| Thevenin | $U = U_\text{th} - R_\text{th} I$ |
+| Thévenin | $U = U_\text{th} - R_\text{th} I$ |
 | kondensaattori | $i = C\,du/dt$, $E = C U^2 / 2$ |
 | kela | $u = L\,di/dt$, $E = L I^2 / 2$ |
 | RC-lataus | $u = U (1 - e^{-t/RC})$; 63 % yhdessä $\tau$ |
@@ -30,7 +30,7 @@ subtitle: Pikaopas · kaavat, ngspice ja Python
 
 # ngspice
 
-| Tehtävä | Netlist tai komento |
+| Tehtävä | Netlista tai komento |
 |---------|---------------------|
 | eräajo | `ngspice -b piiri.cir` |
 | komponentit | `R1 a b 4.7k`, `C1 a 0 100n IC=0`, `L1 a b 1m` |

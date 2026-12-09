@@ -1,8 +1,8 @@
 """CMOS-portti kytkinmallina.
 
-nMOS-transistori johtaa, kun sen hila on 1, ja pMOS, kun hila on 0.
-Ylösveto (pMOS-verkko) yhdistää lähdön käyttöjännitteeseen ja alasveto
-(nMOS-verkko) maahan. Oikein suunnitellussa portissa täsmälleen toinen
+NMOS-transistori johtaa, kun sen hila on 1, ja PMOS, kun hila on 0.
+Ylösveto (PMOS-verkko) yhdistää lähdön käyttöjännitteeseen ja alasveto
+(NMOS-verkko) maahan. Oikein suunnitellussa portissa täsmälleen toinen
 verkko johtaa kaikilla syötteillä.
 """
 
@@ -34,8 +34,8 @@ def rinnan(*osat: Verkko) -> Verkko:
 @dataclass
 class Cmos:
     nimi: str
-    ylos: Verkko        # pMOS-verkko käyttöjännitteeseen
-    alas: Verkko        # nMOS-verkko maahan
+    ylos: Verkko        # PMOS-verkko käyttöjännitteeseen
+    alas: Verkko        # NMOS-verkko maahan
 
 
 # @alku nand

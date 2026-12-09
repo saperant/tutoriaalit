@@ -9,7 +9,7 @@ subtitle: Pikaopas · 12-factor · latausjärjestys · validointi · ympäristö
 |------|----------|-----------|
 | Koodi | versionhallinta + build | algoritmi, reitti |
 | Konfiguraatio | env-muuttujat, tiedosto, ConfigMap | portti, aikakatkaisu, loki |
-| Salaisuus | salaisuuksien hallinta, ei koskaan git | salasana, API-avain |
+| Salaisuus | salaisuuksien hallinta, ei koskaan Git | salasana, API-avain |
 
 # Latausjärjestys (heikoin → vahvin)
 

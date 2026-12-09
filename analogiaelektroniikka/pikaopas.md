@@ -7,8 +7,8 @@ subtitle: Pikaopas · kaavat, kytkennät ja ngspice
 
 | Suure | Kaava |
 |-------|-------|
-| kannan Thevenin | $U_{th} = U_{cc} R_2/(R_1+R_2)$ |
-| Thevenin-resistanssi | $R_{th} = R_1 \parallel R_2$ |
+| kannan Thévenin | $U_{th} = U_{cc} R_2/(R_1+R_2)$ |
+| Thévenin-resistanssi | $R_{th} = R_1 \parallel R_2$ |
 | kantavirta | $I_B = (U_{th} - U_{BE}) / (R_{th} + (\beta+1) R_e)$ |
 | transkonduktanssi | $g_m = I_C / U_T$, $U_T = 25{,}9$ mV |
 | piensignaali | $r_\pi = \beta/g_m$, $r_o = V_A / I_C$ |
@@ -78,7 +78,7 @@ subtitle: Pikaopas · kaavat, kytkennät ja ngspice
 
 # ngspice
 
-| Tehtävä | Netlist tai komento |
+| Tehtävä | Netlista tai komento |
 |---------|---------------------|
 | makromalli | `X1 inp inn out vcc vee OPAMP AOL=1e5 GBW=1Meg` |
 | käyttäytymislähde | `B1 0 n I = 1m*tanh(v(a)-v(b))` |

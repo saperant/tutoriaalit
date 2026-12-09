@@ -161,7 +161,7 @@ tilassa:
 ```{.python tiedosto="esimerkit/05-vertailija.py" osa="kynnykset"}
 ```
 
-Netlistin vertailija on aliohjelma, jonka lähtö lasketaan tulojen
+Netlistan vertailija on aliohjelma, jonka lähtö lasketaan tulojen
 erotuksesta jyrkällä tanh-funktiolla. Tuloon syötetään hidas
 kolmioaalto, ja mittaukset poimivat tulojännitteen niillä hetkillä,
 joina lähtö vaihtuu:
@@ -170,7 +170,7 @@ joina lähtö vaihtuu:
 ```
 
 Toinen koe näyttää, mitä hystereesi tekee kohinalle. Tulo nousee
-hitaasti kynnyksen ohi, ja sen päällä on ±60 mV kohinaa. Sama netlist
+hitaasti kynnyksen ohi, ja sen päällä on ±60 mV kohinaa. Sama netlista
 ajetaan kahdesti: takaisinkytkentävastuksella 1 GΩ (käytännössä ei
 hystereesiä) ja 100 kΩ.
 
@@ -213,7 +213,7 @@ piiriksi.
   sisäisessä vertailijassa se on valmiina muutaman millivoltin
   suuruisena.
 - Kun piiri värähtelee oikeasti mutta ei simulaattorissa, etsi
-  kuorma- ja hajakapasitanssi, jota netlistissä ei ole.
+  kuorma- ja hajakapasitanssi, jota netlistassa ei ole.
 
 ## Itsearviointi
 

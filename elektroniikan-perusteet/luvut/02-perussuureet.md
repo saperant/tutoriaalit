@@ -175,5 +175,5 @@ lähtöimpedanssiin nähden.
   analyysillä.
 - Osaat selittää, miksi mittari kuormittaa piiriä, ja arvioida
   mittausvirheen sisäresistanssin perusteella.
-- Osaat kirjoittaa yksinkertaisen netlistin ja lukea vastuksen virran ja
+- Osaat kirjoittaa yksinkertaisen netlistan ja lukea vastuksen virran ja
   tehon ngspicestä.

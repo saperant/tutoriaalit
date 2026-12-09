@@ -47,7 +47,7 @@ Signaalinkäsittelykoodille on neljä hyödyllistä testityyppiä.
 
 **Ominaisuustestit** ovat luvun 4 tekniikka. Satunnaiset syötteet
 tuotetaan fixturen generaattorilla, jolla on kiinteä siemen, joten
-epäonnistunut testi toistuu samanlaisena. Parametrisointi ajaa samat
+epäonnistunut testi toistuu samanlaisena. Parametrointi ajaa samat
 testit kaikille järjestelmille.
 
 ```{.python tiedosto="esimerkit/11-suotimet/test_suotimet.py" osa="fixture"}
@@ -66,7 +66,7 @@ rajoilla (luku 5).
 
 **Vaatimustestit** kirjoittavat suotimen määrittelyn auki: vahvistus
 tasajännitteellä, vaimennus loven kohdalla, vahvistus muualla ja navat
-yksikköympyrän sisällä. Parametrisointi kokeilee useita näytetaajuuksia,
+yksikköympyrän sisällä. Parametrointi kokeilee useita näytetaajuuksia,
 mikä paljastaa hertsien ja normitettujen taajuuksien sekoittumisen.
 **Rajatapaustestit** varmistavat, että virheellinen parametri hylätään.
 
@@ -74,7 +74,7 @@ mikä paljastaa hertsien ja normitettujen taajuuksien sekoittumisen.
 ```
 
 Testit ajetaan esimerkkihakemistosta komennolla `make` tai suoraan:
-`python3 -m pytest -q`. Parametrisoinnin ansiosta 19 testitapausta
+`python3 -m pytest -q`. Parametroinnin ansiosta 19 testitapausta
 syntyy alle sadasta rivistä.
 
 ## Toleranssit
@@ -148,6 +148,6 @@ noudattavat muutamaa sääntöä.
 - Osaat testata lohkoittaisen käsittelyn referenssiä vastaan usealla
   lohkopituudella.
 - Osaat kirjoittaa suotimen taajuusvaatimukset ja stabiilisuuden
-  testeiksi ja parametrisoida ne.
+  testeiksi ja parametroida ne.
 - Osaat valita absoluuttisen ja suhteellisen toleranssin ja tehdä
   tulosteista deterministisiä.

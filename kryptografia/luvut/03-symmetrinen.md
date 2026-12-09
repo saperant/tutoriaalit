@@ -126,7 +126,7 @@ tulos on sama:
 
 Tätä kutsutaan *muokattavuudeksi* (*malleability*). CBC-tila on
 samassa asemassa: salatun lohkon bitin kääntäminen kääntää saman bitin
-seuraavassa selvätekstilohkossa. Ratkaisu on autentikoitu salaus
+seuraavassa selvätekstilohkossa. Ratkaisu on todennettu salaus
 (luku 4).
 
 ### Noncen uudelleenkäyttö

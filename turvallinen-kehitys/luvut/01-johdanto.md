@@ -69,7 +69,7 @@ valmiita työkaluja, ja jokainen luku nimeää ne.
 
 Kaikki esimerkit toimivat ilman verkkoyhteyttä ja tuottavat aina saman
 tulosteen. Git-esimerkit luovat tilapäisen repositorion ja ohittavat
-käyttäjän omat git-asetukset (`GIT_CONFIG_GLOBAL=/dev/null`), jotta
+käyttäjän omat Git-asetukset (`GIT_CONFIG_GLOBAL=/dev/null`), jotta
 esimerkiksi oma allekirjoitusasetus ei muuta tulosta. Python-esimerkit
 tarkistetaan ruffilla tietoturvasääntöineen (`S`, flake8-bandit) ja
 mypyllä tiukassa tilassa, Bash-esimerkit ShellCheckillä: samat

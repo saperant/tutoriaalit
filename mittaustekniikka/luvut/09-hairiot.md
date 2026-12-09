@@ -39,7 +39,7 @@ digraph {
 hajakapasitanssia, vierekkäisillä johtimilla kymmeniä pikofaradeja
 metriä kohden. Sen kautta vaihtojännite ajaa virtaa
 signaalijohtimeen, ja virta muuttuu jännitteeksi signaalipiirin
-impedanssissa. Netlistissä verkkojohdin kytkeytyy 10 pF:n kautta
+impedanssissa. Netlistassa verkkojohdin kytkeytyy 10 pF:n kautta
 signaalijohtimeen, jonka impedanssia maahan vaihdetaan:
 
 ```{.spice tiedosto="esimerkit/09-kytkeytyminen.cir"}

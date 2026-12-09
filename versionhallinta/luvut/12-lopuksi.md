@@ -5,7 +5,7 @@
 1. **Ajattele olioina ja viitteinä.** Commit on tilannekuva, haara on
    siirtyvä nimilappu ja `HEAD` kertoo, missä olet.
 2. **Pieni looginen commit, viesti kertoo miksi.**
-3. **`git diff --staged` ennen jokaista committia.**
+3. **`git diff --staged` ennen jokaista commitia.**
 4. **Lyhytikäiset haarat ja usein päivitetty päähaara.** Konfliktit
    pysyvät pieninä.
 5. **Siisti oma historia ennen jakamista, älä koskaan jaettua.**

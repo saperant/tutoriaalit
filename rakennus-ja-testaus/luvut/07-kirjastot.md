@@ -205,7 +205,7 @@ Kopion alkuperä ja versio on kirjattava (esimerkiksi tiedostoon
 `vendor/README`), eikä kopioon tehdä paikallisia muutoksia ilman,
 että ne dokumentoidaan. Muuten päivittäminen muuttuu mahdottomaksi.
 Gitin alimoduuli (*submodule*) on vendoroinnin muunnelma, jossa
-kopion sijaan tallennetaan viittaus toisen tietovaraston committiin.
+kopion sijaan tallennetaan viittaus toisen tietovaraston commitiin.
 
 *Conan* ja *vcpkg* ovat C- ja C++-kirjastojen paketinhallintoja.
 Molemmat lukevat projektin riippuvuusluettelon (`conanfile.txt` tai
@@ -223,7 +223,7 @@ näyttää tältä:
 ```
 
 `builtin-baseline` kiinnittää kaikkien pakettien versiot tiettyyn
-vcpkg:n committiin, ja Conan tekee saman lukitustiedostolla
+vcpkg:n commitiin, ja Conan tekee saman lukitustiedostolla
 (`conan.lock`). Kiinnitys on tärkeä: ilman sitä sama projekti saa eri
 päivinä eri kirjastoversiot. Riippuvuuksien eheyden tarkistaminen ja
 toimitusketjun hyökkäykset käsitellään taidossa *Tietoturva

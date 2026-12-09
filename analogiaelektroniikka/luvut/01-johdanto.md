@@ -52,7 +52,7 @@ huippuarvosta, että nousunopeus voi peittää epävakauden ja että
 -3 dB:n rajataajuus riippuu komponenttitoleransseista enemmän kuin
 suodattimen kulmataajuus.
 
-Analogiapiirien käsilasku on aina mallin varassa. Transistori on
+Analogiapiirien käsinlasku on aina mallin varassa. Transistori on
 piensignaalimalli, operaatiovahvistin ihanteellinen tai yksinapainen, ja
 suodatin toisen kertaluvun siirtofunktio. SPICE laskee saman piirin
 tarkemmalla mallilla ilman näitä yksinkertaistuksia, joten vertailu
@@ -79,7 +79,7 @@ takaisinkytkentäkerroin.
 ```{.python tiedosto="esimerkit/01-vahvistin.py" osa="kasin"}
 ```
 
-Netlistissä operaatiovahvistin on aliohjelma `OPAMP`, joka on
+Netlistassa operaatiovahvistin on aliohjelma `OPAMP`, joka on
 kirjastossa `operaatiovahvistimet.lib`. Sen rakenne käydään läpi
 luvussa 3; tässä riittää, että aliohjelman parametrit ovat
 avoimen silmukan vahvistus `AOL` ja vahvistus-kaistanleveystulo `GBW`.
@@ -149,9 +149,9 @@ radiotaajuuspiirit ja piirilevysuunnittelu jäävät tämän tutoriaalin
 ulkopuolelle. Luku 8 esittelee hakkurin periaatteen, ja luvun 9 lähteet
 ohjaavat pidemmälle.
 
-Piirit esitetään piirikaavioina ja netlisteinä rinnakkain. Kaavion
-harmaat solmunimet ovat samat kuin netlistissä. Ohjelmien tulosteissa
-ja netlisteissä yksiköt kirjoitetaan SPICEn tapaan ASCII-merkein:
+Piirit esitetään piirikaavioina ja netlistoina rinnakkain. Kaavion
+harmaat solmunimet ovat samat kuin netlistassa. Ohjelmien tulosteissa
+ja netlistoissa yksiköt kirjoitetaan SPICEn tapaan ASCII-merkein:
 `u` on mikro (µ) ja `ohm` ohmi (Ω).
 
 Kehityskontissa (`.devcontainer/analogiaelektroniikka`) ovat valmiina

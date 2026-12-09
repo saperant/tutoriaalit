@@ -48,7 +48,7 @@ final class Main {
         muunna(kokonaisluvut, puolitus, luvut);
         System.out.println(luvut);
 
-        // Tyyppien poisto: ajonaikana lista on vain List.
+        // Tyyppien poisto: ajon aikana lista on vain List.
         System.out.println(new ArrayList<Integer>().getClass()
                 == new ArrayList<String>().getClass());
         // @loppu kaytto

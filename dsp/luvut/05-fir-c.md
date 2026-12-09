@@ -147,7 +147,7 @@ prosessorin mukaan, joten se näytetään vain virhetilanteessa.
 ```
 
 Myöhemmät luvut lisäävät taulukkoon omat rivinsä. Sama vertailu ajetaan
-pytestillä parametrisoituna: FIR-suotimen kaikki pituudet 1–255 ja
+pytestillä parametroituna: FIR-suotimen kaikki pituudet 1–255 ja
 lohkokoot 1–3000 käydään läpi, ja virheelliset parametrit on hylättävä.
 
 ```{.python tiedosto="esimerkit/vertailu/test_vertailu.py" osa="fixture"}

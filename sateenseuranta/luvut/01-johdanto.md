@@ -105,7 +105,7 @@ toistettavaa. Siksi esimerkit noudattavat muutamaa sääntöä:
   laskentajärjestystä ei ole määrätty: `f(g(), g())` voi kutsua
   ensin kumpaa tahansa, ja GCC ja Clang todella tekevät sen eri
   järjestyksessä. Tämä virhe löytyi tämän tutoriaalin testeistä kahdesti.
-- **Matematiikkafunktiot ajonaikana.** Kumpikin kääntäjä kutsuu
+- **Matematiikkafunktiot ajon aikana.** Kumpikin kääntäjä kutsuu
   samaa C-kirjastoa (`sin`, `cos`, `pow`), joten tulokset ovat samat.
   Kääntäjä voi kuitenkin laskea vakioargumentit itse käännösaikana
   eri tarkkuudella, joten tulostettavat vakiot lasketaan

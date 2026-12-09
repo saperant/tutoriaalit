@@ -19,7 +19,7 @@ Neovimin sama asia on `~/.config/nvim/init.lua`.
 
 ## Käytännössä
 
-- Formatointi tallennuksessa (`formatOnSave`) ja shellcheck editorissa:
+- Muotoilu tallennuksessa (`formatOnSave`) ja shellcheck editorissa:
   virheet näkyvät heti, ei vasta CI:ssä.
 - Projektikohtaiset asetukset (`.vscode/settings.json` projektin
   juureen) voittavat käyttäjäkohtaiset.

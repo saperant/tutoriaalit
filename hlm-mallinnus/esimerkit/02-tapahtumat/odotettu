@@ -1,7 +1,7 @@
 10 ns: ilmoitetaan
-10 ns: heti, delta-syklejä ilmoituksesta 0
-10 ns: delta, delta-syklejä ilmoituksesta 1
-15 ns: ajastettu, delta-syklejä ilmoituksesta 2
+10 ns: heti, deltasyklejä ilmoituksesta 0
+10 ns: delta, deltasyklejä ilmoituksesta 1
+15 ns: ajastettu, deltasyklejä ilmoituksesta 2
 20 ns: työ valmis
 55 ns: työ valmis
 105 ns: aikaraja ylittyi

@@ -91,7 +91,7 @@ jokaiselle kentälle siirto ja maski:
 ```
 
 RTL-generaattori `sv_lohko` tuottaa rekisterilohkon, jossa on
-kirjoituslogiikka nollauksineen ja lukumultipleksori. Generaattori on
+kirjoituslogiikka nollauksineen ja lukumultiplekseri. Generaattori on
 pidempi, mutta rakenne on sama: kuvauksen jokaisesta kentästä tulee
 portti ja rivi kirjoitus- ja lukulogiikkaan. Tuotos:
 

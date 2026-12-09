@@ -54,7 +54,7 @@ resistanssi:
 | kela | $j\omega L$ | oikosulku | avoin piiri |
 
 Kun impedanssit on määritelty, kaikki luvun 3 menetelmät toimivat
-sellaisenaan: jännitteenjako, solmujännitemenetelmä ja Thevenin.
+sellaisenaan: jännitteenjako, solmujännitemenetelmä ja Thévenin.
 Laskut vain tehdään kompleksiluvuilla, ja Pythonissa ne ovat
 sisäänrakennettuja (`1j`, `abs`, `cmath.phase`). Taito
 *Kompleksiluvut ja Fourier-analyysi* käsittelee osoittimet ja
@@ -68,7 +68,7 @@ jännite pääsee läpi; suurilla taajuuksilla se oikosulkee lähdön.
 
 ![Luvun kolme piiriä vasemmalta oikealle: RC-alipäästö, moottorin
 käämiä kuvaava RL-kuorma ja sarja-RLC-piiri. Solmunimet ovat samat kuin
-netlisteissä.](kuvat/ac-piirit.png){width=100%}
+netlistoissa.](kuvat/ac-piirit.png){width=100%}
 
 Siirtofunktio on jakosuhde:
 

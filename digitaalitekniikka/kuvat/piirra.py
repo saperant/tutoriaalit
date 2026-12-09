@@ -220,7 +220,7 @@ def transistori(ax: Axes, x: float, y: float, tyyppi: str,
            vari=vari)
     ax.plot([x, x], [y - 0.2, y + 0.2], color=vari, lw=1.6, zorder=2)
     hilapaa = x
-    if tyyppi == "p":                        # pMOS: pallo hilalla
+    if tyyppi == "p":                        # PMOS: pallo hilalla
         ax.add_patch(Circle((x - 0.07, y), 0.07, facecolor="white",
                             edgecolor=vari, lw=1.0, zorder=3))
         hilapaa = x - 0.14
@@ -254,7 +254,7 @@ def cmos(polku: Path) -> None:
     ax.text(0.6, -0.45, "invertteri", ha="center", fontweight="bold",
             fontsize=8.5)
 
-    # NAND: pMOS rinnan ylhäällä, nMOS sarjassa alhaalla.
+    # NAND: PMOS rinnan ylhäällä, NMOS sarjassa alhaalla.
     x0 = 5.0
     kisko(ax, x0 - 0.5, x0 + 3.1, 4.4, "VDD")
     kisko(ax, x0 - 0.5, x0 + 3.1, 0.0, "GND")
@@ -276,9 +276,9 @@ def cmos(polku: Path) -> None:
             va="center")
     ax.text(x0 + 1.1, -0.45, "NAND", ha="center", fontweight="bold",
             fontsize=8.5)
-    ax.text(x0 + 2.75, 3.5, "ylösveto:\npMOS rinnan", ha="left",
+    ax.text(x0 + 2.75, 3.5, "ylösveto:\nPMOS rinnan", ha="left",
             va="center", fontsize=7.5, color=TOINEN)
-    ax.text(x0 + 0.75, 1.3, "alasveto:\nnMOS sarjassa", ha="left",
+    ax.text(x0 + 0.75, 1.3, "alasveto:\nNMOS sarjassa", ha="left",
             va="center", fontsize=7.5, color=KOROSTUS)
     fig.savefig(polku / "cmos.png", metadata=METATIEDOT)
 

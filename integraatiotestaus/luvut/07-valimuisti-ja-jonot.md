@@ -17,7 +17,7 @@ vanhenemisajan (TTL) kanssa.
 
 Yksikkötestissä Redisin voisi korvata sanakirjalla, mutta silloin
 testaamatta jäisi juuri se, mikä välimuistissa menee rikki: avainten
-muoto, vanhenemisaika, serialisointi ja tavut vastaan merkkijonot.
+muoto, vanhenemisaika, sarjallistus ja tavut vastaan merkkijonot.
 Integraatiotesti käyttää oikeaa Redisiä ja lähteenä vakoilijaa, joka
 laskee haut:
 
@@ -100,7 +100,7 @@ testin omassa säikeessä, joten odottamista ei tarvita.
 
 ## Käytännössä
 
-- Testaa välimuistista avainten muoto, vanhenemisaika ja serialisointi
+- Testaa välimuistista avainten muoto, vanhenemisaika ja sarjallistus
   oikeaa palvelinta vasten. Logiikan (milloin välimuistiin mennään)
   voi testata väärennöksellä.
 - Tyhjennä välimuisti tai jono jokaisen testin alussa, jotta testit eivät

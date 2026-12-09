@@ -39,7 +39,7 @@ koska tiedosto on silloin jo suljettu.
 ## Arvoluokat
 
 `value class` käärii yhden arvon omaksi tyypikseen. Kääntäjä käyttää
-ajonaikana suoraan käärittyä arvoa, joten tyyppiturvallisuus ei maksa
+ajon aikana suoraan käärittyä arvoa, joten tyyppiturvallisuus ei maksa
 oliota. JVM:ssä annotaatio `@JvmInline` on pakollinen.
 
 ```{.kotlin tiedosto="esimerkit/06-arvoluokka.kt"}
@@ -49,7 +49,7 @@ oliota. JVM:ssä annotaatio `@JvmInline` on pakollinen.
 ```
 
 - `TuoteId` ja `Sentit` estävät sekoittamasta tunnisteita ja summia,
-  vaikka molemmat olisivat ajonaikana `String` ja `long`.
+  vaikka molemmat olisivat ajon aikana `String` ja `long`.
 - Arvoluokka laatikoidaan, kun sitä käytetään nullable-, geneerisenä tai
   rajapintatyyppinä. Tällöin se maksaa kuten tavallinen olio.
 - Funktioiden nimet sekoitetaan (*name mangling*), jotta
@@ -61,7 +61,7 @@ oliota. JVM:ssä annotaatio `@JvmInline` on pakollinen.
 `inline`-funktion runko ja sen lambdaparametrit kopioidaan
 kutsukohtaan. Lambdasta ei synny oliota eikä virtuaalikutsua, `return`
 lambdassa palaa ympäröivästä funktiosta, ja tyyppiparametri voi olla
-`reified`, jolloin se on tiedossa ajonaikana.
+`reified`, jolloin se on tiedossa ajon aikana.
 
 ```{.kotlin tiedosto="esimerkit/06-inline.kt"}
 ```
@@ -70,18 +70,18 @@ lambdassa palaa ympäröivästä funktiosta, ja tyyppiparametri voi olla
 ```
 
 JVM:n geneerisyys perustuu tyyppien poistoon (*type erasure*): `List<String>`
-ja `List<Int>` ovat ajonaikana samaa luokkaa, eikä `x is T` ole
+ja `List<Int>` ovat ajon aikana samaa luokkaa, eikä `x is T` ole
 mahdollinen tavallisessa funktiossa. `reified` kiertää rajoituksen,
 koska jokainen kutsukohta saa oman kopion konkreettisella tyypillä.
 Parametreja voi rajata: `noinline` estää yksittäisen lambdan
-inlinauksen ja `crossinline` kieltää ei-paikallisen `return`-lauseen.
+inlinoinnin ja `crossinline` kieltää ei-paikallisen `return`-lauseen.
 
 ## Mitä abstraktiot maksavat
 
 | Rakenne | Tavukoodi | Hinta |
 |---------|-----------|-------|
 | ylätason funktio, laajennus | staattinen metodi | ei mitään |
-| `val`/`var`-ominaisuus | yksityinen kenttä + getteri/setteri | JIT inlinaa |
+| `val`/`var`-ominaisuus | yksityinen kenttä + getteri/setteri | JIT inlinoi |
 | `data class` | luokka ja generoidut metodit | kuten Javan record |
 | `object`, `companion object` | singleton, laiska alustus luokan latauksessa | ei mitään |
 | lambda `inline`-funktiolle | kopioitu koodi | ei mitään, koodi kasvaa |
@@ -121,5 +121,5 @@ inlinauksen ja `crossinline` kieltää ei-paikallisen `return`-lauseen.
 - Osaat kirjoittaa arvoluokan ja kertoa, milloin se laatikoidaan.
 - Osaat kirjoittaa `inline`-funktion ja `reified`-tyyppiparametrin ja
   selittää tyyppien poiston rajoitukset.
-- Osaat arvioida, mitkä Kotlinin abstraktiot maksavat ajonaikana ja
+- Osaat arvioida, mitkä Kotlinin abstraktiot maksavat ajon aikana ja
   mitkä eivät.

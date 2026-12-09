@@ -51,7 +51,7 @@ tutkia virhetilanteita, joita oikeassa laitteessa on vaikea tuottaa.
 |-----|---------------------------|--------------------------------|-----------------------------|
 | 2 | Ensimmäinen malli | moduuli, portit, signaalit, kello | `01-laskuri` |
 | 3 | Prosessit ja tapahtumat | `SC_METHOD`, `SC_THREAD`, ilmoitukset | `02-tapahtumat` |
-| 4 | Simulaatioydin | delta-syklit, aika, tavalliset virheet | `03-delta`, `04-aika`, `05-virheet` |
+| 4 | Simulaatioydin | deltasyklit, aika, tavalliset virheet | `03-delta`, `04-aika`, `05-virheet` |
 | 5 | Kanavat ja rajapinnat | oma FIFO-kanava | `06-jono` |
 | 6 | Bittitarkat tyypit | `sc_int`, `sc_lv`, `sc_fixed`, FIR | `07-tyypit`, `08-fir` |
 | 7 | TLM-2.0:n perusteet | generic payload, `b_transport` | `09-tlm-muisti` |
@@ -86,7 +86,7 @@ esitys ja kiinteän pilkun aritmetiikka* luvun 6 bittitarkoille
 laskuille; sen termit (Q-muodot, vartijabitit, saturaatio) ovat tässä
 samat. RTL-suunnittelun (*RTL-suunnittelu SystemVerilogilla*,
 *RTL-suunnittelu VHDL:llä*) tuntemus auttaa luvuissa 4 ja 12:
-SystemC:n delta-syklit ovat samat kuin VHDL:n ja Verilogin.
+SystemC:n deltasyklit ovat samat kuin VHDL:n ja Verilogin.
 
 Tutoriaali ei käsittele SystemC:n syntetisoitavaa osajoukkoa (taito
 *Korkean tason synteesi*), analogia- ja sekasignaalilaajennusta

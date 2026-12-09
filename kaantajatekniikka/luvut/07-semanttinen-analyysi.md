@@ -116,7 +116,7 @@ voi pudota funktion lopusta.
 ```{.cpp tiedosto="esimerkit/kide/tarkistin.cpp" osa="palauttaa"}
 ```
 
-Rajoitus on väistämätön: ehdon arvo ajonaikana on yleisessä
+Rajoitus on väistämätön: ehdon arvo ajon aikana on yleisessä
 tapauksessa ratkeamaton (pysähtymisongelma). Kielet valitsevat eri
 kompromisseja. Java vaatii samanlaisen tarkistuksen kuin Kide ja
 käsittelee vakioehdon `while (true)` erikoistapauksena. C ja C++

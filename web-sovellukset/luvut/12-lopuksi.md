@@ -22,7 +22,7 @@
    `dangerouslySetInnerHTML`-propsia epäluotettavalla datalla; tiukka
    CSP; istunto `HttpOnly`-evästeessä.
 9. **Testaa niin kuin käyttäjä.** Roolit ja nimet, `user-event`,
-   mokattu verkko, ei odotusaikoja.
+   mockattu verkko, ei odotusaikoja.
 10. **Mittaa ennen optimointia.** Vähemmän koodia, rinnakkaiset haut,
     tilan sijainti ennen `memo`a.
 
@@ -80,7 +80,7 @@ selaimen.
 - **Testing Library** (<https://testing-library.com>): ohjaavat
   periaatteet ja kyselyjen suositusjärjestys. MIT-lisenssi.
 - **Playwright** (<https://playwright.dev>): lokaattorit, automaattinen
-  odotus ja verkon mokkaus. Apache 2.0 -lisenssi.
+  odotus ja verkon mockaus. Apache 2.0 -lisenssi.
 - **OWASP Cheat Sheet Series** (<https://cheatsheetseries.owasp.org>):
   *Cross Site Scripting Prevention*, *Content Security Policy*,
   *Cross-Site Request Forgery Prevention* ja *HTML5 Security*.

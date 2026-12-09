@@ -77,7 +77,7 @@ siihen riittää omistajuus.
 Tarkistus tehdään vain avattaessa. Sen jälkeen kuvaaja on *valtakirja*:
 `read` ja `write` eivät katso oikeuksia uudelleen, vaikka tiedoston
 bitit muuttuisivat tai kuvaaja siirtyisi toiselle prosessille
-`fork`-kutsussa tai UNIX-soketin kautta (luku 12). Tähän perustuu
+`fork`-kutsussa tai Unix-soketin kautta (luku 12). Tähän perustuu
 tavallinen rakenne, jossa etuoikeutettu prosessi avaa resurssin ja
 antaa rajoitetulle prosessille pelkän kuvaajan.
 

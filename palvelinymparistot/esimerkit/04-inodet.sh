@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Tiedostojärjestelmä voi täyttyä kahdella tavalla: lohkot tai inodet
-# loppuvat. ext4 päättää inodien määrän luontihetkellä. Esimerkki luo
+# loppuvat. ext4 päättää inodejen määrän luontihetkellä. Esimerkki luo
 # levykuvan tiedostoon ja kirjoittaa siihen debugfs-työkalulla, joten
 # liittämistä (mount) eikä pääkäyttäjän oikeuksia tarvita.
 set -euo pipefail

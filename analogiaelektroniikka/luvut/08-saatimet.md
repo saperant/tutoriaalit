@@ -38,7 +38,7 @@ säätimen luonteen:
 ![Sama 3,3 V:n säädin kahdella päästötransistorilla. Vasemmalla
 P-kanavainen transistori, jonka lähde on syötössä (LDO). Mukana ovat
 myös lähtökondensaattori sarjaresistansseineen ja kuorma, joita
-käytetään luvun myöhemmissä netlisteissä. Oikealla N-kanavainen
+käytetään luvun myöhemmissä netlistoissa. Oikealla N-kanavainen
 transistori seuraajana.](kuvat/saadin-kaavio.png){width=100%}
 
 Seuraajassa transistorin lähde on säätimen lähdössä, joten hilan on
@@ -207,7 +207,7 @@ nimellisarvosta.
 Säätimen toinen tehtävä on eristää kuorma syötön häiriöistä. Sitä
 mittaa *PSRR* (power supply rejection ratio): syötön vaihtojännitteen
 suhde lähdössä näkyvään osaan desibeleinä. Lisäksi säädin tuottaa omaa
-kohinaa, josta suurin osa on peräisin referenssistä. Netlistissä
+kohinaa, josta suurin osa on peräisin referenssistä. Netlistassa
 referenssin kohinaa mallintaa vastus, jonka terminen kohina
 (luku 7) on tavallisen bandgap-referenssin suuruusluokkaa:
 
@@ -266,7 +266,7 @@ Kela vastustaa virran muutosta. Kytkimen johtaessa sen yli on jännite
 $U_{in} - U_{ulos}$ ja virta kasvaa; kytkimen avauduttua jännite on
 $-U_{ulos}$ ja virta pienenee. Tasapainossa kasvu ja lasku ovat yhtä
 suuret, mistä seuraa, että lähtö on *pulssisuhteen* $D$ osuus syötöstä:
-$U_{ulos} = D\,U_{in}$. Netlistissä pulssisuhde on kiinteä 0,275, ja
+$U_{ulos} = D\,U_{in}$. Netlistassa pulssisuhde on kiinteä 0,275, ja
 parametreilla valitaan kuorma ja osien häviöt:
 
 ```{.spice tiedosto="esimerkit/08-buck.cir"}

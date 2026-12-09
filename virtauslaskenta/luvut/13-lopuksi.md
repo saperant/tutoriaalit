@@ -14,7 +14,7 @@ valmiissa ohjelmissa, kertoo, mitä rajattiin pois, ja ohjaa eteenpäin.
 2. **Dimensiottomat luvut.** Reynoldsin luku kertoo, onko virtaus
    laminaari vai turbulentti ja kuinka ohuita rajakerrokset ovat.
    Machin luku kertoo, saako virtauksen olettaa
-   kokoonpuristumattomaksi. Käsilasku antaa suuruusluokan, johon
+   kokoonpuristumattomaksi. Käsinlasku antaa suuruusluokan, johon
    tulosta verrataan.
 3. **Alue ja reunaehdot.** Reunat niin kauas, etteivät ne vaikuta, ja
    reunaehdoksi se, mikä todella tiedetään. Symmetria käyttöön vain,

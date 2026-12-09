@@ -4,7 +4,7 @@
 
 - Henkilökohtaiset asetukset (dotfiles) ovat koodia: versioi, commitoi,
   asenna yhdellä komennolla.
-- Editori + LSP + formatointi tallennuksessa; asetukset repoon.
+- Editori + LSP + muotoilu tallennuksessa; asetukset repoon.
 - tmux pitää istunnot hengissä; ssh-agent pitää avaimet muistissa.
 - Oma toolbox/distrobox -kontti pitää arjen työkalut erillään ja
   uudelleenrakennettavina.

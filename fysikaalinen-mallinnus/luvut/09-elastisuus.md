@@ -199,7 +199,7 @@ oikeissa rakenteissa.
 
 - **Älä käytä lineaarista kolmiota taivutukseen.** Toisen asteen
   elementit ovat rakenteiden laskennan oletus. Jos tulos on
-  huomattavasti käsilaskua jäykempi, epäile lukkiutumista.
+  huomattavasti käsinlaskua jäykempi, epäile lukkiutumista.
 - **Laske ensin käsin.** Palkkiteoria, vetosauva ja painesäiliön
   kaavat antavat suuruusluokan minuuteissa. Elementtimalli, joka on
   eri mieltä kertoimella kaksi, on todennäköisemmin väärässä kuin

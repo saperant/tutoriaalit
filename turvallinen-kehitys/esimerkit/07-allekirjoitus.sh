@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Git-committien allekirjoitus SSH-avaimella ja tarkistus luotettujen
+# Git-commitien allekirjoitus SSH-avaimella ja tarkistus luotettujen
 # allekirjoittajien listalla. Ajetaan tilapäisessä repositoriossa.
 set -euo pipefail
 # Käyttäjän omat git-asetukset (esim. commit.gpgsign) eivät vaikuta.

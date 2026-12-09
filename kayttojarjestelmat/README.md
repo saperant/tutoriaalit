@@ -43,7 +43,7 @@ Takaisinmallinnus.
 11. Laitteet ja ajurit – merkki- ja lohkolaitteet, ioctl,
     pseudopääte, levyn vuorontaminen
 12. Prosessien välinen kommunikaatio – putket, jaettu muisti,
-    viestijonot, UNIX-soketit, kuvaajien siirto ja poll
+    viestijonot, Unix-soketit, kuvaajien siirto ja poll
 13. Signaalit – toimitus, estäminen, jonoutuminen,
     signaaliturvallisuus, EINTR ja signalfd
 14. Synkronointi – futex, mutex ja ehtomuuttuja, semafori,

@@ -61,7 +61,7 @@ on vain kahta vastusarvoa, mikä tekee sovituksesta helpon.
 
 ![Nelibittinen R-2R-tikapuu. Jokainen bittitulo on joko
 referenssijännitteessä (1) tai maassa (0). Solmut `n0`–`n3` vastaavat
-netlistin solmuja.](kuvat/r2r.png){width=80%}
+netlistan solmuja.](kuvat/r2r.png){width=80%}
 
 Esimerkki simuloi kaikki 16 koodia yhdellä ajolla:
 

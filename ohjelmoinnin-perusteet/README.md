@@ -30,7 +30,7 @@ ja pikaopas
    koostaminen
 9. Moduulit ja standardikirjasto – oma moduuli, `__main__`,
    `sys.argv`, `datetime`, virtuaaliympäristö
-10. Testaus – pytest, parametrisointi, testitapausten valinta, testit
+10. Testaus – pytest, parametrointi, testitapausten valinta, testit
     ensin
 11. Ohjelman suunnittelu – esimerkit, pilkkominen, datan mallinnus;
     budjettiohjelma alusta loppuun

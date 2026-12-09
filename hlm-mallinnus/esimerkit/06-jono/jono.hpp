@@ -22,7 +22,7 @@ struct JonoLuku : virtual sc_core::sc_interface {
 // @alku kanava
 // Jono noudattaa signaalin tapaa: kirjoitettu alkio näkyy lukijalle ja
 // vapautunut paikka kirjoittajalle vasta päivitysvaiheen jälkeen. Siksi
-// tulos ei riipu siitä, kumpi prosessi ajetaan delta-syklissä ensin.
+// tulos ei riipu siitä, kumpi prosessi ajetaan deltasyklissä ensin.
 template <typename T>
 class Jono : public sc_core::sc_prim_channel,
              public JonoKirjoitus<T>,
@@ -70,8 +70,8 @@ private:
 
     std::size_t koko_;
     std::deque<T> puskuri_;
-    std::size_t uudet_ = 0;      // kirjoitettu tässä delta-syklissä
-    std::size_t poistetut_ = 0;  // luettu tässä delta-syklissä
+    std::size_t uudet_ = 0;      // kirjoitettu tässä deltasyklissä
+    std::size_t poistetut_ = 0;  // luettu tässä deltasyklissä
     sc_core::sc_event kirjoitettu_, luettu_;
 };
 // @loppu kanava

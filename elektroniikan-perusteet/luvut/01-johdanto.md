@@ -11,7 +11,7 @@ niihin perusasioihin, joita näihin kysymyksiin tarvitaan:
 - jännite, virta, resistanssi ja teho sekä komponenttien arvot ja
   toleranssit
 - piirianalyysi: Kirchhoffin lait, solmujännitemenetelmä,
-  Theveninin vastine ja superpositio
+  Théveninin vastine ja superpositio
 - kondensaattori ja kela: aikavakio, varaus ja purkautuminen,
   RC-viiveet digitaalisissa signaaleissa
 - vaihtovirta: tehollisarvo, impedanssi kompleksilukuna, taajuusvaste
@@ -52,7 +52,7 @@ Pythonilla lasku on kolme riviä:
 ```{.python tiedosto="esimerkit/01-jakaja.py" osa="kasin"}
 ```
 
-Sama piiri ngspicelle kuvataan *netlistinä*. Jokainen rivi on yksi
+Sama piiri ngspicelle kuvataan *netlistana*. Jokainen rivi on yksi
 komponentti: nimi (ensimmäinen kirjain kertoo lajin: V on
 jännitelähde, R vastus), kytkentäsolmut ja arvo. Solmu `0` on maa,
 josta kaikki jännitteet mitataan. Tähdellä alkavat rivit ovat
@@ -81,7 +81,7 @@ hämmennyksen lähde; luvussa 8 palataan siihen.
 ## Apumoduuli spice.py
 
 Kaikki esimerkit käyttävät samaa pientä moduulia. Sen ydin on funktio
-`simuloi`, joka kirjoittaa netlistin väliaikaiseen hakemistoon, ajaa
+`simuloi`, joka kirjoittaa netlistan väliaikaiseen hakemistoon, ajaa
 `ngspice -b` (batch eli eräajo ilman käyttöliittymää) ja kerää
 tulokset:
 
@@ -98,7 +98,7 @@ vertailut ja raportit, jotka voi ajaa uudelleen aina, kun piiri muuttuu.
 
 Arvot muotoillaan kolmella merkitsevällä numerolla ja SI-etuliitteellä
 (`k` = 10^3^, `m` = 10^-3^, `u` = mikro, 10^-6^, `n` = 10^-9^, `p` =
-10^-12^). Samat etuliitteet kelpaavat netlistissä: `4.7k`, `100n`,
+10^-12^). Samat etuliitteet kelpaavat netlistassa: `4.7k`, `100n`,
 `1Meg`. SPICE ei erota isoja ja pieniä kirjaimia, joten `M` tarkoittaa
 milliä; megaohmi kirjoitetaan `Meg`. Tämä on yksi tavallisimmista
 SPICE-virheistä.
@@ -136,9 +136,9 @@ Esimerkit ajetaan esimerkkihakemistossa komennolla `python3
 01-jakaja.py`; kaikki tarkistukset ajaa paketin juuressa `make testaa`.
 
 Piirit esitetään kahdella tavalla rinnakkain: piirikaaviona ja
-netlistinä. Kaavion harmaat solmunimet ovat samat kuin netlistissä,
-joten netlistin lukemista oppii vertaamalla niitä. Ohjelmien tulosteissa
-ja netlisteissä yksiköt kirjoitetaan SPICEn tapaan ASCII-merkein:
+netlistana. Kaavion harmaat solmunimet ovat samat kuin netlistassa,
+joten netlistan lukemista oppii vertaamalla niitä. Ohjelmien tulosteissa
+ja netlistoissa yksiköt kirjoitetaan SPICEn tapaan ASCII-merkein:
 `u` on mikro (µ) ja `ohm` ohmi (Ω).
 
 ## Turvallisuudesta

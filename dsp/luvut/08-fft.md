@@ -52,9 +52,9 @@ kertoimet olisivat selvästi väärin.
 ## Testaus
 
 FFT:llä on ominaisuuksia, jotka voi tarkistaa ilman referenssiä: sinin
-on osuttava oikeaan taajuusbiniin, energian on säilyttävä (Parsevalin
+on osuttava oikeaan taajuusbinniin, energian on säilyttävä (Parsevalin
 lause), ja käänteismuunnoksen on palautettava syöte. Lisäksi tulosta
-verrataan suoraan $O(N^2)$-DFT:hen muutamassa binissä.
+verrataan suoraan $O(N^2)$-DFT:hen muutamassa binnissä.
 
 ```{.c tiedosto="esimerkit/08-fft/main.c" osa="testit"}
 ```
@@ -120,7 +120,7 @@ ensimmäinen lasketaan suoraan tai lyhyellä FFT:llä ja loput pitkillä
 
 ## Yksi taajuus: Goertzel
 
-Kun spektristä tarvitaan vain muutama bin, koko FFT on tuhlausta.
+Kun spektristä tarvitaan vain muutama binni, koko FFT on tuhlausta.
 **Goertzelin algoritmi** laskee yhden DFT-arvon toisen asteen
 resonaattorilla, jonka napa on yksikköympyrällä kohdassa
 $e^{2\pi i k/N}$. Kertolaskuja on yksi reaalinen näytettä kohti, eikä
@@ -139,20 +139,20 @@ ja yksi kolmesta saraketaajuudesta. Seitsemän Goertzel-suodinta riittää.
 ```{.tuloste tiedosto="esimerkit/08-goertzel.odotettu"}
 ```
 
-Seitsemän binin laskeminen Goertzelilla maksaa $7N \approx 1\,400$
+Seitsemän binnin laskeminen Goertzelilla maksaa $7N \approx 1\,400$
 reaalista kertolaskua. 256 pisteen FFT maksaa noin
 $(N/2)\log_2 N = 1\,024$ kompleksista eli noin 4 000 reaalista
-kertolaskua. Goertzel voittaa, kun binejä on vähemmän kuin noin
+kertolaskua. Goertzel voittaa, kun binnejä on vähemmän kuin noin
 $2\log_2 N$. Lisäksi sen taajuuden ei tarvitse osua kahden potenssin
 hilaan, ja $N = 205$ on valittu niin, että DTMF-taajuudet osuvat
-lähelle binejä.
+lähelle binnejä.
 
 ## Käytännössä
 
 - **Käytä valmista FFT-kirjastoa** tuotannossa. Oma toteutus on
   opetuksellinen ja hyvä testikohde, mutta valmiit ovat nopeampia ja
   osaavat kaikki pituudet.
-- **Testaa FFT ominaisuuksilla**: sini oikeaan biniin, Parseval,
+- **Testaa FFT ominaisuuksilla**: sini oikeaan binniin, Parseval,
   käänteismuunnoksen paluu ja vertailu suoraan DFT:hen.
 - **Laske kiertokertoimet suoraan**, älä rekursiolla, kun muunnos on
   pitkä.

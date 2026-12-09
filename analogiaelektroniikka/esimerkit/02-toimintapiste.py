@@ -1,11 +1,11 @@
-"""Bipolaaritransistorin toimintapiste: Theveninin vastine kannalle."""
+"""Bipolaaritransistorin toimintapiste: Théveninin vastine kannalle."""
 
 from spice import lopeta, simuloi, vertaa
 
 # @alku kasin
 U_cc, R1, R2, R_c, R_e = 12.0, 47e3, 10e3, 4.7e3, 1e3
 beta, U_be = 100, 0.67               # beta tällä virralla, ks. teksti
-U_th = U_cc * R2 / (R1 + R2)          # kannan jakajan Thevenin-jännite
+U_th = U_cc * R2 / (R1 + R2)          # kannan jakajan Thévenin-jännite
 R_th = R1 * R2 / (R1 + R2)            # ja -resistanssi
 I_b = (U_th - U_be) / (R_th + (beta + 1) * R_e)
 I_c = beta * I_b

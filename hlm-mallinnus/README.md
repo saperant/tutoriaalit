@@ -16,7 +16,7 @@ pikaopas
 2. Ensimmäinen malli – moduuli, portit, signaalit, kello, elaborointi
 3. Prosessit ja tapahtumat – `SC_METHOD`, `SC_THREAD`, ilmoitukset,
    aikaraja, dynaaminen herkkyys
-4. Simulaatioydin, delta-syklit ja aika – päivityssemantiikka,
+4. Simulaatioydin, deltasyklit ja aika – päivityssemantiikka,
    aikatarkkuus, tavalliset virheet
 5. Kanavat ja rajapinnat – oma FIFO-kanava, vastapaine, portit ja
    exportit

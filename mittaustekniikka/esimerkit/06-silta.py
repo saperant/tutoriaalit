@@ -4,7 +4,7 @@ from spice import lopeta, simuloi, vertaa
 
 VEX = 5.0
 R = 350.0
-LISAT = (0.0, 0.07, 0.35, 0.7, 3.5, 35.0)      # ohm, kuten netlistissä
+LISAT = (0.0, 0.07, 0.35, 0.7, 3.5, 35.0)      # ohm, kuten netlistassa
 
 
 # @alku kaavat

@@ -159,7 +159,7 @@ reunalla sen määräävät kondensaattorit, koska ne ovat reunan
 taajuuksilla vastuksia pienempiä impedansseja. Jotta jakosuhde olisi
 sama kaikilla taajuuksilla, aikavakioiden pitää olla yhtä suuret:
 $R_1 C_1 = R_2 C_2$. Mittapään säätöruuvilla viritetään $C_1$ tähän
-arvoon. Netlisti kokeilee kolmea arvoa 1 kHz:n kanttiaallolla:
+arvoon. Netlista kokeilee kolmea arvoa 1 kHz:n kanttiaallolla:
 
 ```{.spice tiedosto="esimerkit/11-mittapaa.cir"}
 ```

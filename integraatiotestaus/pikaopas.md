@@ -1,6 +1,6 @@
 ---
 title: Integraatiotestaus ja Testcontainers
-subtitle: Pikaopas · kontit · fixturet · eristys · kaksoiset · viat · CI
+subtitle: Pikaopas · kontit · fixturet · eristys · kaksoset · viat · CI
 ---
 
 # Testcontainers
@@ -48,7 +48,7 @@ subtitle: Pikaopas · kontit · fixturet · eristys · kaksoiset · viat · CI
 
 Skeema samoilla migraatioilla kuin tuotannossa.
 
-# Kaksoiset
+# Kaksoset
 
 | Nimi | Tekee |
 |------|-------|

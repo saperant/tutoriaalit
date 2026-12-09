@@ -30,7 +30,7 @@
 |-------|-----------------------------|------|
 | tilan nostaminen | uudelleenkäytettävä ja testattava komponentti | 3 |
 | yksisuuntainen datavirta (UDF) | tila muuttuu vain yhdessä paikassa | 3, 5 |
-| UI-tila data-luokkana | ristiriidattomat välitilat | 5 |
+| UI-tila dataluokkana | ristiriidattomat välitilat | 5 |
 | tapahtuma tilana | viesti ei katoa eikä toistu | 5 |
 | repository | tietolähteet piilossa käyttöliittymältä | 5, 8 |
 | yksi totuuden lähde | kopiot eivät vanhene | 5, 7 |
@@ -45,7 +45,7 @@
 | Asia | Hinta | Keino |
 |------|-------|-------|
 | uudelleenkoostaminen | rungon suoritus joka kerta | tila luetaan alhaalla, `remember`, vakaat tyypit |
-| epävakaa parametri | lapsi koostetaan aina | muuttumaton data-luokka, muistettu olio |
+| epävakaa parametri | lapsi koostetaan aina | muuttumaton dataluokka, muistettu olio |
 | I/O pääsäikeessä | nykiminen, ANR | suspend-funktiot, Room, DataStore |
 | tietokannan avaus | kymmeniä ms | yksi instanssi säiliössä |
 | radion herätys | akku | harvat, isot synkronoinnit WorkManagerilla |

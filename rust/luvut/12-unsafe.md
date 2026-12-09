@@ -48,7 +48,7 @@ voi taata sen tarkistamalla jakokohdan:
 ```
 
 Jokaisen `unsafe`-lohkon edellä on `SAFETY:`-kommentti, joka perustelee,
-miksi ehdot täyttyvät. Clippyn `undocumented_unsafe_blocks`-lintti
+miksi ehdot täyttyvät. Clippyn `undocumented_unsafe_blocks`-lint
 vaatii sen. Kommentti on tarkastajalle tärkein rivi: koko ohjelman
 muistiturvallisuus riippuu siitä, että perustelut pitävät.
 

@@ -10,7 +10,7 @@ rng = np.random.default_rng(10)
 # @alku arvio
 def taajuus(z: np.ndarray) -> float:
     """Huipun taajuus: FFT nelinkertaisella nollatayttolla ja paraabeli-
-    sovitus kolmeen binniin (tarkkuus murto-osa binnista)."""
+    sovitus kolmeen binniin (tarkkuus murto-osa binnistä)."""
     m = 4 * len(z)
     S = np.abs(np.fft.fft(z * np.hanning(len(z)), m))
     i = int(np.argmax(S))

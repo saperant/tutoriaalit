@@ -103,7 +103,7 @@ läpi virta kulkee kummallakin kerralla samaan suuntaan, joten molemmat
 puolijaksot saadaan käyttöön ja lähtö on aina samanmerkkinen.
 
 ![Diodisillan virran reitti (vihreä) kummallakin puolijaksolla. Harmaat
-diodit ovat estosuunnassa. Suodatuskondensaattori, joka on netlistissä
+diodit ovat estosuunnassa. Suodatuskondensaattori, joka on netlistassa
 kuorman rinnalla, on jätetty kuvasta pois.](kuvat/diodisilta.png){width=100%}
 
 Suodatuskondensaattori latautuu huippuarvoon ja syöttää kuormaa
@@ -137,7 +137,7 @@ virtapiikkeinä, ja suurella virralla diodin ja käämin jännitehäviö on
 suurempi kuin arvion 0,85 V. Huippujännite jää siksi pienemmäksi, ja
 pienempi jännite tarkoittaa pienempää kuormavirtaa. Virtapiikit ovat
 käytännössä tärkeä asia: diodien, muuntajan ja kondensaattorin on
-kestettävä ne. Netlistin `Rkaami` on toisiokäämin resistanssi. Se on
+kestettävä ne. Netlistan `Rkaami` on toisiokäämin resistanssi. Se on
 fysikaalisesti oikein, ja ilman sitä simulaattori ei löydä ratkaisua,
 koska ideaalinen jännitelähde ja johtava diodi muodostaisivat
 äärettömän virran (luku 8).
@@ -187,13 +187,13 @@ kannalta säätimellä on kolme ominaisuutta:
   kondensaattorin pysyäkseen vakaana ja jaksaakseen nopeat
   kuormanmuutokset. Arvot ja sallitut tyypit kerrotaan datalehdessä.
 
-![Lineaarisäädin kytkettynä. Netlistin mallissa kondensaattoreita ei
+![Lineaarisäädin kytkettynä. Netlistan mallissa kondensaattoreita ei
 ole, koska se laskee vain tasajännitteet.](kuvat/saadin.png){width=62%}
 
-Netlistin aliohjelma `LINSAADIN` kuvaa nämä ominaisuudet
+Netlistan aliohjelma `LINSAADIN` kuvaa nämä ominaisuudet
 käyttäytymislähteellä (`B`), jonka jännite lasketaan lausekkeesta.
 Aliohjelmat ja parametrit käydään läpi luvussa 8; tässä riittää, että
-rivi `X1` kytkee säätimen piiriin. Samassa netlistissä on vertailuksi
+rivi `X1` kytkee säätimen piiriin. Samassa netlistassa on vertailuksi
 zener-säädin samalle tehtävälle:
 
 ```{.spice tiedosto="esimerkit/06-saadin.cir"}

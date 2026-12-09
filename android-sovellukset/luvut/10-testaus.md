@@ -69,11 +69,11 @@ joten vertailukuvat tuotetaan aina samassa ympäristössä (CI:ssä) ja
 päivitetään tietoisesti. Esimerkissä kuvat vain tallennetaan; niitä
 ei verrata, koska ne ovat kuvitusta eivätkä sopimus.
 
-## Väärennökset, ei mokkeja
+## Väärennökset, ei mockeja
 
 Esimerkkien testit käyttävät **väärennöksiä**: `VaarennosRepository`
 (luku 5), `MockEngine` verkolle (luku 8), muistitietokanta (luku 7).
-Mokkauskirjastot (MockK, Mockito) tarkistavat kutsuja, mikä sitoo testin
+Mockauskirjastot (MockK, Mockito) tarkistavat kutsuja, mikä sitoo testin
 toteutukseen: refaktorointi rikkoo testit, vaikka käytös ei muutu.
 Väärennös toteuttaa saman rajapinnan yksinkertaisesti, ja testi
 tarkistaa tuloksen.
@@ -159,4 +159,4 @@ tai yöllä, koska emulaattorin käynnistys kestää minuutteja.
   kuvien vertailu löytää ja mitä se maksaa.
 - Osaat kirjoittaa laitetestin ja kertoa, miten se ajetaan
   emulaattorilla tai hallitulla laitteella.
-- Osaat perustella väärennösten käytön mokkien sijaan.
+- Osaat perustella väärennösten käytön mockien sijaan.

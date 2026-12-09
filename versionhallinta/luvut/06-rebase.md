@@ -12,7 +12,7 @@ ovat vain omassa repositoriossa, ja niitä voi muokata vapaasti.
 
 ## Rebase
 
-Haarassa `sanat` on kaksi committia, ja `main` on edennyt yhdellä:
+Haarassa `sanat` on kaksi commitia, ja `main` on edennyt yhdellä:
 
 ```{.bash tiedosto="esimerkit/06-rebase.sh" osa="ennen"}
 ```
@@ -56,7 +56,7 @@ kohtalon voi valita: `pick` (säilytä), `reword` (muuta viesti), `edit`
 uudelleen.
 
 Kun virhe huomataan vanhemmassa commitissa, korjaus tehdään omana
-committinaan ja merkitään korjaukseksi:
+commitinaan ja merkitään korjaukseksi:
 
 ```{.bash tiedosto="esimerkit/06-siistiminen.sh" osa="fixup"}
 ```
@@ -138,7 +138,7 @@ ja yhdistäminen (tai squash) päähaaraan.
   `pull.rebase true` tekee siitä oletuksen.
 - **`--fixup` ja `--autosquash`** ovat helpoin tapa pitää ominaisuushaara
   siistinä katselmoinnin aikana: korjaukset ovat ensin näkyvissä
-  katselmoijalle omina committeinaan ja yhdistetään lopuksi.
+  katselmoijalle omina commiteinaan ja yhdistetään lopuksi.
   `rebase.autoSquash true` tekee `--autosquash`ista oletuksen.
 - **Testaa jokainen commit.** Rebase voi rikkoa välicommitin, vaikka
   lopputulos toimii. `git rebase --exec "make testaa" main` ajaa testit

@@ -196,7 +196,7 @@ meni läpi kehityskoneella mutta epäonnistui toisinaan CI:ssä.
 ```
 
 Väärennös (*fake*) on toimiva toteutus muistissa. Se on parempi kuin
-mokkaus (*mock*) kirjastolla, koska testi tarkistaa lopputuloksen eikä
+mockaus (*mock*) kirjastolla, koska testi tarkistaa lopputuloksen eikä
 sitoudu siihen, mitä metodeja missä järjestyksessä kutsuttiin. Sama
 väärennös palvelee ViewModel-, navigointi- ja taustatyötestejä.
 
@@ -222,13 +222,13 @@ väärennös palvelee ViewModel-, navigointi- ja taustatyötestejä.
 - **Riippuvuudet muodostimeen.** Luokka, joka luo itse tietokantansa,
   on testattavissa vain oikealla tietokannalla.
 - **Hinnat:** `StateFlow` vertaa uutta arvoa vanhaan `equals`illa ja
-  jättää samat arvot lähettämättä, joten data-luokka tilana on halpa.
+  jättää samat arvot lähettämättä, joten dataluokka tilana on halpa.
   Iso lista tilassa kopioidaan jokaisessa `copy`ssa viitteenä, ei
   sisältönä.
 
 ## Itsearviointi
 
-- Osaat kuvata ruudun tilan yhtenä muuttumattomana data-luokkana ja
+- Osaat kuvata ruudun tilan yhtenä muuttumattomana dataluokkana ja
   johtaa siitä lasketut arvot.
 - Osaat kirjoittaa ViewModelin, joka yhdistää repositoryn Flow'n ja
   oman tilan `StateFlow`ksi oikealla jakamisstrategialla.

@@ -113,7 +113,7 @@ yksitellen, esimerkiksi `python3 esimerkit/01-ensimmainen.py`.
 | NumPy | taulukot, FFT (`numpy.fft`) |
 | SciPy (`scipy.signal`) | suunnittelu, suodatus, taajuusvaste, monitaajuus |
 | scipy-stubs, mypy | SciPyn tyyppitarkistus (`--strict`) |
-| pytest | C-toteutusten parametrisoidut vertailutestit |
+| pytest | C-toteutusten parametroidut vertailutestit |
 | GCC 14, Clang 20 | C23, varoitukset virheinä, AddressSanitizer ja UBSan |
 | ctypes | C-kirjaston kutsuminen Pythonista vertailua varten |
 | matplotlib | kuvat (vain kuvitukseen) |

@@ -125,7 +125,7 @@ Tärkeimmät standardipiirteet:
 
 ## Geneeriset tyypit
 
-Geneerinen tyyppi parametrisoidaan tyypillä. `impl`-lohko voi
+Geneerinen tyyppi parametroidaan tyypillä. `impl`-lohko voi
 asettaa tyyppiparametrille rajoja, ja metodit ovat silloin käytettävissä
 vain tyypeille, jotka rajat täyttävät:
 

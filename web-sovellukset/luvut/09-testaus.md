@@ -54,12 +54,12 @@ tietoturvaotsakkeet (luku 10):
 ```{.typescript tiedosto="esimerkit/playwright.config.ts" osa="asetukset"}
 ```
 
-Rajapinta mokataan `page.route`-kutsulla. Testi päättää vastaukset,
+Rajapinta mockataan `page.route`-kutsulla. Testi päättää vastaukset,
 joten se on toistettava eikä tarvitse palvelinta tai tietokantaa.
-Mokki tallentaa lähetetyt varaukset, jotta testi voi tarkistaa myös
+Mock tallentaa lähetetyt varaukset, jotta testi voi tarkistaa myös
 pyynnön sisällön:
 
-```{.typescript tiedosto="esimerkit/e2e/api.ts" osa="mokki"}
+```{.typescript tiedosto="esimerkit/e2e/api.ts" osa="mock"}
 ```
 
 ```{.typescript tiedosto="esimerkit/e2e/varaus.spec.ts" osa="varaus"}
@@ -82,9 +82,9 @@ Virhepolut testataan samalla tavalla:
 - **Roolihaku on myös saavutettavuustesti.** Jos elementtiä ei löydy
   roolilla ja nimellä, se on todennäköisesti saavutettavuusvirhe.
   Automaattiseen tarkistukseen lisätään axe-core (`@axe-core/playwright`).
-- **Mokkaa verkko, ei omaa koodia.** `page.route` ja valefetch
+- **Mockaa verkko, ei omaa koodia.** `page.route` ja valefetch
   korvaavat verkon; komponentit ja hookit testataan oikeina. Laajempaan
-  mokkaukseen sekä testeissä että kehityksessä sopii MSW (*Mock
+  mockaukseen sekä testeissä että kehityksessä sopii MSW (*Mock
   Service Worker*).
 - **Ei odotusaikoja.** Valeajastimet, hallitut lupaukset ja Playwrightin
   automaattinen odotus. Satunnaisesti epäonnistuva (*flaky*) testi
@@ -101,7 +101,7 @@ Virhepolut testataan samalla tavalla:
   valinnan.
 - Osaat kirjoittaa komponenttitestin, joka käyttää rooleja ja nimiä ja
   `user-event`-kirjastoa.
-- Osaat kirjoittaa Playwright-testin, joka mokkaa rajapinnan
+- Osaat kirjoittaa Playwright-testin, joka mockaa rajapinnan
   `page.route`-kutsulla ja tarkistaa lähetetyn pyynnön.
 - Osaat tehdä asynkronisista testeistä deterministisiä valeajastimilla
   ja hallituilla lupauksilla.

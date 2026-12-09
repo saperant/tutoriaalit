@@ -52,7 +52,7 @@ ja lataus hidastuu.
 
 ![Luvun kaksi peruspiiriä: RC-piiri (vasemmalla) ja RL-piiri. Harmaat
 solmunimet `sisaan`, `c` ja `l` ovat samat kuin
-netlisteissä.](kuvat/rc-rl-piirit.png){width=72%}
+netlistoissa.](kuvat/rc-rl-piirit.png){width=72%}
 
 Ratkaisu on eksponenttifunktio, jonka aikavakio on $\tau = RC$ (taito
 *Differentiaaliyhtälöt ja Laplace-muunnos* johtaa sen piirin
@@ -128,7 +128,7 @@ vetovastus $R_p$ lataa väylän kapasitanssin $C_b$ takaisin ylös.
 
 ![I2C-väylän datalinja. Jokaisen laitteen lähtö on transistori, joka
 voi vain vetää linjan maahan. Kun se päästää irti, vetovastus Rp lataa
-johtimien ja tulojen yhteisen kapasitanssin Cb. Netlistissä transistoria
+johtimien ja tulojen yhteisen kapasitanssin Cb. Netlistassa transistoria
 ei ole: simulointi alkaa hetkestä, jolloin linja
 vapautuu.](kuvat/vetovastus.png){width=50%}
 
@@ -141,7 +141,7 @@ käyttöjännitteestä:
 ```{.spice tiedosto="esimerkit/04-nousuaika.cir"}
 ```
 
-Netlistissä on kaksi uutta asiaa: `.param` määrittelee nimetyn arvon,
+Netlistassa on kaksi uutta asiaa: `.param` määrittelee nimetyn arvon,
 jota käytetään aaltosulkeissa (`{Rp}`), ja `.control`-lohkon `let`
 laskee uuden vektorin mittauksista. Nousuajan raja määrää, kuinka
 suuri vetovastus saa olla:
@@ -177,7 +177,7 @@ vasta ylemmän ja alas vasta alemman kynnyksen kohdalla. Tämä
 *hystereesi* estää hitaasti muuttuvaa tai kohisevaa signaalia
 värähtelemästä kynnyksen ympärillä.
 
-![Painike, RC-suodin ja Schmitt-tulo. Netlistissä painike ja sen
+![Painike, RC-suodin ja Schmitt-tulo. Netlistassa painike ja sen
 vetovastus on korvattu jännitelähteellä `Vraaka`, jonka aaltomuoto
 jäljittelee pomppivaa kosketinta.](kuvat/kosketin.png){width=62%}
 

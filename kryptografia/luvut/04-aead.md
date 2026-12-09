@@ -1,4 +1,4 @@
-# Autentikoitu salaus (AEAD)
+# Todennettu salaus (AEAD)
 
 *AEAD* (*authenticated encryption with associated data*) yhdistää
 salauksen ja eheyssuojan yhdeksi operaatioksi. Salaus palauttaa

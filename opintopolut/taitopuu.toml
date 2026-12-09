@@ -327,7 +327,7 @@ alue = "perusta"
 kuvaus = "Linux-työasema kehitysalustana: editori (VS Code, Neovim), terminaali ja tmux, ssh-agent, toolbox/distrobox ja omat työkalut (dotfiles versionhallinnassa). Dev Containers -lähestymistapa on taidossa Kehitysympäristöt ja Dev Containers."
 edellyttaa = ["komentorivi"]
 aiheet = [
-  "editori ja laajennukset: kielipalvelin (LSP), formatointi ja testit editorissa",
+  "editori ja laajennukset: kielipalvelin (LSP), muotoilu ja testit editorissa",
   "terminaali ja tmux: istunnot, ikkunat ja jako",
   "ssh-agent ja avainten hallinta",
   "toolbox/distrobox: eristetyt kehitysympäristöt ilman konttia",
@@ -934,8 +934,8 @@ kuvaus = "Laitteiston toiminnallinen ja ajoitettu mallintaminen C++:lla ennen RT
 edellyttaa = ["moderni-cpp", "tietokonearkkitehtuuri", "kiintea-pilkku"]
 aiheet = [
   "SystemC: moduulit, prosessit, signaalit ja tapahtumat",
-  "simulaatioydin ja delta-syklit",
-  "TLM-2.0: transaktiot, socketit ja ajoitustyylit",
+  "simulaatioydin ja deltasyklit",
+  "TLM-2.0: transaktiot, soketit ja ajoitustyylit",
   "virtuaaliprototyypit ja ohjelmiston ajaminen mallissa",
   "bittitarkat tietotyypit",
   "mallin ja RTL:n vastaavuuden tarkistus",
@@ -2383,7 +2383,7 @@ aiheet = [
   "testipyramidi ja integraatiotestien paikka",
   "Testcontainers: tietokannat, viestijonot ja palvelut testeissä",
   "testidata, migraatiot ja eristys testien välillä",
-  "testikaksoiset vai oikea riippuvuus",
+  "testikaksoset vai oikea riippuvuus",
   "verkkovikojen simulointi ja sopimustestaus",
   "integraatiotestit CI:ssä",
 ]

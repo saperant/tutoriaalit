@@ -1,4 +1,4 @@
-// UNIX-soketit: datagrammit säilyttävät viestirajat, ja SCM_RIGHTS
+// Unix-soketit: datagrammit säilyttävät viestirajat, ja SCM_RIGHTS
 // siirtää avoimen tiedostokuvaajan toiselle prosessille.
 #define _GNU_SOURCE
 #include <fcntl.h>

@@ -2,7 +2,7 @@
 
 **Dotfiles** on oma repositorio (esim. `github.com/mina/dotfiles`),
 jossa on kaikki henkilökohtaiset asetukset: `tmux.conf`,
-editorin asetukset, shelli-aliakset, asennusskripti. Uudella koneella:
+editorin asetukset, komentotulkin aliakset, asennusskripti. Uudella koneella:
 
 ```text
 git clone https://github.com/mina/dotfiles ~/dotfiles

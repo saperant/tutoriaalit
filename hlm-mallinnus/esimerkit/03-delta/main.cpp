@@ -1,4 +1,4 @@
-// Delta-syklit: signaalin päivitys, vaihto ja kombinaatioketju.
+// Deltasyklit: signaalin päivitys, vaihto ja kombinaatioketju.
 #include <iostream>
 #include <systemc>
 
@@ -36,7 +36,7 @@ SC_MODULE(Vaihto) {
 
 // @alku ketju
 // Kolmen invertterin ketju: x -> y1 -> y2 -> y3. Jokainen aste on oma
-// prosessinsa, joten muutos etenee yhden delta-syklin asteelta toiselle.
+// prosessinsa, joten muutos etenee yhden deltasyklin asteelta toiselle.
 SC_MODULE(Ketju) {
     sc_signal<bool> x{"x"}, y1{"y1"}, y2{"y2"}, y3{"y3"};
     sc_dt::uint64 d0 = 0;
@@ -70,7 +70,7 @@ SC_MODULE(Ketju) {
         x.write(true);
         // Kirjoitettu arvo näkyy vasta päivitysvaiheen jälkeen.
         std::cout << "heti kirjoituksen jälkeen x=" << x.read() << '\n';
-        wait(SC_ZERO_TIME);  // odotetaan yksi delta-sykli
+        wait(SC_ZERO_TIME);  // odotetaan yksi deltasykli
         std::cout << "deltan jälkeen x=" << x.read() << '\n';
     }
 };

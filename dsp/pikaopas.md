@@ -55,9 +55,9 @@ subtitle: Pikaopas · suunnittelu, toteutus ja testaus
 |------|------------------|
 | radix-2 | $(N/2)\log_2 N$ kompleksikertolaskua; $N^2$ suoraan |
 | perhonen | $X[k] = E + W^k O$, $X[k+N/2] = E - W^k O$ |
-| testit | sini biniin, Parseval, paluu, suora DFT |
+| testit | sini binniin, Parseval, paluu, suora DFT |
 | overlap-save | $L = N - M + 1$; heitä $M - 1$ ensimmäistä; $N \approx 4M$ |
-| Goertzel | 1 kertolasku/näyte/bin; voittaa, kun binejä alle $2\log_2 N$ |
+| Goertzel | 1 kertolasku/näyte/binni; voittaa, kun binnejä alle $2\log_2 N$ |
 
 # Monitaajuus
 

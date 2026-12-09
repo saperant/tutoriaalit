@@ -1,11 +1,11 @@
-# Simulaatioydin, delta-syklit ja aika
+# Simulaatioydin, deltasyklit ja aika
 
 Rinnakkaisuuden simulointi yhdellä säikeellä vaatii säännön, joka tekee
 tuloksesta riippumattoman siitä, missä järjestyksessä prosessit
 ajetaan. SystemC:n sääntö on sama kuin VHDL:ssä ja Verilogin
 ei-estävissä sijoituksissa: signaalin uusi arvo näkyy vasta, kun kaikki
 samanaikaiset prosessit on ajettu. Tämä luku kuvaa simulaattorin
-vaiheet, näyttää delta-syklit toiminnassa, käsittelee simulaatioajan
+vaiheet, näyttää deltasyklit toiminnassa, käsittelee simulaatioajan
 tarkkuuden ja kokoaa tavallisimmat ajonaikaiset virheet.
 
 ## Ytimen vaiheet
@@ -21,14 +21,14 @@ Simulaattori (*scheduler*) toistaa seuraavaa kierrosta:
    arvo muuttui, ilmoittaa muutostapahtumansa delta-ilmoituksena.
 3. **Delta-ilmoitukset.** Delta-ilmoitusten odottajat merkitään
    ajettaviksi. Jos ajettavia on, palataan vaiheeseen 1 samalla
-   simulaatiohetkellä: tämä on yksi *delta-sykli*.
+   simulaatiohetkellä: tämä on yksi *deltasykli*.
 4. **Ajan siirto.** Kun ajettavia ei enää ole, aika siirtyy
    aikaisimpaan ajastettuun ilmoitukseen ja kierros alkaa alusta.
 
 Alla oleva kuva näyttää kierroksen silmukkana. Sisempi silmukka on
-delta-sykli, joka ei kuluta aikaa; ulompi siirtää simulaatioaikaa.
+deltasykli, joka ei kuluta aikaa; ulompi siirtää simulaatioaikaa.
 
-```{.dot otsikko="Simulaatioytimen kierros: delta-syklit ja ajan siirto"}
+```{.dot otsikko="Simulaatioytimen kierros: deltasyklit ja ajan siirto"}
 digraph {
   rankdir=TB; nodesep=0.5; ranksep=0.35;
   alustus [label="alustus\n(prosessit kerran)"];
@@ -40,7 +40,7 @@ digraph {
         style="filled", height=0.8];
   loppu [label="loppu", shape=plaintext, style=""];
   alustus -> arviointi -> paivitys -> delta;
-  delta -> arviointi [label=" ajettavia:\n delta-sykli"];
+  delta -> arviointi [label=" ajettavia:\n deltasykli"];
   delta -> aika [label=" ei ajettavia"];
   aika -> arviointi [label=" aika etenee"];
   aika -> loppu [label=" ei ilmoituksia\n tai sc_stop()"];
@@ -52,11 +52,11 @@ paitsi `dont_initialize()`-merkityt ajetaan kerran. Simulointi päättyy,
 kun ajastettuja ilmoituksia ei ole jäljellä, kun `sc_start`ille annettu
 aika täyttyy tai kun jokin prosessi kutsuu `sc_stop()`.
 
-Delta-sykli ei kuluta simulaatioaikaa. Se on järjestysnumero saman
+Deltasykli ei kuluta simulaatioaikaa. Se on järjestysnumero saman
 hetken sisällä: syy edeltää seurausta, vaikka molemmat tapahtuvat
 hetkellä 10 ns.
 
-## Delta-syklit esimerkissä
+## Deltasyklit esimerkissä
 
 Kahden rekisterin vaihto on klassinen testi päivityssemantiikalle.
 Samaa vaihtoa tehdään sekä signaaleilla että tavallisilla
@@ -65,7 +65,7 @@ jäsenmuuttujilla:
 ```{.cpp tiedosto="esimerkit/03-delta/main.cpp" osa="vaihto"}
 ```
 
-Kolmen invertterin ketju näyttää, miten muutos etenee delta-sykli
+Kolmen invertterin ketju näyttää, miten muutos etenee deltasykli
 kerrallaan, ja sama moduuli tarkistaa, mitä signaalista luetaan heti
 kirjoituksen jälkeen:
 
@@ -87,8 +87,8 @@ Tulosteesta näkyy neljä asiaa:
   väliaikainen, ja ketju asettuu oikeaan tilaan kahden lisäsyklin
   aikana. Sama ilmiö näkyy RTL-simulaattorissa ajan 0 välkkeinä.
 - **Etenevä muutos.** Kun `x` vaihtuu 10 ns:n kohdalla, muutos
-  etenee yhden asteen delta-sykliä kohden (+1 … +4). Kombinaatiopolun
-  pituus näkyy delta-syklien määränä, ei aikana.
+  etenee yhden asteen deltasykliä kohden (+1 … +4). Kombinaatiopolun
+  pituus näkyy deltasyklien määränä, ei aikana.
 - **Lukeminen kirjoituksen jälkeen.** Heti `write(true)`-kutsun jälkeen
   `x.read()` palauttaa yhä vanhan arvon 0. Uusi arvo näkyy vasta
   `wait(SC_ZERO_TIME)`:n jälkeen, kun päivitysvaihe on ajettu.
@@ -109,7 +109,7 @@ neliarvoisella logiikalla (luku 6), kuten kolmitilaväylä.
 
 Tavallisella signaalilla saa olla vain yksi kirjoittava prosessi. Toinen
 mallin parametri `SC_MANY_WRITERS` poistaa tarkistuksen; silloin
-viimeinen kirjoitus delta-syklin aikana voittaa, mikä on harvoin se,
+viimeinen kirjoitus deltasyklin aikana voittaa, mikä on harvoin se,
 mitä halutaan. Sopivampaa on mallintaa erikseen, kumpi lähde väylää
 ohjaa.
 
@@ -184,7 +184,7 @@ sijainnin ja lopettaa ohjelman.
 - **Kanavat prosessien välille.** Kaikki prosessien välinen tieto
   kulkee signaalien, jonojen tai muiden kanavien kautta. Jaettu
   jäsenmuuttuja on kilpailutilanne, vaikka säikeitä on vain yksi.
-- **Delta-syklien määrä on kustannus.** Jokainen delta-sykli on
+- **Deltasyklien määrä on kustannus.** Jokainen deltasykli on
   kierros simulaattorissa. Syvä kombinaatioketju, jossa jokainen portti
   on oma prosessinsa, on hidas; sama logiikka yhdessä metodissa on
   nopea ja yhtä oikea.
@@ -201,7 +201,7 @@ sijainnin ja lopettaa ohjelman.
 
 - Osaat luetella ytimen vaiheet ja selittää, miksi signaalin
   kirjoitettu arvo ei näy heti.
-- Osaat ennustaa, montako delta-sykliä muutoksen eteneminen vie
+- Osaat ennustaa, montako deltasykliä muutoksen eteneminen vie
   prosessiketjussa.
 - Osaat valita aikatarkkuuden ja selittää, mitä liian karkea tarkkuus
   tekee viiveille.

@@ -38,10 +38,10 @@ digraph {
 
 ## Väylämalli
 
-Väylän kohdesocket `multi_passthrough_target_socket` ottaa vastaan
-useita aloittajia, ja sen aloittajasocket
+Väylän kohdesoketti `multi_passthrough_target_socket` ottaa vastaan
+useita aloittajia, ja sen aloittajasoketti
 `multi_passthrough_initiator_socket` kytketään useisiin kohteisiin. Kutsun
-mukana tulee indeksi, joka kertoo, mistä socketin liitännästä kutsu
+mukana tulee indeksi, joka kertoo, mistä soketin liitännästä kutsu
 tuli.
 
 ```{.cpp tiedosto="esimerkit/mallit/vayla.hpp" osa="vayla"}

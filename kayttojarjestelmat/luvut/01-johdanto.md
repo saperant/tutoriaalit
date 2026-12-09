@@ -30,7 +30,7 @@ levyn vuorontaminen ja oma tiedostojärjestelmä levykuvassa.
   tarkistus, setuid ja kyvyt, resurssirajat sekä eristyksen mekanismit
   (nimiavaruudet, cgroupit, seccomp).
 - **Prosessien välinen kommunikaatio:** putket, jaettu muisti,
-  viestijonot, UNIX-soketit ja signaalit.
+  viestijonot, Unix-soketit ja signaalit.
 - **Synkronointi ja lukkiutuminen:** mutex, ehtomuuttuja ja semafori,
   klassiset ongelmat sekä lukkiutumisen ehdot ja välttäminen.
 

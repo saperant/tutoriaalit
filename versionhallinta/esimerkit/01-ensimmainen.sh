@@ -23,7 +23,7 @@ cd laskuri
 printf 'Laskuri: laskee rivit ja sanat.\n' > README.md
 git status --short            # ?? = Git ei vielä seuraa tiedostoa
 git add README.md
-git status --short            # A = lisätty seuraavaan committiin
+git status --short            # A = lisätty seuraavaan commitiin
 tallenna -m "Lisää README"
 git log --oneline
 # @loppu alustus

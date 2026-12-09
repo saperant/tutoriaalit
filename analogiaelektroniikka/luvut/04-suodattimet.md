@@ -131,7 +131,7 @@ simuloimalla.
 Suodattimen komponenttien arvot vaihtelevat: tarkkuusvastukset ±1 %,
 keraamiset kondensaattorit tyypillisesti ±5 ... ±10 %. Monte Carlo
 -analyysi simuloi suuren joukon piirejä satunnaisin arvoin ja kertoo,
-miten paljon ominaisuudet hajoavat. Esimerkki kirjoittaa netlistiin
+miten paljon ominaisuudet hajoavat. Esimerkki kirjoittaa netlistaan
 200 kopiota suodattimesta, ja yksi ngspice-ajo laskee ne kaikki:
 
 ```{.python tiedosto="esimerkit/04-montecarlo.py" osa="netlist"}

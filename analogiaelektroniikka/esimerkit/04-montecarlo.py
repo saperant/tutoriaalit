@@ -1,6 +1,6 @@
 """Komponenttitoleranssit Sallen-Key-suodattimessa: Monte Carlo.
 
-Netlistiin kirjoitetaan 200 kopiota suodattimesta, kukin satunnaisin
+Netlistaan kirjoitetaan 200 kopiota suodattimesta, kukin satunnaisin
 komponenttiarvoin, ja yksi ngspice-ajo mittaa jokaisen rajataajuuden.
 """
 

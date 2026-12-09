@@ -71,7 +71,7 @@ luvun 4 putki, mutta asynkroninen. Se käsitellään taidossa
   välineenä.
 - *HTML ja CSS* ja *Web-sovellukset*: DOM, selaimen tapahtumat,
   sovelluskehykset.
-- *Taustapalvelut*: HTTP-palvelimet, tietokannat ja autentikointi Nodella.
+- *Taustapalvelut*: HTTP-palvelimet, tietokannat ja todennus Nodella.
 - *Web-sovelluskehykset ja niiden periaatteet*: mitä React, Vue,
   Angular ja Svelte ratkaisevat ja miten.
 - *Funktionaalinen ohjelmointi (Racket)*: korkeamman asteen

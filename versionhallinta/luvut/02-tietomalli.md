@@ -58,7 +58,7 @@ luo uuden blobin vain muuttuneelle tiedostolle:
 ```{.tuloste tiedosto="esimerkit/02-tilannekuvat.odotettu"}
 ```
 
-```{.dot tiedosto="kaaviot/02-oliot.dot" otsikko="Esimerkin kolme committia puineen ja blobeineen. Muuttumaton sisältö on yksi yhteinen blob."}
+```{.dot tiedosto="kaaviot/02-oliot.dot" otsikko="Esimerkin kolme commitia puineen ja blobeineen. Muuttumaton sisältö on yksi yhteinen blob."}
 ```
 
 Kuva on piirretty esimerkin repositoriosta. Commit osoittaa puuhunsa ja
@@ -76,7 +76,7 @@ tallennuksen optimointi eikä näy mallissa.)
 ## Viitteet ja HEAD
 
 Tunnisteita on hankala muistaa, joten Gitissä on *viitteitä*: nimiä,
-jotka osoittavat committiin. Haara on tiedosto `.git/refs/heads/<nimi>`,
+jotka osoittavat commitiin. Haara on tiedosto `.git/refs/heads/<nimi>`,
 jossa on yhden commitin tunniste. `HEAD` kertoo, mikä haara on
 nykyinen:
 
@@ -94,12 +94,12 @@ siis pelkkä siirtyvä osoitin. Tästä seuraa, että haaran luominen on
 halpaa (yksi tiedosto) ja että commitit eivät "kuulu" haaroille.
 Commitit muodostavat suunnatun syklittömän verkon (DAG), jossa jokainen
 commit osoittaa vanhempiinsa, ja haarat ovat nimilappuja verkon
-solmuissa. Jos `HEAD` osoittaa suoraan committiin eikä haaraan, ollaan
+solmuissa. Jos `HEAD` osoittaa suoraan commitiin eikä haaraan, ollaan
 *irrallisessa HEAD-tilassa* (detached HEAD). Silloin tehdyt commitit
 eivät ole minkään haaran varassa, mutta ne löytyvät reflogista
 (luku *Historian tutkiminen ja korjaaminen*).
 
-```{.dot tiedosto="kaaviot/02-viitteet.dot" otsikko="Edellisen esimerkin commit-verkko: nuoli osoittaa vanhempaan, ja lappu kertoo, mihin committiin haara ja HEAD osoittavat"}
+```{.dot tiedosto="kaaviot/02-viitteet.dot" otsikko="Edellisen esimerkin commit-verkko: nuoli osoittaa vanhempaan, ja lappu kertoo, mihin commitiin haara ja HEAD osoittavat"}
 ```
 
 Tutoriaalin commit-verkkojen kuvat on tuotettu esimerkkien
@@ -110,7 +110,7 @@ Revisiot voi nimetä monella tavalla: `HEAD~2` (kaksi sukupolvea taakse
 ensimmäisiä vanhempia pitkin), `HEAD^2` (yhdistämiscommitin toinen
 vanhempi), `main@{yesterday}`, `:/viestin teksti` (uusin commit, jonka
 viestissä on teksti) ja `HEAD:polku` (tiedosto commitissa). Kaksi
-revisiota rajaa *välin*: `A..B` tarkoittaa committeja, jotka ovat
+revisiota rajaa *välin*: `A..B` tarkoittaa commiteja, jotka ovat
 saavutettavissa B:stä mutta eivät A:sta. Välejä käytetään haarojen
 vertailuun luvussa *Haarat ja yhdistäminen*. `git help revisions`
 luettelee kaikki muodot.

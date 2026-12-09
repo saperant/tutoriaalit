@@ -36,7 +36,7 @@ päivitetään. Tämä on Reactin malli (luku 4).
 **Hienojakoinen reaktiivisuus** (*fine-grained reactivity*): tila
 koostuu *signaaleista*, ja jokainen DOM:n kohta tilaa vain ne signaalit,
 joita se lukee. Muutos päivittää suoraan oikeat kohdat ilman vertailua.
-Tämä on Vuen, SolidJS:n, Sveltin ja Angularin signaalien malli.
+Tämä on Vuen, SolidJS:n, Svelten ja Angularin signaalien malli.
 
 ## Signaalit
 

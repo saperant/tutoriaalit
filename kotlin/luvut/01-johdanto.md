@@ -72,7 +72,7 @@ johdonmukaisempi. Kieltä kehittää JetBrains, ja Kotlin Foundation
 
 Tämän tutoriaalin esimerkit on testattu Kotlin 2.4.21:llä ja JDK 21:llä.
 Kotlin/JVM tuottaa tavallisia `.class`-tiedostoja, joten ohjelma tarvitsee
-ajonaikana JVM:n ja Kotlinin vakiokirjaston (`kotlin-stdlib`, noin
+ajon aikana JVM:n ja Kotlinin vakiokirjaston (`kotlin-stdlib`, noin
 1,8 Mt).
 
 ## Työkalut

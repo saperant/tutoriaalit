@@ -67,7 +67,7 @@ Laskenta ja säännöt, jotka eivät tarvitse kehystä, testataan ilman sitä:
 Konstruktori-injektion ansiosta myös palvelun voi luoda testissä
 valeolioilla (`new TuotePalvelu(vale)`). Valeolioita (Mockito)
 käytetään säästeliäästi: testi, joka tarkistaa, että palvelu kutsui
-repositoryä tietyillä parametreilla, toistaa toteutuksen eikä huomaa,
+repositorya tietyillä parametreilla, toistaa toteutuksen eikä huomaa,
 jos SQL on väärin. Tietokantaa käyttävä logiikka testataan mieluummin
 oikeaa kantaa vasten.
 

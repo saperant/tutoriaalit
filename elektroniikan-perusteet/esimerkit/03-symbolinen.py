@@ -10,7 +10,7 @@ ratkaisu = sp.solve(yhtalo, Ua)[0]
 print("U_a =", sp.simplify(ratkaisu))
 # Ilman kuormaa (R_L -> ääretön) saadaan tuttu jakajan kaava.
 print("R_L -> oo:", sp.limit(ratkaisu, RL, sp.oo))
-# Theveninin vastine: tyhjäkäyntijännite ja oikosulkuvirta (U_a = 0).
+# Théveninin vastine: tyhjäkäyntijännite ja oikosulkuvirta (U_a = 0).
 U_th = sp.limit(ratkaisu, RL, sp.oo)
 I_n = U / R1
 print("R_th =", sp.simplify(U_th / I_n))

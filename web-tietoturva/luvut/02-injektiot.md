@@ -16,7 +16,7 @@ raporteista, joissa kysely kootaan pala palalta:
 ```
 
 Syöte `x' OR '1'='1` sulkee merkkijonon ja lisää ehdon, joka on aina
-tosi. Korjaus on **parametrisoitu kysely**: tietokanta saa lauseen ja
+tosi. Korjaus on **parametroitu kysely**: tietokanta saa lauseen ja
 arvot erikseen, joten arvo ei voi muuttaa lauseen rakennetta. Kaikkea
 ei kuitenkaan voi parametroida. Sarakkeiden nimet, lajittelun suunta
 ja taulujen nimet ovat lauseen rakennetta, joten ne valitaan
@@ -170,13 +170,13 @@ PortSwiggerin materiaali käy ne läpi.
 - **SSRF:ssä tarkista IP, älä tekstiä**, äläkä seuraa
   uudelleenohjauksia. Rajaa lisäksi palvelimen verkkoyhteydet: palvelu
   ilman pääsyä sisäverkkoon ei voi vuotaa sitä.
-- **Hinta on pieni.** Parametrisoitu kysely on yhtä nopea kuin
+- **Hinta on pieni.** Parametroitu kysely on yhtä nopea kuin
   merkkijonokysely (tietokanta voi jopa välimuistittaa suunnitelman),
   ja `execFile` on nopeampi kuin komentotulkin käynnistys.
 
 ## Itsearviointi
 
-- Osaat kirjoittaa parametrisoidun kyselyn ja valita dynaamisen
+- Osaat kirjoittaa parametroidun kyselyn ja valita dynaamisen
   lajittelun sallittujen luettelosta.
 - Osaat selittää NoSQL-operaattori-injektion ja torjua sen
   tyyppitarkistuksella reunalla.

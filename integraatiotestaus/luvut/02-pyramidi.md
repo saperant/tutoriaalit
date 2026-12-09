@@ -48,7 +48,7 @@ piilevät viat ovat tyypillisesti näitä:
 | rajoitteet | uniikkirajoite tai CHECK hylkää rivin |
 | transaktiot | samanaikaiset päivitykset ylivaraavat saldon |
 | tyypit ja muunnokset | aikavyöhyke, desimaalit, merkistö |
-| serialisointi | JSON-kentän nimi tai tyyppi muuttuu |
+| sarjallistus | JSON-kentän nimi tai tyyppi muuttuu |
 | verkko | aikaraja, katkos, uudelleenyritykset |
 | asetukset | väärä yhteysosoite, puuttuva oikeus |
 

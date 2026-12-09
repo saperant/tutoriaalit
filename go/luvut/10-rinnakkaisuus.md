@@ -169,7 +169,7 @@ Synkronoimaton `n++` on *datakilpailu*: kaksi goroutinea lukee ja
 kirjoittaa samaa muuttujaa ilman synkronointia. Go:n muistimallissa
 datakilpailun sisältävän ohjelman tulos on määrittelemätön.
 Kilpailutilanteiden tunnistin (*race detector*) löytää kilpailut
-ajonaikana:
+ajon aikana:
 
 ```
 $ go run -race 10-laskuri.go -kilpa

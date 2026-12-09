@@ -10,9 +10,9 @@ perusmuoto on vertailu kameran näkymäkartioon.
 ## Näkymäkartio tasoina
 
 *Näkymäkartio* (*view frustum*) on katkaistu pyramidi, jonka kärki on
-kamerassa. Sitä rajaa kuusi tasoa: vasen, oikea, ala, ylä, lähi ja
-kauka. Kappale on kartion ulkopuolella, jos se on kokonaan jonkin tason
-väärällä puolella.
+kamerassa. Sitä rajaa kuusi tasoa: vasen, oikea, ala- ja ylätaso sekä
+lähi- ja kaukotaso. Kappale on kartion ulkopuolella, jos se on kokonaan
+jonkin tason väärällä puolella.
 
 Tasot saa suoraan näkymä- ja projektiomatriisin tulosta. Piste on
 kartiossa, kun sen leikkausavaruuden koordinaateille pätee

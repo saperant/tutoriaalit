@@ -13,7 +13,7 @@ osapuolet yhteisen esivanhemman.
 | nimetty putki (FIFO) | tavuvirta ytimen kautta | ei | kuka tahansa polun kautta |
 | jaettu muisti | suoraan, ei kopiota | – | nimi tai periytyvä kartoitus |
 | viestijono | viestit ytimen kautta | kyllä, prioriteetit | nimi |
-| UNIX-soketti | virta tai viestit ytimen kautta | valittavissa | polku tai sokettipari |
+| Unix-soketti | virta tai viestit ytimen kautta | valittavissa | polku tai sokettipari |
 | signaali | numero ja pieni arvo | – | PID (luku 13) |
 
 ## Putket
@@ -136,9 +136,9 @@ numeroavaimilla ja on yhä yleinen, mutta sen oliot eivät ole
 tiedostoja, ja ne jäävät järjestelmään ohjelman kaaduttua (`ipcs`,
 `ipcrm`).
 
-## UNIX-soketit
+## Unix-soketit
 
-UNIX-soketti on paikallinen soketti: sama rajapinta kuin verkossa
+Unix-soketti on paikallinen soketti: sama rajapinta kuin verkossa
 (`socket`, `bind`, `connect`, `send`), mutta data kulkee vain ytimen
 puskureiden kautta. Tyyppejä on kolme: `SOCK_STREAM` (tavuvirta kuten
 TCP), `SOCK_DGRAM` (viestit, luotettavat paikallisesti) ja
@@ -147,7 +147,7 @@ valmiiksi yhdistetyn parin, kuten kaksisuuntaisen putken.
 Datagrammiparissa kaksi `send`-kutsua tuottaa kaksi erillistä
 viestiä, ja kumpikin `recv` saa yhden niistä (ks. tuloste).
 
-UNIX-soketeilla on kaksi ominaisuutta, joita muilla kanavilla ei ole.
+Unix-soketeilla on kaksi ominaisuutta, joita muilla kanavilla ei ole.
 Ensinnäkin niillä voi lähettää *avoimen tiedostokuvaajan*
 apudatana (`SCM_RIGHTS`). Vastaanottaja saa uuden kuvaajan, joka
 osoittaa samaan avoimeen tiedostoon – ydin tekee käytännössä
@@ -224,7 +224,7 @@ taidon *Verkko-ohjelmointi* aihetta.
 
 - **Putki:** vanhempi ja lapsi, yksisuuntainen tavuvirta,
   komentoketjut. Yksinkertaisin ja aina saatavilla.
-- **UNIX-soketti:** paikallinen asiakas–palvelin-yhteys, viestirajat
+- **Unix-soketti:** paikallinen asiakas–palvelin-yhteys, viestirajat
   tai kuvaajien siirto, luotettava tunnistus. Hyvä oletusvalinta.
 - **Jaettu muisti:** suuret datamäärät ja pieni viive (videokehykset,
   mittausdata). Vaatii erillisen synkronoinnin ja huolellisen
@@ -257,7 +257,7 @@ taidon *Verkko-ohjelmointi* aihetta.
   prosessien välisellä semaforilla.
 - Osaat käyttää viestijonoa ja kertoa, miten prioriteetit ja täysi
   jono vaikuttavat.
-- Osaat siirtää tiedostokuvaajan UNIX-soketin kautta ja tunnistaa
+- Osaat siirtää tiedostokuvaajan Unix-soketin kautta ja tunnistaa
   yhdistäneen prosessin.
 - Osaat valita tilanteeseen sopivan IPC-mekanismin ja perustella
   valinnan.

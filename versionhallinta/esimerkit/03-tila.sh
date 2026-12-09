@@ -26,7 +26,7 @@ git add . && tallenna -m "Rivilaskuri"
 # @alku muutokset
 printf 'def sanat(teksti):\n    return len(teksti.split())\n' >> laskuri.py
 printf 'Laskee rivit ja sanat.\n' >> README.md
-git add laskuri.py            # vain laskuri.py seuraavaan committiin
+git add laskuri.py            # vain laskuri.py seuraavaan commitiin
 printf '# TODO: merkit\n' >> laskuri.py
 git status --short
 # @loppu muutokset

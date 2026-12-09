@@ -107,7 +107,7 @@ tarkistimet ovat valmiina. Kontin avaaminen neuvotaan taidossa
 
 ## Ensimmäinen esimerkki
 
-Autentikoitu salaus kirjastolla: avain arvotaan, jokaiselle viestille
+Todennettu salaus kirjastolla: avain arvotaan, jokaiselle viestille
 arvotaan uusi *nonce*, ja salattuun viestiin liitetään tunniste, jonka
 avulla muutos huomataan purettaessa.
 

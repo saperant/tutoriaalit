@@ -53,7 +53,7 @@ Jokaisesta palvelusta pidetään kirjaa:
 
 Palvelu ilmoittaa valmiudesta luomalla tiedoston
 `/run/valmis/<nimi>`. Systemd käyttää samaan tarkoitukseen
-`sd_notify`-viestiä `READY=1` UNIX-soketin kautta, ja s6 kirjoittaa
+`sd_notify`-viestiä `READY=1` Unix-soketin kautta, ja s6 kirjoittaa
 rivin tiedostokuvaajaan. Mekanismi on eri, mutta idea sama: vain palvelu
 itse tietää, milloin se on valmis.
 

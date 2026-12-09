@@ -13,7 +13,7 @@ Compose ohittaa composable-funktion, jos sen parametrit eivät
 muuttuneet. Se, miten "ei muuttunut" päätellään, riippuu parametrin
 tyypin **vakaudesta** (*stability*):
 
-- **Vakaa tyyppi** (primitiivit, `String`, funktiotyypit, data-luokat,
+- **Vakaa tyyppi** (primitiivit, `String`, funktiotyypit, dataluokat,
   joiden kaikki ominaisuudet ovat `val` ja vakaita, sekä Kotlinin
   `List`) verrataan `equals`illa.
 - **Epävakaa tyyppi** (luokka, jolla on `var`-ominaisuus tai
@@ -53,7 +53,7 @@ Testin kommentti osoittaa vielä yhden sudenkuopan: lambda, joka
 kaappaa `var`-muuttujan, ei muistu, joten se on joka kerta uusi.
 
 Korjauskeinot järjestyksessä: tee tilaluokista muuttumattomia
-data-luokkia; muista koostumuksen aikana luodut oliot (`remember`);
+dataluokkia; muista koostumuksen aikana luodut oliot (`remember`);
 merkitse ulkoisen moduulin tyyppi vakaaksi
 **vakausasetustiedostolla** (`stabilityConfigurationFiles`) tai
 `@Immutable`/`@Stable`-merkinnällä, jos se todella on muuttumaton.
@@ -122,7 +122,7 @@ Julkaisuversio (`release`) eroaa kehitysversiosta:
   vakausraportit, Perfetto ja Macrobenchmark kertovat, missä aika
   kuluu. Vakauden optimointi ilman mittausta lisää monimutkaisuutta
   turhaan.
-- **Muuttumaton tila.** Data-luokat, `val`-ominaisuudet ja Kotlinin
+- **Muuttumaton tila.** Dataluokat, `val`-ominaisuudet ja Kotlinin
   vain luku -kokoelmat tekevät tyypeistä vakaita ilman merkintöjä.
 - **Ei raskasta työtä composablessa.** Suodatus, lajittelu ja muotoilu
   ViewModeliin tai `remember`iin.

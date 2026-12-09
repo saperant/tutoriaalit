@@ -1,4 +1,4 @@
-"""Monte Carlo -toleranssianalyysi: monta jakajaa yhdessä netlistissä."""
+"""Monte Carlo -toleranssianalyysi: monta jakajaa yhdessä netlistassa."""
 
 import numpy as np
 

@@ -66,7 +66,7 @@ valinnainen viimeinen askel (luku 11).
 
 ## Ensimmäinen suunnitelma
 
-Ledin vilkutus on FPGA:n "hei maailma": se todistaa, että kello,
+LEDin vilkutus on FPGA:n "hei maailma": se todistaa, että kello,
 synteesi, nastojen kytkentä ja lataus toimivat.
 
 ```{.systemverilog tiedosto="esimerkit/01-vilkku/vilkku.sv" osa="vilkku"}

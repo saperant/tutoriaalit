@@ -24,7 +24,7 @@ pikaopas [tcl-pikaopas.pdf](https://saperant.github.io/tutoriaalit/materiaalit/t
 10. Tapahtumasilmukka ja korutiinit – rinnakkaiset ajot,
     generaattorit
 11. EDA-skriptauksen mallit – tulkin upottaminen ja turvallinen
-    lapsitulkki, raportin jäsennin, parametrisoitu kulku, argumentit
+    lapsitulkki, raportin jäsennin, parametroitu kulku, argumentit
 12. Työkalut ja testaus – tcltest, `trace`, `time`, tarkistimet
 13. Lopuksi – mallit, nyrkkisäännöt, Tcl 9.0, lähteet
 

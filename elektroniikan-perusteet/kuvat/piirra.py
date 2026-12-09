@@ -28,7 +28,7 @@ ESIMERKIT = Path(__file__).resolve().parent.parent / "esimerkit"
 sys.path.insert(0, str(ESIMERKIT))
 from spice import simuloi  # noqa: E402
 
-# Solmun nimi netlistissä: sama nimi kaaviossa ja .cir-tiedostossa.
+# Solmun nimi netlistassa: sama nimi kaaviossa ja .cir-tiedostossa.
 SOLMU = {"color": HARMAA, "fontsize": 9}
 # Sama usean piirin kaavioissa, jotka ladotaan pienemmässä mittakaavassa.
 ISO_SOLMU = {"color": HARMAA, "fontsize": 12}

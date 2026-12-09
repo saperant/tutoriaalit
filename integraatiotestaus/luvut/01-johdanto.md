@@ -23,7 +23,7 @@ avulla:
 2. Testcontainers: kontin elinkaari, odotus ja oma kuva (luku 3),
 3. pytestin fixturet ja niiden laajuudet konttien kanssa (luku 4),
 4. testidata, migraatiot ja testien eristys (luku 5),
-5. testikaksoiset ja milloin oikea riippuvuus on parempi (luku 6),
+5. testikaksoset ja milloin oikea riippuvuus on parempi (luku 6),
 6. välimuisti ja viestijono oikeita palveluita vasten (luku 7),
 7. verkkovikojen simulointi (luku 8),
 8. sopimustestaus palvelujen välillä (luku 9),

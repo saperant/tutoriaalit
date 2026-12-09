@@ -25,7 +25,7 @@ static void kasittele_term(int signaali)
 
 // @alku valmis
 // Valmiusilmoitus: tiedosto, jota init odottaa. Systemd käyttää samaan
-// tarkoitukseen sd_notify-viestiä (READY=1) UNIX-soketin kautta.
+// tarkoitukseen sd_notify-viestiä (READY=1) Unix-soketin kautta.
 static int ilmoita_valmis(const char *nimi)
 {
     char polku[128];

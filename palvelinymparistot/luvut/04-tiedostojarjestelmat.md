@@ -8,7 +8,7 @@ tilannevedoksia ja huomata, jos data on korruptoitunut.
 
 Tavallinen tiedostojärjestelmä (ext4, XFS) täyttyy, kun joko datalohkot
 tai *inodet* loppuvat. Inode on tiedoston kuvaus: omistaja, oikeudet,
-koko ja lohkojen paikat. ext4 päättää inodien määrän luontihetkellä,
+koko ja lohkojen paikat. ext4 päättää inodejen määrän luontihetkellä,
 ja miljoonat pienet tiedostot (välimuistit, sähköpostijonot,
 istuntotiedostot) voivat käyttää ne loppuun, vaikka tilaa on jäljellä:
 
@@ -189,7 +189,7 @@ erotetaan siksi omaan verkkoonsa ja kahdennetaan (ks.
 
 ## Itsearviointi
 
-- Osaat selittää, miksi tiedostojärjestelmä voi täyttyä inodien
+- Osaat selittää, miksi tiedostojärjestelmä voi täyttyä inodejen
   loppuessa, ja valvoa sitä.
 - Osaat kuvata LVM:n käsitteet ja kertoa, mihin tilannevedosta
   käytetään ja mihin ei.

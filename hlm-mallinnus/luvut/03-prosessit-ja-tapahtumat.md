@@ -37,7 +37,7 @@ Prosessin *staattinen herkkyys* määrätään rakentimessa `sensitive <<`
 | `wait(lista)` | listan tapahtumia (ks. alla) |
 | `wait(10, SC_NS)` | aikaa |
 | `wait(aika, e)` | tapahtumaa, enintään annetun ajan |
-| `wait(SC_ZERO_TIME)` | yhtä delta-sykliä |
+| `wait(SC_ZERO_TIME)` | yhtä deltasykliä |
 
 Tapahtumalista muodostetaan operaattoreilla: `e1 | e2` odottaa kumpaa
 tahansa ja `e1 & e2` molempia, missä järjestyksessä tahansa. Metodissa
@@ -55,7 +55,7 @@ milloin odottajat heräävät:
 - `notify()` on *välitön* ilmoitus: odottajat tulevat ajettaviksi samassa
   arviointivaiheessa, ennen kuin simulaattori päivittää signaalit.
 - `notify(SC_ZERO_TIME)` on *delta-ilmoitus*: odottajat heräävät
-  seuraavassa delta-syklissä, samalla simulaatiohetkellä.
+  seuraavassa deltasyklissä, samalla simulaatiohetkellä.
 - `notify(5, SC_NS)` on *ajastettu* ilmoitus.
 
 Funktio `triggered()` kertoo metodille, mikä tapahtumista herätti sen.

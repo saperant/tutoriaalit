@@ -71,7 +71,7 @@ Kirjat:
 - Fowler, M. *Refactoring: Improving the Design of Existing Code.*
   Toinen painos. Addison-Wesley, 2018.
 - Meszaros, G. *xUnit Test Patterns: Refactoring Test Code.*
-  Addison-Wesley, 2007. (Testihajut, testikaksoisten nimet.)
+  Addison-Wesley, 2007. (Testihajut, testikaksosten nimet.)
 - Khorikov, V. *Unit Testing Principles, Practices, and Patterns.*
   Manning, 2020. (Hyvän testin neljä ominaisuutta.)
 - Myers, G. J., Sandler, C. ja Badgett, T. *The Art of Software

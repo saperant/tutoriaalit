@@ -1,4 +1,4 @@
-"""Autentikoitu salaus kirjastolla: salaus, purku ja muutoksen tunnistus."""
+"""Todennettu salaus kirjastolla: salaus, purku ja muutoksen tunnistus."""
 
 import os
 

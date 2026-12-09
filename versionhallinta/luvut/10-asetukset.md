@@ -100,7 +100,7 @@ muunnetaan työhakemistossa seuraavalla kerralla, kun Git kirjoittaa sen.
   ongelmista. Windowsin skriptit (`*.bat`, `*.cmd`) tarvitsevat CRLF:n.
 - **Koukut nopeiksi.** Yli muutaman sekunnin `pre-commit` ohitetaan
   ennen pitkää. Raskaat tarkistukset kuuluvat `pre-push`iin tai CI:hin.
-- **`.gitignore` ennen ensimmäistä committia.** Vahingossa commitoitu
+- **`.gitignore` ennen ensimmäistä commitia.** Vahingossa commitoitu
   `node_modules` tai `.env` jää historiaan, vaikka se myöhemmin poistetaan.
 - **Mallipohjat.** GitHubin `gitignore`-kokoelma sisältää valmiit
   pohjat useimmille kielille ja työkaluille.

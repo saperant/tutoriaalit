@@ -1,6 +1,6 @@
-# Testikaksoiset vai oikea riippuvuus
+# Testikaksoset vai oikea riippuvuus
 
-*Testikaksoinen* (*test double*) on olio, joka esittää testissä oikeaa
+*Testikaksonen* (*test double*) on olio, joka esittää testissä oikeaa
 riippuvuutta. Gerard Meszarosin jaottelu on vakiintunut, ja sanat
 kannattaa käyttää tarkasti, koska ne kertovat, mitä testi oikeastaan
 tarkistaa:
@@ -14,7 +14,7 @@ tarkistaa:
 | väärennös (*fake*) | toimiva mutta kevyt toteutus | `MuistiVarasto` |
 
 Yksikkötestit käyttävät kaksoisia, jotta testattava koodi saadaan
-eristettyä (luku 2). Kysymys on, milloin kaksoinen on liian suuri
+eristettyä (luku 2). Kysymys on, milloin kaksonen on liian suuri
 yksinkertaistus.
 
 ## Mock tarkistaa vuorovaikutusta
@@ -123,7 +123,7 @@ pyynnöstä).
 
 ## Käytännössä
 
-- Nimeä kaksoiset sen mukaan, mitä ne ovat. "Mock" kaikesta tekee
+- Nimeä kaksoset sen mukaan, mitä ne ovat. "Mock" kaikesta tekee
   testeistä vaikeita lukea.
 - Älä mockaa sitä, mitä et omista: tietokannan ajuria, HTTP-kirjastoa tai
   toisen palvelun asiakasta. Kääri ne omaan rajapintaan ja testaa kääre

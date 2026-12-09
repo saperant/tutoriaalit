@@ -18,13 +18,13 @@ yhdeltä, väylämalli toiselta ja oma oheislaite kolmannelta.
 | aloittaja (*initiator*) | lähettää transaktioita, esim. prosessori tai DMA |
 | kohde (*target*) | vastaa transaktioihin, esim. muisti tai oheislaite |
 | välittäjä (*interconnect*) | kulkee välissä, esim. väylä tai silta |
-| socket | aloittajan tai kohteen liitäntä; sisältää portin ja exportin |
+| soketti (*socket*) | aloittajan tai kohteen liitäntä; sisältää portin ja exportin |
 | eteenpäin (*forward path*) | kutsut aloittajalta kohteelle |
 | taaksepäin (*backward path*) | kutsut kohteelta aloittajalle |
 | *generic payload* | standardoitu transaktio-olio |
 | *base protocol* | säännöt, joita generic payload ja vaiheet noudattavat |
 
-```{.dot otsikko="Aloittaja, välittäjä ja kohde socketeineen. Yhtenäinen nuoli on eteenpäin kulkeva polku, jota pitkin b_transport-kutsu etenee ja palaa; katkoviiva on taaksepäin kulkeva polku, jota kohde käyttää AT-tyylin vaiheisiin ja DMI:n mitätöintiin."}
+```{.dot otsikko="Aloittaja, välittäjä ja kohde soketteineen. Yhtenäinen nuoli on eteenpäin kulkeva polku, jota pitkin b_transport-kutsu etenee ja palaa; katkoviiva on taaksepäin kulkeva polku, jota kohde käyttää AT-tyylin vaiheisiin ja DMI:n mitätöintiin."}
 digraph {
   rankdir=LR; nodesep=0.3; ranksep=0.7;
   node [shape=box, height=0.4];
@@ -75,9 +75,9 @@ kuin transaktio on kesken.
 
 ## Aloittaja
 
-Aloittajan socket `simple_initiator_socket` on apuluokka (*convenience
+Aloittajan soketti `simple_initiator_socket` on apuluokka (*convenience
 socket*) kirjastosta `tlm_utils`. Aloittaja luo payloadin, täyttää sen ja
-kutsuu socketin kautta kohteen `b_transport`-funktiota:
+kutsuu soketin kautta kohteen `b_transport`-funktiota:
 
 ```{.cpp tiedosto="esimerkit/09-tlm-muisti/main.cpp" osa="aloittaja"}
 ```
@@ -97,7 +97,7 @@ synkronoida. Luku 9 käyttää tätä hyväksi ja synkronoi vain harvoin.
 ## Kohde
 
 Muistimalli on hakemistossa `mallit`, koska myöhemmät luvut käyttävät
-sitä. Socketille rekisteröidään toteutukset, jotka socket kutsuu:
+sitä. Soketille rekisteröidään toteutukset, jotka soketti kutsuu:
 
 ```{.cpp tiedosto="esimerkit/mallit/muisti.hpp" osa="muisti"}
 ```
@@ -122,7 +122,7 @@ jota käsitellään luvussa 9.
 ```
 
 Pääohjelma luo 4 kt:n muistin (lukuviive 20 ns, kirjoitusviive 30 ns) ja
-kytkee aloittajan socketin suoraan muistin sockettiin:
+kytkee aloittajan soketin suoraan muistin sokettiin:
 `aloittaja.socket.bind(muisti.socket)`.
 
 ```{.tuloste tiedosto="esimerkit/09-tlm-muisti/odotettu"}
@@ -174,7 +174,7 @@ poikkeukseksi (*bus fault*) samoin kuin oikea prosessori.
 ## Itsearviointi
 
 - Osaat täyttää generic payloadin luku- ja kirjoitustransaktiota varten
-  ja kutsua `b_transport`ia aloittajan socketin kautta.
+  ja kutsua `b_transport`ia aloittajan soketin kautta.
 - Osaat toteuttaa kohteen, joka tarkistaa pyynnön, siirtää datan,
   annotoi viiveen ja asettaa vastauksen tilan.
 - Osaat selittää ajan annotoinnin: kuka lisää viiveen ja kuka odottaa

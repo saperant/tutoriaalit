@@ -82,7 +82,7 @@ Kotlin käyttää samaa JVM:ää kuin Java, joten samat asiat ovat kalliita
   tilakoneen tila, ja keskeytetty korutiini on kekoon tallennettu olio.
 
 Halpoja ovat sen sijaan `data class`, `val`-ominaisuudet (getteri
-inlinataan JIT:ssä), `when`, laajennusfunktiot (staattisia metodeja),
+inlinoidaan JIT:ssä), `when`, laajennusfunktiot (staattisia metodeja),
 `value class` (ei oliota useimmissa käytöissä) ja merkkijonopohjat
 (`StringBuilder`).
 

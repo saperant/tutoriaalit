@@ -264,7 +264,7 @@ klassinen ansa.
   `/proc` on, ja mihin oman ohjelman asetukset ja lokit kuuluvat.
 - Osaat käyttää jokerimerkkejä ja aaltosulkulaajennusta ja tiedät,
   että kuori laajentaa ne ennen komennon käynnistymistä.
-- Osaat selittää kovan ja symbolisen linkin eron inodien avulla ja
+- Osaat selittää kovan ja symbolisen linkin eron inodejen avulla ja
   miksi `mv` korvaa tiedoston atomisesti.
 - Osaat käsitellä tiedostonimiä, joissa on välilyöntejä tai jotka
   alkavat viivalla.

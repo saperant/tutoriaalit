@@ -8,7 +8,7 @@ samat bitit kuin tuleva laitteisto, ja siksi sitä voi käyttää RTL:n
 referenssinä (luku 13). Tämä luku päättää signaalitason osuuden:
 tyypit kuuluvat SystemC:n ytimeen kuten kanavatkin, mutta niitä
 käytetään seuraavan kerran vasta, kun malli luvussa 13 asetetaan RTL:n
-rinnalle. Luvun 5 lopussa esitelty socket jatkuu luvussa 7. SystemC:n
+rinnalle. Luvun 5 lopussa esitelty soketti jatkuu luvussa 7. SystemC:n
 tietotyypit ovat nimiavaruudessa `sc_dt`.
 
 | Tyyppi | Leveys | Arvot | Käyttö |

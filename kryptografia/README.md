@@ -22,7 +22,7 @@ Valmiit dokumentit:
 2. Satunnaisuus – Mersenne Twisterin ennustaminen, `secrets`
 3. Symmetrinen salaus – hyökkäysmallit, toimintatilat, ECB:n vuoto
    kuvana, muokattavuus, noncen toisto
-4. Autentikoitu salaus – AES-GCM, ChaCha20-Poly1305, liitetty data,
+4. Todennettu salaus – AES-GCM, ChaCha20-Poly1305, liitetty data,
    toisto ja järjestys, kirjekuorisalaus
 5. Tiivisteet, MAC ja HKDF – pituuslaajennus, HMAC, avainten johtaminen
 6. Salasanojen tallennus – suola, Argon2id, scrypt, bcrypt, pippuri

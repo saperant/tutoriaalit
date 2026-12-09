@@ -220,7 +220,9 @@ joka varmistaa, että
 `make oikoluku` tarkistaa paketin Markdown-tiedostojen proosan Voikolla
 (`yhteiset/oikoluku.py`). Aja se ennen kuin viet muutoksen
 versionhallintaan. Tarkistus ei kuulu `make testaa` -kohteeseen, koska
-se vaatii Voikon asennuksen.
+se vaatii Voikon asennuksen. CI ajaa oikoluvun kaikille
+Markdown-tiedostoille jokaisella muutoksella, ja tuntematon sana kaataa
+ajon.
 
 - Korjaa kirjoitusvirheet. Epävarmoissa tapauksissa ratkaisee
   Kielitoimiston sanakirja: jos sanalla on siellä vakiintunut asu,
@@ -231,3 +233,27 @@ se vaatii Voikon asennuksen.
   vieraskieliset sanat taivutusmuotoineen, ei kirjoitusvirheitä.
 - Tunnisteet ja komennot kirjoitetaan koodina (`` `git rebase` ``),
   jolloin niitä ei oikolueta.
+- Samasta sanasta käytetään yhtä asua. Vanhat rinnakkaismuodot on
+  poistettu sanalistasta, joten oikoluku huomauttaa niistä. Älä lisää
+  niitä takaisin, vaan käytä alla olevaa muotoa.
+
+| Käytä | Älä käytä | Peruste |
+|-------|-----------|---------|
+| netlista, netlistan, netlistassa | `netlisti`, `netlistissä` | suomen *lista* |
+| parametroida, parametrointi | `parametrisoida` | lyhyempi johdin, kuten *standardoida* |
+| instansioida | `instantioida` | suomen *instanssi* |
+| inlinoida, inlinointi | `inlinata` | vierasverbin johdin `-oida` |
+| commit, commitin, commitia, commitiin | `committia`, `committiin` | sitaattilaina: ei astevaihtelua |
+| soketti (myös TLM) | `socketin`, `socketit` | mukautettu laina |
+| binni (FFT) | `binin`, `binejä` | mukautettu laina, kuten *bitti* |
+| mock, mockata, mockaus | `mokki`, `mokata` | *mokata* tarkoittaa möhlimistä |
+| testikaksonen | `testikaksoinen` | suomen *kaksonen* |
+| multiplekseri, multipleksointi | `multipleksori`, `multipleksaus` | vakiintunut asu |
+| deltasykli, dataluokka | `delta-sykli`, `data-luokka` | yhdyssana ilman yhdysmerkkiä |
+| käsinlasku | `käsilasku` | lasketaan käsin |
+| ajon aikana | `ajonaikana` | kaksi sanaa; adjektiivi on *ajonaikainen* |
+| todennus, todennettu salaus | `autentikointi` | suomenkielinen termi |
+| sarjallistus | `serialisointi` | suomenkielinen termi |
+| Unix (otsikoissa lähteen mukaan) | `UNIX-soketti` | yleisnimenä pienin kirjaimin |
+| NMOS, PMOS | `nMOS`, `pMOS` | sama asu kuin lyhenteellä CMOS |
+| Thévenin | `Thevenin` | nimen alkuperäinen asu |

@@ -155,7 +155,7 @@ Resepti näyttää tekstitason elementit:
   div-sivun kaltaisia merkitysvirheitä, joten katselmointi tarvitaan
   silti.
 - **Komponenttikirjastot noudattavat samoja sääntöjä.** Reactin,
-  Vuen tai Sveltin komponentti tuottaa lopulta HTML:ää. Komponentin
+  Vuen tai Svelten komponentti tuottaa lopulta HTML:ää. Komponentin
   juurielementti valitaan samoin perustein kuin käsin kirjoitetussa
   sivussa.
 

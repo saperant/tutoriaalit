@@ -72,7 +72,7 @@ $D_\perp \approx \tfrac12 Uh\,\sin\alpha\cos\alpha\,(\sin\alpha +
 # Työnkulku
 
 1. Kysymys: mikä suure, millä tarkkuudella.
-2. Reynoldsin ja Machin luku, käsilasku suuruusluokasta.
+2. Reynoldsin ja Machin luku, käsinlasku suuruusluokasta.
 3. Alue ja reunaehdot: reunat kauas, oikea sisäänvirtausprofiili.
 4. Hila: tiheä rajakerroksiin ja vanaan; $y^+$ mallin mukaan.
 5. Kaaviot: rajoitettu toinen kertaluku; aika-askel Courantin luvusta.

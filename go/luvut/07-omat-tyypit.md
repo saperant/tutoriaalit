@@ -66,7 +66,7 @@ Rajapinnan toteuttavan tyypin voi koostaa toisen ympärille. Tämä
 ```{.tuloste tiedosto="esimerkit/07-rajapinnat.odotettu"}
 ```
 
-Tyyppivarmistus `w.(T)` tarkistaa ajonaikana, onko rajapinnan
+Tyyppivarmistus `w.(T)` tarkistaa ajon aikana, onko rajapinnan
 takana tyyppi `T` tai toteuttaako se rajapinnan `T`. Muoto `v, ok :=`
 ei kaadu. Tällä tavoin esimerkiksi `io.Copy` tarkistaa, osaako kohde
 kopioinnin itse tehokkaammin (`io.ReaderFrom`).

@@ -38,7 +38,7 @@ import paineanturi  # noqa: E402
 import uunimittaus  # noqa: E402
 from spice import simuloi  # noqa: E402
 
-# Solmun nimi netlistissä: sama nimi kaaviossa ja .cir-tiedostossa.
+# Solmun nimi netlistassa: sama nimi kaaviossa ja .cir-tiedostossa.
 SOLMU = {"color": HARMAA, "fontsize": 10}
 plt.rcParams.update({"font.size": 9, "axes.grid": True, "grid.alpha": 0.3,
                      "figure.dpi": 100, "savefig.dpi": 200,

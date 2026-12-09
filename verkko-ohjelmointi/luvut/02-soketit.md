@@ -3,7 +3,7 @@
 Soketti on yhteyden päätepiste, jonka ydin antaa ohjelmalle
 tiedostokuvaajana. Berkeleyn sokettirajapinta syntyi 4.2BSD:ssä
 vuonna 1983, ja se on sittemmin standardoitu POSIXissa. Sama rajapinta
-palvelee TCP:tä, UDP:tä, UNIX-soketteja ja monia muita protokollia:
+palvelee TCP:tä, UDP:tä, Unix-soketteja ja monia muita protokollia:
 `socket`-kutsun kolme argumenttia valitsevat osoiteperheen, soketin
 tyypin ja protokollan.
 
@@ -48,7 +48,7 @@ digraph {
 
 Asiakas ei tarvitse `bind`-kutsua, koska ydin valitsee sille osoitteen
 ja portin. Sama rajapinta kattaa myös saman koneen prosessien väliset
-UNIX-soketit, joilla voi lisäksi siirtää avoimen tiedostokuvaajan
+Unix-soketit, joilla voi lisäksi siirtää avoimen tiedostokuvaajan
 prosessilta toiselle (`SCM_RIGHTS`, taito *Käyttöjärjestelmät*).
 
 ## Palvelin ja asiakas

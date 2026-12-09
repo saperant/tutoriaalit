@@ -66,7 +66,7 @@ että palvelimella on yksi commit, jota ei ole paikallisesti, ja
 
 Jos Olli pushaa ensin, Ainon push hylätään. Palvelin hyväksyy vain
 pikakelauksen, jottei kenenkään työ katoa. Aino hakee muutokset ja
-toistaa omat committinsa niiden päälle (`pull --rebase`, luku *Rebase ja
+toistaa omat commitinsa niiden päälle (`pull --rebase`, luku *Rebase ja
 historian siistiminen*). Sen jälkeen push onnistuu ja historia pysyy
 suorana:
 

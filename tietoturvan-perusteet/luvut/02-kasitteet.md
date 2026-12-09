@@ -118,7 +118,7 @@ useassa kerroksessa ja ne ovat toisistaan riippumattomia. Esimerkiksi
 verkkokaupan asiakastietoja suojaavat
 
 1. palomuuri, joka päästää tietokantaan vain sovelluspalvelimen,
-2. sovelluksen parametrisoidut kyselyt (ei SQL-injektiota),
+2. sovelluksen parametroidut kyselyt (ei SQL-injektiota),
 3. tietokantatunnus, jolla on vain tarvittavat oikeudet,
 4. levyn ja varmuuskopioiden salaus,
 5. lokit ja hälytykset, jotka paljastavat poikkeavan tiedonsiirron.

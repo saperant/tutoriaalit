@@ -3,7 +3,7 @@
 Sovelluksen testaaminen oikeita riippuvuuksia vasten kertakäyttöisissä
 konteissa: testipyramidi ja saumat, joita yksikkötesti ei näe,
 Testcontainersin kontit ja odotusstrategiat, pytest-fixturet ja
-laajuudet, migraatiot ja testien eristys, testikaksoiset ja
+laajuudet, migraatiot ja testien eristys, testikaksoset ja
 sopimustestein todennetut väärennökset, välimuisti ja viestijono,
 verkkovikojen simulointi, palvelujen välinen sopimustestaus sekä
 integraatiotestit CI:ssä. Valmis dokumentti:
@@ -21,7 +21,7 @@ Esitiedot: taidot *SQL ja relaatiotietokannat*, *Kontit ja pilvi-infrastruktuuri
 3. Testcontainers – elinkaari, odotusstrategiat, moduulit, oma kuva
 4. Pytest-fixturet ja konttien elinkaari – laajuudet, transaktio testille
 5. Testidata, migraatiot ja eristys – peruutus, tyhjennys, pohjakanta
-6. Testikaksoiset vai oikea riippuvuus – mock, väärennös, sopimustestit
+6. Testikaksoset vai oikea riippuvuus – mock, väärennös, sopimustestit
 7. Välimuisti ja viestijonot – Redis, Redis Streams, vähintään kerran
 8. Verkkovikojen simulointi – vikaproxy, aikarajat, yhteysallas
 9. Sopimustestaus – kuluttajavetoinen sopimus, JSON Schema, Pact

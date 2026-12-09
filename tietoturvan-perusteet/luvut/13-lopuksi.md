@@ -7,7 +7,7 @@
 2. **Kaikki luottamusrajan yli tuleva on hyökkääjän hallinnassa.**
    Jäsennä se reunalla tyypitetyksi arvoksi sallittujen arvojen
    perusteella.
-3. **Erota data ja koodi.** Parametrisoidut kyselyt, argumenttilistat,
+3. **Erota data ja koodi.** Parametroidut kyselyt, argumenttilistat,
    automaattinen koodaus, ei koodia suorittavia sarjallistusmuotoja.
 4. **Tarkista jokainen pääsy palvelimella**, myös objektin
    omistajuus.

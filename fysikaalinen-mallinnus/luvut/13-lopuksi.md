@@ -9,7 +9,7 @@ rajattiin pois, ja ohjaa eteenpäin.
 1. **Kysymys.** Mikä suure halutaan ja millä tarkkuudella? Suurin
    lämpötila, pään taipuma ja alin ominaistaajuus vaativat eri mallin
    ja eri verkon.
-2. **Käsilasku.** Suuruusluokka dimensiottomista luvuista ja
+2. **Käsinlasku.** Suuruusluokka dimensiottomista luvuista ja
    yksinkertaisista kaavoista: $L^2/\alpha$, palkkiteoria,
    lämpövastukset. Jos Biot'n luku on pieni tai rakenne on palkki,
    malli voi olla valmis tässä.
@@ -21,7 +21,7 @@ rajattiin pois, ja ohjaa eteenpäin.
    siellä, missä ratkaisu muuttuu.
 5. **Ratkaisu.** Diffuusio implisiittisesti, aallot eksplisiittisesti
    CFL-ehdon sisällä, tasapaino suoralla harvalla ratkaisijalla.
-6. **Tarkistus.** Tase, symmetria, vertailu käsilaskuun. Kolme verkkoa
+6. **Tarkistus.** Tase, symmetria, vertailu käsinlaskuun. Kolme verkkoa
    ja virhearvio. Singulaariset suureet tunnistetaan ja jätetään
    raportoimatta.
 7. **Tulos.** Luku, virhearvio ja oletukset samassa lauseessa.

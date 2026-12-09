@@ -143,7 +143,7 @@ ajetaan komennolla `cargo test --doc`:
 ```{.tuloste tiedosto="esimerkit/13-kesto/testit.odotettu"}
 ```
 
-Lintti `missing_docs` varoittaa jokaisesta julkisesta nimestä, jolla ei
+Lint `missing_docs` varoittaa jokaisesta julkisesta nimestä, jolla ei
 ole dokumentaatiota, myös `enum`-tyypin muunnelmista ja rakenteen
 julkisista kentistä. Se kytketään päälle `Cargo.toml`-tiedostossa tai
 craten alussa attribuutilla `#![warn(missing_docs)]`:

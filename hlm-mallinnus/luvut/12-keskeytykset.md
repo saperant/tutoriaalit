@@ -269,7 +269,7 @@ merkki virheestä: tulos ei saa riippua kvantista.
 Sääntö on yleinen: irrotettu aloittaja synkronoi ennen kuin se lukee
 signaalia, jonka arvoon sen oma aiempi transaktio vaikuttaa. Laitteen
 ei auta kirjoittaa linjaa suoraan `b_transport`issa, koska signaalin
-uusi arvo tulee näkyviin vasta seuraavassa delta-syklissä, eikä
+uusi arvo tulee näkyviin vasta seuraavassa deltasyklissä, eikä
 keskeytymättä jatkava prosessori päästä simulaattoria sinne.
 
 ## Käytännössä

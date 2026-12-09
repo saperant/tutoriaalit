@@ -140,7 +140,7 @@ riippuvuuksien hallinnan ja paketoinnin.
   kuin oma päivämäärälaskenta, joka unohtaa karkausvuodet.
 - **Ulkoinen kirjasto on riippuvuus**, jota pitää päivittää ja
   arvioida. Pieneen tehtävään standardikirjasto riittää yleensä.
-- **Ajasta ja satunnaisuudesta riippuva koodi parametrisoidaan**, jotta
+- **Ajasta ja satunnaisuudesta riippuva koodi parametroidaan**, jotta
   sen voi testata.
 
 ## Itsearviointi

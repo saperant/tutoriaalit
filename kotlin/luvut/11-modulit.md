@@ -121,7 +121,7 @@ luokkina ja metodeina, ja annotaatiot hienosäätävät tulosta.
 
 Java-kutsujalle näkyvät myös Kotlinin null-tiedot: kääntäjä lisää
 `@NotNull`- ja `@Nullable`-annotaatiot ja tarkistaa julkisten
-funktioiden ei-null-parametrit ajonaikana.
+funktioiden ei-null-parametrit ajon aikana.
 
 ## Käytännössä
 
@@ -137,7 +137,7 @@ funktioiden ei-null-parametrit ajonaikana.
   Kun Kotlin kutsuu Javaa, kääri Java-rajapinta ohueksi Kotlin-
   kerrokseksi, jossa nullable-tiedot ovat tarkkoja.
 - **Hinta:** julkisen funktion jokainen ei-null-parametri tarkistetaan
-  ajonaikana (`Intrinsics.checkNotNullParameter`). Tarkistus on halpa,
+  ajon aikana (`Intrinsics.checkNotNullParameter`). Tarkistus on halpa,
   ja JIT poistaa sen usein.
 - **Sudenkuoppa:** `internal`-jäsenen nimi sekoitetaan tavukoodissa,
   joten Java-koodi näkee sen oudolla nimellä. Se ei ole tarkoitettu

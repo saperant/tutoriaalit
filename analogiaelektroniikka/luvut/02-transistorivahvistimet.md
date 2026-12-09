@@ -22,7 +22,7 @@ toimintapisteen; kondensaattorit erottavat tasajännitteen signaalista
 ja ohittavat Re:n signaalitaajuuksilla.](kuvat/ce-vahvistin.png){width=62%}
 
 Toimintapisteen laskussa kondensaattorit ovat katkoja. Kantaa ohjaava
-jakaja korvataan Theveninin vastineella: jännite
+jakaja korvataan Théveninin vastineella: jännite
 $U_{th} = U_{cc} R_2 / (R_1 + R_2)$ ja sarjaresistanssi $R_1 \parallel
 R_2$. Kanta–emitterijännite on noin 0,65 ... 0,7 V, ja emitterivastuksen
 näkyy kannalle $(\beta + 1)$-kertaisena, koska sen läpi kulkee sekä kanta-
@@ -66,7 +66,7 @@ pienenee ja virta palaa takaisin. Kun $(\beta + 1) R_e \gg R_1
 $(U_{th} - U_{BE})/R_e$ eikä riipu vahvistuksesta lainkaan.
 
 Esimerkki simuloi molemmat piirit yhdeksällä yhdistelmällä: `BF` 100, 200
-ja 400 sekä lämpötilat 0, 27 ja 85 °C. Netlist rakennetaan Pythonissa,
+ja 400 sekä lämpötilat 0, 27 ja 85 °C. Netlista rakennetaan Pythonissa,
 ja mallista vaihdetaan vain `BF`:
 
 ```{.python tiedosto="esimerkit/02-herkkyys.py" osa="piirit"}
@@ -177,7 +177,7 @@ otetaan emitteriltä.](kuvat/seuraaja.png){width=66%}
 
 Lähtöresistanssi mitataan kuten laboratoriossa: vahvistus kuormittamatta
 ja tunnetulla kuormalla, ja niiden suhteesta ratkaistaan sisäinen
-resistanssi. Netlist tekee molemmat ajot `alterparam`-komennolla.
+resistanssi. Netlista tekee molemmat ajot `alterparam`-komennolla.
 
 ```{.python tiedosto="esimerkit/02-seuraaja.py" osa="mittaus"}
 ```
@@ -287,7 +287,7 @@ tämä on *offsetjännite*. Kantojen tarvitsema virta on vahvistimen
   vähintään 1 V. Tarkista simuloimalla vahvistuksen ja lämpötilan
   ääripäillä.
 - Laske vahvistus piensignaalimallista, mutta tarkista simuloimalla.
-  Käsilasku kertoo, *mikä* määrää vahvistuksen; simulaattori kertoo
+  Käsinlasku kertoo, *mikä* määrää vahvistuksen; simulaattori kertoo
   tarkemman arvon ja kaistanleveyden.
 - Valitse degeneroitu (osittain ohittamaton) emitterivastus, kun
   tarvitset toistettavan vahvistuksen ja pienen vääristymän. Suuri
@@ -304,7 +304,7 @@ tämä on *offsetjännite*. Kantojen tarvitsema virta on vahvistimen
 ## Itsearviointi
 
 - Osaat laskea bipolaaritransistorivahvistimen toimintapisteen
-  Theveninin vastineen avulla ja tarkistaa sen simuloimalla.
+  Théveninin vastineen avulla ja tarkistaa sen simuloimalla.
 - Osaat selittää, miksi emitterivastus vakauttaa toimintapisteen, ja
   osoittaa sen simuloimalla vahvistuksen ja lämpötilan vaihtelun.
 - Osaat laskea piensignaalimallin parametrit $g_m$, $r_\pi$ ja $r_o$

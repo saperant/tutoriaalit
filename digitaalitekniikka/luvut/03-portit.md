@@ -63,13 +63,13 @@ Nykyiset digitaalipiirit tehdään CMOS-tekniikalla (complementary
 metal–oxide–semiconductor). Transistoria voi tällä tasolla ajatella
 kytkimenä:
 
-- **nMOS** johtaa, kun sen hilalla on 1. Se vetää lähtöä hyvin kohti
+- **NMOS** johtaa, kun sen hilalla on 1. Se vetää lähtöä hyvin kohti
   nollaa.
-- **pMOS** johtaa, kun sen hilalla on 0. Se vetää lähtöä hyvin kohti
+- **PMOS** johtaa, kun sen hilalla on 0. Se vetää lähtöä hyvin kohti
   ykköstä.
 
-CMOS-portissa on kaksi verkkoa: pMOS-transistoreista koottu
-*ylösvetoverkko* käyttöjännitteeseen ja nMOS-transistoreista koottu
+CMOS-portissa on kaksi verkkoa: PMOS-transistoreista koottu
+*ylösvetoverkko* käyttöjännitteeseen ja NMOS-transistoreista koottu
 *alasvetoverkko* maahan. Verkot ovat toistensa duaaleja: missä toisessa
 on sarjakytkentä, toisessa on rinnankytkentä.
 
@@ -77,11 +77,11 @@ on sarjakytkentä, toisessa on rinnankytkentä.
 ```
 
 Invertterissä kumpaakin verkkoa on yksi transistori. NAND-portissa
-alasveto on kaksi nMOS-transistoria sarjassa (molempien tulojen on
-oltava 1) ja ylösveto kaksi pMOS-transistoria rinnan (riittää, että
+alasveto on kaksi NMOS-transistoria sarjassa (molempien tulojen on
+oltava 1) ja ylösveto kaksi PMOS-transistoria rinnan (riittää, että
 jompikumpi tulo on 0):
 
-![Invertteri ja NAND-portti transistoreina. pMOS-transistorin hilalla
+![Invertteri ja NAND-portti transistoreina. PMOS-transistorin hilalla
 on ympyrä: se johtaa, kun hilalla on 0.](kuvat/cmos.png){width=78%}
 
 Sama rakenne Python-mallina:

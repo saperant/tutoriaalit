@@ -58,7 +58,7 @@ class SqliteTuoteVarasto:
 
 # @alku muisti
 class MuistiTuoteVarasto:
-    """Testikaksoinen: nopea, mutta ei tarkista SQL:ää eikä rajoitteita."""
+    """Testikaksonen: nopea, mutta ei tarkista SQL:ää eikä rajoitteita."""
 
     def __init__(self) -> None:
         self._tuotteet: dict[str, Tuote] = {}

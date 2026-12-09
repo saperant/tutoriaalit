@@ -25,7 +25,7 @@ ja pikaopas
 8. NumPy mittausdatalle – tietotyypit, broadcast, maskit, analyysi,
    rakenteiset tietotyypit
 9. Kuvaajat tiedostoon – matplotlibin olio-rajapinta
-10. Testaus – kellon ja ympäristön eristäminen, parametrisointi,
+10. Testaus – kellon ja ympäristön eristäminen, parametrointi,
     doctest, tilannekuvat
 11. Lopuksi – nyrkkisäännöt ja lähteet
 

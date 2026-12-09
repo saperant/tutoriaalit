@@ -174,7 +174,7 @@ kymmeniä tai satoja jaksoja, koska se ei voi tulla välimuistista.
   heti.
 - **Ytimen versiot ja laajennukset ovat sopimus.** Kääntäjän `-march`
   on kirjoitettava ytimen todellisten ominaisuuksien mukaan. RISC-V:n
-  `misa`-CSR kertoo laajennukset ajonaikana, ja käynnistyskoodi voi
+  `misa`-CSR kertoo laajennukset ajon aikana, ja käynnistyskoodi voi
   tarkistaa sen.
 
 ## Itsearviointi

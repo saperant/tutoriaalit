@@ -30,7 +30,7 @@ taulukko.
 ## Parametrit
 
 `addrmap dma #(longint unsigned KANAVIA = 4)` tekee kanavamäärästä
-parametrin oletusarvoineen. Parametri annetaan instantioinnissa
+parametrin oletusarvoineen. Parametri annetaan instansioinnissa
 (`dma #(.KANAVIA(2)) DMA0`), komentorivillä (`peakrdl ... -P
 KANAVIA=2`) tai Pythonista elaborointiin:
 
@@ -116,7 +116,7 @@ kenenkään aikomusta.
 
 - Osaat kuvata toistuvan rekisteriryhmän taulukkona osoitteineen ja
   askelineen.
-- Osaat parametroida kuvauksen ja antaa parametrin instantioinnissa,
+- Osaat parametroida kuvauksen ja antaa parametrin instansioinnissa,
   komentorivillä tai Pythonista.
 - Osaat määritellä oman ominaisuuden tyyppeineen ja käyttää sitä omassa
   generaattorissa.

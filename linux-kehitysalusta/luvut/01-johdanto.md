@@ -12,7 +12,7 @@ ylläpidon Ansiblella.
 
 ## Esitiedot ja rajaus
 
-Tutoriaali olettaa taidon *Komentorivi ja Linux* (shelli, tiedostot,
+Tutoriaali olettaa taidon *Komentorivi ja Linux* (komentotulkki, tiedostot,
 prosessit, oikeudet). Esimerkit ovat shell-skriptejä ja
 konfiguraatiotiedostoja.
 

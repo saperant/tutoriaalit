@@ -44,12 +44,12 @@ subtitle: Pikaopas · SystemC 2.3, TLM-2.0 ja virtuaaliprototyypit
 | `wait(e)` | tapahtumaa |
 | `wait(t)` | aikaa |
 | `wait(t, e)` | tapahtumaa aikarajalla; `e.triggered()` |
-| `wait(SC_ZERO_TIME)` | yhtä delta-sykliä |
+| `wait(SC_ZERO_TIME)` | yhtä deltasykliä |
 
 | Ilmoitus | Odottaja herää |
 |----------|----------------|
 | `e.notify()` | samassa arviointivaiheessa |
-| `e.notify(SC_ZERO_TIME)` | seuraavassa delta-syklissä |
+| `e.notify(SC_ZERO_TIME)` | seuraavassa deltasyklissä |
 | `e.notify(t)` | ajan `t` kuluttua |
 
 Tapahtumalla ei ole muistia: tila ensin, sitten odotus.
@@ -70,7 +70,7 @@ Tapahtumalla ei ole muistia: tila ensin, sitten odotus.
 | `sc_start()`, `sc_start(t)` | simuloi loppuun tai ajan `t` |
 | `sc_stop()` | pysäyttää |
 | `sc_time_stamp()` | nykyinen aika |
-| `sc_delta_count()` | delta-syklien laskuri |
+| `sc_delta_count()` | deltasyklien laskuri |
 | `sc_set_time_resolution(1, SC_PS)` | ennen ensimmäistä aikaa |
 
 # Kanavat
@@ -116,7 +116,7 @@ log₂ N vartijabittiä.
 | vastaus | `set_response_status(...)`, `is_response_error()` |
 | DMI-vihje | `set_dmi_allowed(true)`, `is_dmi_allowed()` |
 
-| Socket (`tlm_utils`) | Käyttö |
+| Soketti (`tlm_utils`) | Käyttö |
 |----------------------|--------|
 | `simple_initiator_socket<M>` | aloittaja |
 | `simple_target_socket<M>` | kohde; `register_b_transport` ym. |

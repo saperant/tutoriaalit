@@ -24,7 +24,7 @@ Vahvistimen tehtävä on vahvistaa eroa ja jättää yhteinen osa
 huomiotta. Kykyä mitataan *yhteismuotoisen vaimennuksen suhteella*
 (CMRR), joka on erovahvistuksen ja yhteismuotoisen vahvistuksen suhde
 desibeleinä. Yksinkertaisin kytkentä on yhden operaatiovahvistimen
-erovahvistin, jossa on neljä vastusta. Netlistissä siitä on kolme
+erovahvistin, jossa on neljä vastusta. Netlistassa siitä on kolme
 kopiota, ja operaatiovahvistin on ihanteellinen, jotta vain vastusten
 vaikutus näkyy:
 

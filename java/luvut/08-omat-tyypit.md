@@ -130,7 +130,7 @@ niitä ei voi unohtaa. Rakentajan konstruktori on yksityinen.
 ## Geneerisyys
 
 Geneeriset tyypit ja metodit (`List<T>`, `<T> T suurin(...)`)
-tarkistetaan käännösaikana, mutta ajonaikana tyyppiparametrit
+tarkistetaan käännösaikana, mutta ajon aikana tyyppiparametrit
 poistetaan (*type erasure*): `List<Integer>` ja `List<String>` ovat sama
 luokka. Siksi `new T()`, `T[]` ja `instanceof List<String>` eivät ole
 mahdollisia, eikä primitiivi kelpaa tyyppiparametriksi.

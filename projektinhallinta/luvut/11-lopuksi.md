@@ -15,7 +15,7 @@ että väärä suunta huomataan ajoissa.
    sitoudu sitten.
 3. **Hae palautetta niin usein kuin se on halpaa, ja tee siitä
    halvempaa.** Erän koko on taloudellinen valinta.
-4. **Riskialtein asia ensin.** Epävarmuus pienenee tekemällä, ei
+4. **Riskialttein asia ensin.** Epävarmuus pienenee tekemällä, ei
    odottamalla.
 5. **Rajaa keskeneräistä työtä.** Läpimenoaika on keskeneräinen työ
    jaettuna läpäisyllä.

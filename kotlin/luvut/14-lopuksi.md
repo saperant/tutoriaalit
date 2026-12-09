@@ -67,7 +67,7 @@ säännöt ja hinnat yhteen paikkaan ja kertoo, mistä jatkaa.
 | Tarve | Kirjasto |
 |-------|----------|
 | Korutiinit, `Flow` | [kotlinx.coroutines](https://github.com/Kotlin/kotlinx.coroutines) |
-| Serialisointi (JSON, CBOR) | [kotlinx.serialization](https://github.com/Kotlin/kotlinx.serialization) |
+| Sarjallistus (JSON, CBOR) | [kotlinx.serialization](https://github.com/Kotlin/kotlinx.serialization) |
 | Päivämäärät monialustaisesti | [kotlinx-datetime](https://github.com/Kotlin/kotlinx-datetime) |
 | Verkkopalvelin ja -asiakas | [Ktor](https://ktor.io/) |
 | Palvelinsovellukset | [Spring Boot ja Kotlin](https://spring.io/guides/tutorials/spring-boot-kotlin) |

@@ -58,7 +58,7 @@ Virheet jakautuvat kolmeen ryhmään, joita käsitellään eri tavoin:
 
 Asiakkaan voi testata oikeaa palvelinta vastaan: testi käynnistää
 palvelimen satunnaiseen porttiin (`listen(0)`) ja sulkee sen lopuksi.
-Tällainen integraatiotesti löytää virheet, jotka mokatussa testissä
+Tällainen integraatiotesti löytää virheet, jotka mockatussa testissä
 jäävät piiloon, kuten väärän osoitteen tai otsakkeen.
 
 ```{.typescript tiedosto="esimerkit/src/07-verkko/asiakas.test.ts" osa="integraatio"}

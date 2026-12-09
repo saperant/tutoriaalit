@@ -19,9 +19,9 @@ Kuvaus koostuu sisäkkäisistä komponenteista:
 | `mem` | muistialue, esimerkiksi puskuri | (ei kenttiä) |
 | `signal` | kuvauksen ulkopuolinen signaali, esim. nollaus | ominaisuuksia |
 
-Komponentti voidaan *määritellä* nimellä ja *instantioida* useasti
+Komponentti voidaan *määritellä* nimellä ja *instansioida* useasti
 (`reg ohjaus { ... }; ohjaus CTRL0; ohjaus CTRL1;`) tai määritellä ja
-instantioida samalla kertaa nimettömänä, kuten tämän luvun
+instansioida samalla kertaa nimettömänä, kuten tämän luvun
 esimerkeissä. Nimetty määrittely kannattaa, kun sama rakenne toistuu.
 
 Ajastimen kuvauksen alku:

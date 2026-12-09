@@ -106,7 +106,7 @@ painikkeesta. Maven kirjoittaa raportin hakemistoon
 ```{.tuloste tiedosto="esimerkit/10-toimitus.odotettu"}
 ```
 
-Parametrisoitu testi ajetaan kerran jokaisella rivillä, joten testejä
+Parametroitu testi ajetaan kerran jokaisella rivillä, joten testejä
 on seitsemän. Epäonnistunut vertailu heittää `AssertionError`in, jonka
 viesti kertoo odotetun ja saadun arvon, ja Maven lopettaa virheeseen.
 
@@ -199,7 +199,7 @@ vasta sitten mikrovertaile yksittäisiä vaihtoehtoja.
 Kirjastot kirjaavat SLF4J-rajapinnan kautta, ja sovellus valitsee
 toteutuksen (Logback, Log4j 2). JDK:n oma `System.Logger` on vaihtoehto
 kirjastolle, joka ei halua riippuvuuksia. Lokiviestit kirjoitetaan
-parametrisoituina (`log.info("tilaus {} luotu", numero)`), jolloin
+parametroituina (`log.info("tilaus {} luotu", numero)`), jolloin
 merkkijonoa ei koota, jos taso on pois päältä. Tuotannossa lokit ovat
 rakenteisia (JSON), jotta niitä voi hakea kentittäin.
 
@@ -214,7 +214,7 @@ rakenteisia (JSON), jotta niitä voi hakea kentittäin.
   koodiin.
 - **Testit kuvaavat käyttäytymistä.** Testin nimi kertoo vaatimuksen
   (`ilmainenToimitusRajalla`), ei metodia (`testMaksu2`).
-  Parametrisoidut testit rajatapauksille.
+  Parametroidut testit rajatapauksille.
 - **Testikaksoset harkiten.** Liian moni mock testaa toteutusta, ei
   käyttäytymistä. Muistitoteutus (`MuistiVarasto`) on usein parempi kuin
   mock.

@@ -32,7 +32,7 @@ vahvistusta*, joka on selvästi pienin taattu $h_{FE}$, tyypillisesti
 ![NPN-transistori kytkimenä: mikrokontrollerin 3,3 V:n lähtö ohjaa
 12 V:n kuormaa kantavastuksen kautta.](kuvat/bjt-kytkin.png){width=40%}
 
-Transistorimallit ovat tiedostossa `transistorit.lib`. Netlistissä
+Transistorimallit ovat tiedostossa `transistorit.lib`. Netlistassa
 transistorin rivi on `Qnimi kollektori kanta emitteri malli`:
 
 ```{.spice tiedosto="esimerkit/07-bjt.cir"}
@@ -203,7 +203,7 @@ kiertää käämin ja diodin kautta ja vaimenee aikavakiolla $L / R$.
 
 ![Releen käämi (induktanssi ja langan resistanssi), kytkin ja
 vapaakäyntidiodi D1. Diodin katodi on käyttöjännitteessä, joten se ei
-johda, kun kytkin on kiinni. Netlistissä on lisäksi käämin oma
+johda, kun kytkin on kiinni. Netlistassa on lisäksi käämin oma
 kapasitanssi 100 pF käämin rinnalla.](kuvat/vapaakaynti-kaavio.png){width=42%}
 
 ```{.spice tiedosto="esimerkit/07-vapaakaynti.cir"}
@@ -415,5 +415,5 @@ tarvitaan jännitteenjako tai sarjavastus.
   kytkentäkynnyksen ja kertoa, mistä viive syntyy.
 - Osaat lukea siirtokäyrästä logiikkatasot ja kohinamarginaalit ja
   tarkistaa kahden logiikkaperheen yhteensopivuuden.
-- Osaat käyttää transistorimalleja netlistissä ja lukea niiden
+- Osaat käyttää transistorimalleja netlistassa ja lukea niiden
   sisäisiä suureita.

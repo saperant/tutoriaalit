@@ -17,7 +17,7 @@ ja pikaopas
 2. Jännite, virta, resistanssi ja teho – Ohmin laki, tehonkesto,
    E-sarjat, toleranssit, mittarin kuormitus
 3. Piirianalyysi – Kirchhoffin lait, solmujännitemenetelmä NumPylla,
-   Theveninin ja Nortonin vastineet, superpositio
+   Théveninin ja Nortonin vastineet, superpositio
 4. Kondensaattori ja kela – RC- ja RL-transientit, I2C-väylän
    nousuaika, kosketinvärähtelyn poisto
 5. Vaihtovirta, impedanssi ja taajuusvaste – tehollisarvo,
@@ -27,13 +27,13 @@ ja pikaopas
 7. Transistorit kytkiminä – BJT ja MOSFET, häviöteho ja lämpö,
    yläpuolen kytkin, vapaakäyntidiodi, PWM, CMOS-invertteri,
    logiikkatasot ja kohinamarginaalit
-8. SPICE syvemmin – netlist, analyysit, aliohjelmat ja silmukat,
+8. SPICE syvemmin – netlista, analyysit, aliohjelmat ja silmukat,
    Monte Carlo, konvergenssi ja mallien rajat
 9. Lopuksi – nyrkkisäännöt, jatkotaidot ja lähteet
 
 Esitiedot: *Matematiikan perusteet ohjelmallisesti*. Laitteita ei
 tarvita: jokainen piiri simuloidaan, ja jokaisella piirillä on
-piirikaavio, jonka solmunimet ovat samat kuin netlistissä.
+piirikaavio, jonka solmunimet ovat samat kuin netlistassa.
 
 ## Rakentaminen
 

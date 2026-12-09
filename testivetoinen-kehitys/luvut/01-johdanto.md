@@ -57,7 +57,7 @@ Testauksen sanat vaihtelevat lähteestä toiseen. Tässä tutoriaalissa:
 - **Testisarja** on joukko testitapauksia, jotka ajetaan yhdessä.
 - **Testattava koodi** (*system under test*) on se, mistä testi väittää
   jotain. Muu koodi, jota se tarvitsee, on sen **yhteistyökumppaneita**.
-- **Testikaksoinen** (*test double*) on yhteistyökumppanin korvike
+- **Testikaksonen** (*test double*) on yhteistyökumppanin korvike
   testissä. **Väärennös** (*fake*) on yksinkertainen toimiva toteutus,
   esimerkiksi varasto muistissa. **Mock** on korvike, jolta testi kysyy
   jälkikäteen, mitä kutsuja se sai.

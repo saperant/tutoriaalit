@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { mokkaaApi } from "../e2e/api.ts";
+import { mockaaApi } from "../e2e/api.ts";
 
 // Tutoriaalin kuvakaappaukset valmiista sovelluksesta. Rajapinta on
 // mokattu kuten päästä päähän -testeissä, joten kuvat ovat toistettavia.
@@ -28,7 +28,7 @@ async function kuva(page: Page, nimi: string, leveys = 760,
 }
 
 test("tilalista ja haku", async ({ page }) => {
-  await mokkaaApi(page);
+  await mockaaApi(page);
   await page.goto("/");
   await expect(page.getByText("4 / 4 tilaa")).toBeVisible();
   await kuva(page, "01-tilat");
@@ -39,7 +39,7 @@ test("tilalista ja haku", async ({ page }) => {
 });
 
 test("varauslomake: tyhjä, virheet, lähetys ja valmis", async ({ page }) => {
-  await mokkaaApi(page);
+  await mockaaApi(page);
   // Vastaus viipyy, kunnes testi päästää sen: lähetystila ehtii kuvaan.
   let vastaa!: () => void;
   const lupa = new Promise<void>((ok) => { vastaa = ok; });

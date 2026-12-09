@@ -26,7 +26,7 @@ subtitle: Pikaopas · portit, aritmetiikka, kiikut, tilakoneet ja ajoitus
 
 - NAND ja NOR ovat universaaleja: $\bar{a} = \overline{aa}$,
   $a + b = \overline{\bar{a}\,\bar{b}}$.
-- CMOS: pMOS-ylösveto ja nMOS-alasveto ovat duaalit (sarja ↔ rinnan).
+- CMOS: PMOS-ylösveto ja NMOS-alasveto ovat duaalit (sarja ↔ rinnan).
   Dynaaminen teho $P \approx \alpha C V^2 f$; vuotovirta kuluu myös
   levossa.
 - Kolmitila (Z) ja avoin nielu + ylösveto: monta lähettäjää samalla

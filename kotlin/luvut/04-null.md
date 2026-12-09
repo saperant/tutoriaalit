@@ -2,7 +2,7 @@
 
 Tony Hoare kutsui `null`-viittausta "miljardin dollarin virheeksi".
 Javassa mikä tahansa viittaus voi olla `null`, ja virhe näkyy vasta
-ajonaikana `NullPointerException`-poikkeuksena kaukana siitä kohdasta,
+ajon aikana `NullPointerException`-poikkeuksena kaukana siitä kohdasta,
 jossa arvo jäi asettamatta. Kotlin siirtää tarkistuksen kääntäjälle:
 tyyppi `String` ei voi olla `null`, tyyppi `String?` voi.
 

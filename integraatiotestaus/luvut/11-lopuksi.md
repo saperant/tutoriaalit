@@ -8,7 +8,7 @@ käynnistyy testin alussa ja katoaa lopuksi.
 ## Nyrkkisäännöt
 
 1. **Testaa saumat oikeaa riippuvuutta vasten.** SQL-murre, rajoitteet,
-   transaktiot, serialisointi ja verkko eivät näy väärennöksissä.
+   transaktiot, sarjallistus ja verkko eivät näy väärennöksissä.
 2. **Älä korvaa tuotannon tietokantaa toisella.** Muistikanta testaa eri
    ohjelmaa.
 3. **Käynnistä kontit kerran, eristä testit halvalla.** Istuntolaajuinen
@@ -50,7 +50,7 @@ käynnistyy testin alussa ja katoaa lopuksi.
 - Testcontainers. *Testcontainers for Python* -dokumentaatio ja
   *Testcontainers for Java* -dokumentaatio. <https://testcontainers.com/>
 - Meszaros, G. *xUnit Test Patterns: Refactoring Test Code.*
-  Addison-Wesley, 2007. (Testikaksoisten nimet.)
+  Addison-Wesley, 2007. (Testikaksosten nimet.)
 - Fowler, M. *Mocks Aren't Stubs.* martinfowler.com, 2007.
 - Vocke, H. *The Practical Test Pyramid.* martinfowler.com, 2018.
 - Cohn, M. *Succeeding with Agile.* Addison-Wesley, 2009. (Testipyramidi.)

@@ -55,7 +55,7 @@ vapautus käsitellään taidossa *RTL-suunnittelu SystemVerilogilla*.
 
 Siirtorekisterissä jokainen kiikku ottaa arvon edelliseltä. Sarjamuotoinen
 bittivirta muuttuu rinnakkaismuotoiseksi (ja toisinpäin), mikä on
-sarjaväylien (UART, SPI, I2C) ja serdes-lähetinvastaanottimien perusta:
+sarjaväylien (UART, SPI, I2C) ja SerDes-lähetinvastaanottimien perusta:
 
 ```{.systemverilog tiedosto="esimerkit/09-laskurit.sv" osa="siirto"}
 ```

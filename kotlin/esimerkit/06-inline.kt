@@ -1,6 +1,6 @@
 // inline-funktiot: lambda kopioidaan kutsukohtaan, joten oliota ei
 // luoda, return palaa ympäröivästä funktiosta ja tyyppiparametri voi
-// olla reified (tunnettu ajonaikana).
+// olla reified (tunnettu ajon aikana).
 
 // Kirjausapuri, joka ei maksa lambdasta mitään: inline. Samalla
 // tavalla toimivat vakiokirjaston measureNanoTime, synchronized,
@@ -12,7 +12,7 @@ inline fun <T> kirjaten(nimi: String, lohko: () -> T): T {
     return tulos
 }
 
-// reified: T on käytettävissä ajonaikana (is T, T::class).
+// reified: T on käytettävissä ajon aikana (is T, T::class).
 inline fun <reified T> List<Any>.vainTyyppia(): List<T> =
     filter { it is T }.map { it as T }
 

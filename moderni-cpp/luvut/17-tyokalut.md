@@ -124,7 +124,7 @@ Testit kuvaavat käyttäytymistä, myös virhetapauksia:
 Paluuarvo on nolla vain, jos kaikki testit menevät läpi, joten
 käännösjärjestelmä ja jatkuva integraatio havaitsevat epäonnistumisen.
 GoogleTest ja Catch2 tarjoavat saman perusidean lisäksi muun muassa
-testien suodatuksen, parametrisoidut testit, tarkemmat
+testien suodatuksen, parametroidut testit, tarkemmat
 vertailuilmoitukset ja tulosraportit.
 
 ## Käytännössä

@@ -135,7 +135,7 @@ esimerkit mittaavat lisäksi korkeuden tai työmäärän laskureilla.
   "löytyikö?" ovat rajapinnan osa.
 - Kirjoita invarianttien tarkistus rakenteen jäsenfunktioksi.
   Tuotantokoodissa sitä voi kutsua debug-käännöksissä tai harvoin
-  ajonaikana.
+  ajon aikana.
 - Tallenna epäonnistunut siemen ja pienennetty sarja
   regressiotestiksi. Satunnainen testi löytää virheen, mutta
   kiinteä testi pitää sen korjattuna.

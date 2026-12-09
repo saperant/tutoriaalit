@@ -25,7 +25,7 @@ kommentiksi. Salasanaehto katoaa. Muilla syötteillä hyökkääjä voi lukea
 muita tauluja (`UNION SELECT`), muuttaa tietoja tai joissain
 tietokannoissa ajaa käyttöjärjestelmän komentoja.
 
-Korjaus on **parametrisoitu kysely**: lauseen rakenne on vakio, ja
+Korjaus on **parametroitu kysely**: lauseen rakenne on vakio, ja
 arvot välitetään tietokannalle erikseen. Tietokanta ei koskaan tulkitse
 niitä SQL:nä, joten erikoismerkeillä ei ole merkitystä:
 
@@ -39,7 +39,7 @@ Erikoismerkkien "siivoaminen" tai heittomerkkien kahdentaminen ei ole
 korjaus. Se unohtuu jostain, siinä on reunatapauksia (merkistökoodaukset,
 numerokentät ilman lainausmerkkejä), eikä se ole tarpeen, kun
 parametreja käytetään. Taulujen ja sarakkeiden nimiä ei voi
-parametrisoida; jos niiden on riiputtava syötteestä, ne valitaan
+parametroida; jos niiden on riiputtava syötteestä, ne valitaan
 sallittujen nimien listasta. SQL:n käytöstä sovelluksesta kerrotaan
 lisää taidossa *SQL ja relaatiotietokannat*.
 
@@ -119,12 +119,12 @@ XXE käsitellään esimerkein taidossa *Web-sovellusten tietoturva*.
 
 ## Käytännössä
 
-- **Erota data ja rakenne.** Parametrisoidut kyselyt, argumenttilistat,
+- **Erota data ja rakenne.** Parametroidut kyselyt, argumenttilistat,
   mallipohjien automaattinen koodaus. Merkkijonojen yhdistely kieleen,
   jota toinen järjestelmä tulkitsee, on aina epäilyttävää.
 - **Ei siivousta korjauksena.** Erikoismerkkien poisto tai
   kahdentaminen on hauras. Sallittujen arvojen lista on oikea keino
-  silloin, kun parametrisointi ei ole mahdollista (tunnisteet,
+  silloin, kun parametrointi ei ole mahdollista (tunnisteet,
   järjestyssuunta).
 - **Komentotulkki pois.** `subprocess.run([...])` ilman `shell=True`.
   Mieluiten kirjasto kuin ulkoinen komento.
@@ -138,9 +138,9 @@ XXE käsitellään esimerkein taidossa *Web-sovellusten tietoturva*.
 
 - Osaat selittää, miksi injektio syntyy, ja tunnistaa sen eri
   kielissä (SQL, komentotulkki, HTML).
-- Osaat korjata SQL-injektion parametrisoidulla kyselyllä ja
+- Osaat korjata SQL-injektion parametroidulla kyselyllä ja
   komentoinjektion argumenttilistalla.
 - Osaat käyttää staattista analyysia injektioiden löytämiseen ja
   kirjata perustellun poikkeuksen.
-- Osaat valita sallittujen arvojen listan silloin, kun parametrisointi
+- Osaat valita sallittujen arvojen listan silloin, kun parametrointi
   ei ole mahdollista.

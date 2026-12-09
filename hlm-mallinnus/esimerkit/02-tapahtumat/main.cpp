@@ -26,7 +26,7 @@ SC_MODULE(Ilmoitukset) {
         loki() << "ilmoitetaan\n";
         d0 = sc_delta_count();
         ajastettu.notify(5, SC_NS);    // 5 ns:n päästä
-        delta.notify(SC_ZERO_TIME);    // seuraavassa delta-syklissä
+        delta.notify(SC_ZERO_TIME);    // seuraavassa deltasyklissä
         heti.notify();                 // tässä arviointivaiheessa
     }
 
@@ -34,7 +34,7 @@ SC_MODULE(Ilmoitukset) {
         const char* mika = heti.triggered()    ? "heti"
                            : delta.triggered() ? "delta"
                                                : "ajastettu";
-        loki() << mika << ", delta-syklejä ilmoituksesta "
+        loki() << mika << ", deltasyklejä ilmoituksesta "
                << sc_delta_count() - d0 << '\n';
     }
 };

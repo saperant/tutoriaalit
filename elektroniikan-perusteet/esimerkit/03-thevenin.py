@@ -1,4 +1,4 @@
-"""Theveninin vastine: suoran sovitus kuormituskäyrään."""
+"""Théveninin vastine: suoran sovitus kuormituskäyrään."""
 
 import numpy as np
 
@@ -20,7 +20,7 @@ tulos = simuloi("03-thevenin.cir")
 data = tulos.data["thevenin"]        # sarakkeet: kuormavirta, U_b
 virta, jannite = data[:, 0], data[:, 1]
 kulmakerroin, vakio = np.polyfit(virta, jannite, 1)
-print("Theveninin vastine solmusta b:")
+print("Théveninin vastine solmusta b:")
 vertaa("U_th", float(vakio), U_th, "V", 0.001)
 vertaa("R_th", float(-kulmakerroin), R_th, "ohm")
 I_n = U_th / R_th                    # Nortonin virta: oikosulkuvirta

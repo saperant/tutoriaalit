@@ -162,7 +162,7 @@ mukana tulleesta.
 Heittomerkkien korvaaminen tai syötteen "puhdistaminen" ei ole korjaus:
 säännöt riippuvat tietokannasta ja merkistöstä, ja yksikin unohtunut
 kohta riittää. Parametri poistaa koko virheluokan, koska arvoa ei
-jäsennetä SQL:nä lainkaan. Parametrisoitu haku palauttaa hyökkäyssyötteellä
+jäsennetä SQL:nä lainkaan. Parametroitu haku palauttaa hyökkäyssyötteellä
 nolla riviä: sen nimistä asiakasta ei ole.
 
 ### Listat ja tunnisteet
@@ -173,7 +173,7 @@ kutakin arvoa kohden; SQL-tekstiin päätyy edelleen vain paikkamerkkejä:
 ```{.python tiedosto="esimerkit/14-parametrit.py" osa="lista"}
 ```
 
-Taulujen ja sarakkeiden nimiä ei voi parametrisoida, koska ne ovat osa
+Taulujen ja sarakkeiden nimiä ei voi parametroida, koska ne ovat osa
 lauseen rakennetta. Kun käyttäjä valitsee esimerkiksi järjestyksen,
 nimi valitaan *sallittujen luettelosta*, eikä syötettä käytetä
 sellaisenaan:

@@ -50,8 +50,8 @@ make pdf      # turvallinen-kehitys.pdf ja pikaopas
 ```
 
 Esimerkit eivät käytä verkkoa. Git-esimerkit luovat tilapäisen
-repositorion ja ohittavat käyttäjän omat git-asetukset. Tarvitaan
-Python 3.12+, ruff, mypy, ShellCheck, git, OpenSSH (`ssh-keygen`) ja
+repositorion ja ohittavat käyttäjän omat Git-asetukset. Tarvitaan
+Python 3.12+, ruff, mypy, ShellCheck, Git, OpenSSH (`ssh-keygen`) ja
 pip (riippuvuussekaannuksen esimerkki). Kehityskontti:
 `.devcontainer/turvallinen-kehitys`.
 

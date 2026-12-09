@@ -129,7 +129,7 @@ Valo tulee vasemmalta ylhäältä.](kuvat/09-varjostus.png){width=85%}
 Kirkkaimman pikselin arvo kertoo eron: tasaisessa ja pikseleittäisessä
 varjostuksessa kiiltopiste on täysi (237), Gouraud-varjostuksessa se on
 levinnyt ja himmentynyt (175). Keskikirkkaus on lähes sama kaikilla
-kolmella, koska diffuusiosa on lähes lineaarinen normaalin suhteen ja
+kolmella, koska diffuusi osa on lähes lineaarinen normaalin suhteen ja
 kestää interpoloinnin.
 
 Nykyään valaistus lasketaan lähes aina pikseleittäin, koska

@@ -1,6 +1,6 @@
 # Moniasiakaspalvelimet: poll ja epoll
 
-Toinen tapa palvella monta asiakasta on *I/O-multipleksaus*: yksi säie
+Toinen tapa palvella monta asiakasta on *I/O-multipleksointi*: yksi säie
 kysyy ytimeltä, mitkä kuvaajat ovat valmiita, ja käsittelee vain ne.
 Kuvaaja on valmis, kun siitä voi lukea tai siihen voi kirjoittaa
 estymättä. Kutsut eivät estä, joten odottava yhteys ei varaa säiettä,
@@ -12,7 +12,7 @@ rakentuvat sen varaan.
 
 ## Estämätön I/O
 
-Multipleksauksessa kaikki soketit ovat *estämättömiä*. Valmius on
+Multipleksoinnissa kaikki soketit ovat *estämättömiä*. Valmius on
 vihje eikä lupaus: toinen säie, valeherätys tai jo kulunut data voi
 tyhjentää puskurin ennen kuin ohjelma lukee. Estämätön kutsu palauttaa
 silloin virheen `EAGAIN` (tai samanarvoisen `EWOULDBLOCK`) sen sijaan,
@@ -31,7 +31,7 @@ tarvita.
 
 ## select ja poll
 
-`select` (4.2BSD) on vanhin multipleksauskutsu. Sen bittikartat
+`select` (4.2BSD) on vanhin multipleksointikutsu. Sen bittikartat
 rajaavat kuvaajien numerot `FD_SETSIZE`-arvon alle (yleensä 1024),
 ja kartat on rakennettava uudelleen joka kierroksella. Uudessa koodissa
 sitä ei käytetä. `poll` ottaa taulukon, jossa jokainen alkio kertoo

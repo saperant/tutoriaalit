@@ -1,6 +1,6 @@
-* Theveninin vastine kokeellisesti: sama silta kuin 03-solmut.cir,
+* Théveninin vastine kokeellisesti: sama silta kuin 03-solmut.cir,
 * mutta solmusta b otetaan kuormavirta virtalähteellä Ikuorma, jota
-* pyyhkäistään 0...2 mA. Jännite laskee suoraan Theveninin mallin mukaan.
+* pyyhkäistään 0...2 mA. Jännite laskee suoraan Théveninin mallin mukaan.
 V1 v1 0 DC 10
 V2 v2 0 DC 5
 R1 v1 a 1k

@@ -10,7 +10,7 @@
    yksisäikeinen.
 3. **Tila ensin, tapahtuma sitten.** Tapahtumalla ei ole muistia.
    Odota `while (!ehto) wait(e);` -muodossa.
-4. **Nimeä kaikki.** Moduulit, portit, kanavat ja socketit saavat
+4. **Nimeä kaikki.** Moduulit, portit, kanavat ja soketit saavat
    nimen, jotta virheilmoitukset ja lokit kertovat paikan.
 5. **Bittitarkka malli on määrittely.** Leveydet, pyöristys ja
    saturaatio kirjataan ja tarkistetaan pahimman tapauksen herätteellä.

@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
-import { mokkaaApi } from "./api.ts";
+import { mockaaApi } from "./api.ts";
 
 // @alku varaus
 test("käyttäjä löytää tilan ja varaa sen", async ({ page }) => {
-  const varaukset = await mokkaaApi(page);
+  const varaukset = await mockaaApi(page);
   await page.goto("/");
 
   await page.getByRole("searchbox", { name: "Hae nimellä" }).fill("ki");
@@ -23,7 +23,7 @@ test("käyttäjä löytää tilan ja varaa sen", async ({ page }) => {
 });
 
 test("selaimen Takaisin ja Eteenpäin toimivat", async ({ page }) => {
-  await mokkaaApi(page);
+  await mockaaApi(page);
   await page.goto("/tilat/aalto");
   await page.getByRole("link", { name: "Tilat" }).click();
   await expect(page.getByRole("heading", { name: "Kokoustilat" }))

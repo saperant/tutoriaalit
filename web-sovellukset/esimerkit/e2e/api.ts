@@ -1,10 +1,10 @@
 import type { Page, Route } from "@playwright/test";
 import { TILAT } from "../src/tilat.ts";
 
-// @alku mokki
+// @alku mock
 /** Mokattu rajapinta: testi päättää vastaukset, ja testi on nopea ja
  *  toistettava ilman palvelinta. Palauttaa lähetetyt varaukset. */
-export async function mokkaaApi(page: Page) {
+export async function mockaaApi(page: Page) {
   const varaukset: unknown[] = [];
   await page.route("**/api/tilat", (r) => r.fulfill({ json: TILAT }));
   await page.route("**/api/tilat/*", (r: Route) => {
@@ -19,4 +19,4 @@ export async function mokkaaApi(page: Page) {
   });
   return varaukset;
 }
-// @loppu mokki
+// @loppu mock

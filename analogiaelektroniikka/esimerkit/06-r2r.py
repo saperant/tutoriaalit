@@ -1,6 +1,6 @@
 """R-2R-tikapuu-DA-muunnin: lineaarisuus ja vastusten epäsovitus.
 
-Kaikki 16 koodia simuloidaan yhdellä ngspice-ajolla: netlistissä on
+Kaikki 16 koodia simuloidaan yhdellä ngspice-ajolla: netlistassa on
 16 kopiota muuntimesta, joiden bittilähteet asettavat eri koodin.
 """
 
