@@ -31,12 +31,14 @@ from types import TracebackType
 from jarjestelma.resp import Redis
 
 ESIMERKIT = Path(__file__).resolve().parent.parent
+YRITYKSIA = 3       # PostgreSQLin käynnistys, jos portti ehditään viedä
 
 
 def vapaa_portti() -> int:
     """Pyytää käyttöjärjestelmältä vapaan portin. Portti vapautetaan
-    heti, joten toinen prosessi voi ehtiä väliin; testeissä riski on
-    pieni, ja palvelun käynnistys epäonnistuu silloin selvästi."""
+    heti, joten toinen prosessi voi ehtiä väliin. Siksi portti pyydetään
+    vasta juuri ennen palvelun käynnistystä, ja PostgreSQL yrittää
+    tarvittaessa uudella portilla (ks. _pg_kaynnista)."""
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         return int(s.getsockname()[1])
@@ -143,45 +145,51 @@ class Ymparisto(contextlib.AbstractContextManager["Ymparisto"]):
 
     def postgres(self) -> Postgres:
         """Käynnistää tyhjän PostgreSQL-klusterin."""
-        portti = vapaa_portti()
-        data = self._pg_hakemisto(f"pg-{portti}")
+        data = self._pg_hakemisto()
         _aja([*_pg_kayttajana(), _pg_bin("initdb"), "-D", str(data),
               "-U", "tutoriaali", "--auth=trust", "-E", "UTF8",
               "--locale=C", "--no-sync"])
-        return self._pg_kaynnista(data, portti)
+        return self._pg_kaynnista(data)
 
     # @alku replika
     def replika(self, ensisijainen: Postgres, viive: str) -> Postgres:
         """Kopioi klusterin pg_basebackupilla ja käynnistää sen
         lukureplikaksi, joka soveltaa muutokset viiveellä."""
-        portti = vapaa_portti()
-        data = self._pg_hakemisto(f"pg-{portti}")
+        data = self._pg_hakemisto()
         _aja([*_pg_kayttajana(), _pg_bin("pg_basebackup"),
               "-h", "127.0.0.1", "-p", str(ensisijainen.portti),
               "-U", "tutoriaali", "-D", str(data), "-R", "-X", "stream",
               "--no-sync"])
         with (data / "postgresql.auto.conf").open("a") as asetukset:
             asetukset.write(f"recovery_min_apply_delay = '{viive}'\n")
-        return self._pg_kaynnista(data, portti)
+        return self._pg_kaynnista(data)
     # @loppu replika
 
-    def _pg_hakemisto(self, nimi: str) -> Path:
-        hak = self.hakemisto / nimi
-        hak.mkdir(mode=0o700)
+    def _pg_hakemisto(self) -> Path:
+        hak = Path(tempfile.mkdtemp(prefix="pg-", dir=self.hakemisto))
         if os.geteuid() == 0:
             shutil.chown(hak, "postgres", "postgres")
         return hak
 
-    def _pg_kaynnista(self, data: Path, portti: int) -> Postgres:
-        asetukset = (f"-p {portti} -k {data} -c listen_addresses=127.0.0.1"
-                     " -c fsync=off")
-        try:
-            _aja([*_pg_kayttajana(), _pg_bin("pg_ctl"), "-D", str(data),
-                  "-l", str(data / "loki"), "-o", asetukset, "-w", "start"])
-        except RuntimeError as virhe:
-            loki = (data / "loki").read_text(errors="replace")
-            raise RuntimeError(f"{virhe}\nPostgreSQLin loki:\n{loki}") \
-                from None
+    def _pg_kaynnista(self, data: Path) -> Postgres:
+        """Käynnistää klusterin vapaaseen porttiin. Jos toinen prosessi
+        ehtii varata portin ensin, yritetään uudella portilla."""
+        loki = data / "loki"
+        for yritys in range(YRITYKSIA):
+            portti = vapaa_portti()
+            asetukset = (f"-p {portti} -k {data} -c fsync=off"
+                         " -c listen_addresses=127.0.0.1")
+            loki.unlink(missing_ok=True)
+            try:
+                _aja([*_pg_kayttajana(), _pg_bin("pg_ctl"), "-D", str(data),
+                      "-l", str(loki), "-o", asetukset, "-w", "start"])
+                break
+            except RuntimeError as virhe:
+                teksti = loki.read_text(errors="replace")
+                varattu = "Address already in use" in teksti
+                if not varattu or yritys == YRITYKSIA - 1:
+                    raise RuntimeError(
+                        f"{virhe}\nPostgreSQLin loki:\n{teksti}") from None
         self._pinot.callback(
             _aja, [*_pg_kayttajana(), _pg_bin("pg_ctl"), "-D", str(data),
                    "-m", "immediate", "-w", "stop"])
