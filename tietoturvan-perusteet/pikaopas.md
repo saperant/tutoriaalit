@@ -83,7 +83,7 @@ kielletylle (IDOR). Tiedostot `0o600`, palvelu omalla käyttäjällä.
 
 | Luokka | Korjaus |
 |--------|---------|
-| SQL-injektio | parametroitu kysely |
+| SQL-injektio | parametrisoitu kysely |
 | komentoinjektio | argumenttilista, ei `shell=True` |
 | polkujen ohitus | `resolve()` ja sitten `is_relative_to()` |
 | turvaton deserialisointi | JSON + rakenteen tarkistus, ei `pickle` |

@@ -10,7 +10,7 @@ oletukset ja koota ne niin, että oletukset pitävät.
 
 | Tyyppi | Muoto | Joustavuus | Esimerkkejä |
 |--------|-------|------------|-------------|
-| Soft IP | RTL-lähdekoodi tai salattu RTL | parametroitava, mihin tahansa prosessiin | suoritinytimet, väyläkytkimet, UART, DMA |
+| Soft IP | RTL-lähdekoodi tai salattu RTL | parametrisoitava, mihin tahansa prosessiin | suoritinytimet, väyläkytkimet, UART, DMA |
 | Firm IP | synteesin jälkeinen porttitason verkko | kiinteä logiikka, sijoittelu vapaa | salatut ytimet tietylle kirjastolle |
 | Hard IP | valmis piirikuvio (layout) yhdelle prosessille | ei muutettavissa | PLL, SerDes, DDR PHY, ADC, flash |
 

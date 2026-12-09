@@ -62,7 +62,7 @@ palveluntarjoajalle.
 ## Commit-koukku: nopein palaute
 
 Skannaus kannattaa tehdä jo ennen kuin salaisuus päätyy historiaan.
-Git ajaa `pre-commit`-koukun ennen jokaista commitia, ja nollasta
+Git ajaa `pre-commit`-koukun ennen jokaista committia, ja nollasta
 poikkeava paluuarvo estää commitin:
 
 ```{.bash tiedosto="esimerkit/03-koukku.sh" osa="koukku"}

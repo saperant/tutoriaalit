@@ -111,7 +111,7 @@ Pienennetty vastaesimerkki pysyväksi: `@example(...)`.
 | `olio._sisus` | julkinen rajapinta |
 | kaava odotuksena | kirjattu luku |
 | jaettu tila | testi luo oman tilansa |
-| `if`, `for` | parametrointi |
+| `if`, `for` | parametrisointi |
 | `sleep` | väärennetty kello |
 
 Rakenne: alkutilanne, toiminto, väite. Katso testin epäonnistuvan.

@@ -60,7 +60,7 @@ menevät läpi, ja tuotannossa sama koodi käyttäytyy toisin.
 
 Ratkaisu ei ole luopua väärennöksistä vaan *todentaa* ne: sama
 testisarja ajetaan väärennökselle ja oikealle toteutukselle. Pytestissä
-tämä on parametroitu fixture:
+tämä on parametrisoitu fixture:
 
 ```{.python tiedosto="esimerkit/testit/conftest.py" osa="sopimus"}
 ```
@@ -139,7 +139,7 @@ pyynnöstä).
   niistä tilanteeseen sopivan.
 - Osaat näyttää, miten mock tai naiivi väärennös voi hyväksyä koodin,
   joka ei toimi oikean riippuvuuden kanssa.
-- Osaat kirjoittaa parametroidun sopimustestisarjan, joka todentaa
+- Osaat kirjoittaa parametrisoidun sopimustestisarjan, joka todentaa
   väärennöksen oikeaa toteutusta vasten.
 - Osaat testata HTTP-asiakkaan virheenkäsittelyn kontissa ajettavaa
   palvelun väärennöstä vasten.

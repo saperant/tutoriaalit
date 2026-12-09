@@ -172,7 +172,7 @@ tämän luvun funktioita `pida` ja `sotke_muisti`, ja makro `BENCHMARK`
 rekisteröi funktion.
 
 Kirjasto hoitaa kalibroinnin, toistot (`--benchmark_repetitions`),
-tilastot ja tulokset JSONina, ja se osaa parametroida syötteen koon.
+tilastot ja tulokset JSONina, ja se osaa parametrisoida syötteen koon.
 Ubuntussa se on paketissa `libbenchmark-dev`. Tämä tutoriaali käyttää
 omaa pientä kehystä, jotta esimerkit eivät tarvitse ylimääräisiä
 riippuvuuksia, mutta oikeassa projektissa kannattaa käyttää kirjastoa.

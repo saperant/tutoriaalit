@@ -33,7 +33,7 @@ pieni erä on helpompi testata, sen vika on helpompi paikantaa ja
 peruminen on pienempi.
 
 Mittarit valittiin niin, että ne mittaavat *tulosta* eivätkä
-*toimintaa*. Koodirivit, commitien määrä tai tehtyjen tehtävien määrä
+*toimintaa*. Koodirivit, committien määrä tai tehtyjen tehtävien määrä
 kertovat, kuinka paljon tehtiin. Neljä mittaria kertovat, kuinka
 sujuvasti ja luotettavasti muutos päätyy käyttäjälle.
 

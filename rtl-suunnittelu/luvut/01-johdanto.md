@@ -121,7 +121,7 @@ käsitellään luvussa 11.
 ## Ensimmäinen suunnitelma
 
 Laskuri on yksinkertaisin hyödyllinen sekvenssipiiri. Tässä laskurissa
-on parametroitava leveys, asynkroninen nollaus ja sallintasignaali:
+on parametrisoitava leveys, asynkroninen nollaus ja sallintasignaali:
 
 ```{.systemverilog tiedosto="esimerkit/01-laskuri.sv" osa="moduuli"}
 ```

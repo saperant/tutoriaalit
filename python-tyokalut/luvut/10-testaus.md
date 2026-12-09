@@ -5,7 +5,7 @@ täyttyykö ajoitus, onko rekisterikartta oikein. Siksi työkalu
 testataan kuten muukin ohjelmisto. Tyyppivihjeet ja `mypy --strict`
 ovat olleet käytössä jokaisessa esimerkissä ja löytävät virheet ennen
 ajoa; pytest varmistaa toiminnan. pytestin perusteet (fixturet,
-`tmp_path`, `monkeypatch`, parametrointi) ja ulkoisen datan tyypit
+`tmp_path`, `monkeypatch`, parametrisointi) ja ulkoisen datan tyypit
 (`TypedDict`, `Literal`, `cast`) esitellään taidossa *Python*. Tämä
 luku soveltaa niitä työkaluun ja lisää kaksi työkaluille tyypillistä
 tekniikkaa: kellon ja ympäristön eristämisen sekä tilannekuvatestin.
@@ -43,7 +43,7 @@ Kellonaika korvataan korvaamalla moduulin funktio `nyt`. Koodi kutsuu
 `nyt()`-funktiota moduulin kautta, joten korvaus näkyy sille. Jos
 koodi kutsuisi suoraan `datetime.now()`, aikaa ei voisi kiinnittää.
 
-## Parametrointi ja virhetilanteet
+## Parametrisointi ja virhetilanteet
 
 `parametrize` ajaa saman testin monella syötteellä, ja jokainen
 tapaus näkyy raportissa omana testinään. Reunatapaukset (tyhjä ajo)
@@ -59,7 +59,7 @@ tulkin istunnon muotoinen *doctest*, jonka `pytest --doctest-modules`
 ajaa muiden testien mukana. Näin dokumentaation esimerkki ei voi
 vanheta huomaamatta. Doctest sopii jäsennys- ja muunnosfunktioiden
 (kuten luvun 2 taajuuden jäsennys) muutamaan havainnolliseen
-tapaukseen; rajatapaukset kuuluvat parametroituihin testeihin.
+tapaukseen; rajatapaukset kuuluvat parametrisoituihin testeihin.
 Dokumentaation rakentaminen ja sen esimerkkien testaus laajemmin on
 taidossa *Tekninen dokumentaatio*.
 
@@ -121,7 +121,7 @@ Sama moduuli tuottaa raportin pääohjelmasta:
   korvattavissa, ja kiinnittää ne testissä `monkeypatch`-fixturella.
 - Osaat kirjoittaa funktion dokumentaatiomerkkijonoon doctest-esimerkin
   ja ajaa sen pytestillä.
-- Osaat parametroida testin ja testata virheellisen syötteen
+- Osaat parametrisoida testin ja testata virheellisen syötteen
   hylkäämisen.
 - Osaat kirjoittaa tilannekuvatestin ja päivittää tilannekuvan
   hallitusti.

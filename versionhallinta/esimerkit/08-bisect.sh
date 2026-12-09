@@ -19,7 +19,7 @@ aika
 
 git init -q -b main laskuri
 cd laskuri
-# Kymmenen commitia; yksi niistä rikkoo sanalaskurin.
+# Kymmenen committia; yksi niistä rikkoo sanalaskurin.
 printf 'def sanat(t):\n    return len(t.split())\n' > laskuri.py
 git add . && tallenna -m "Sanalaskuri"
 for i in $(seq 1 9); do

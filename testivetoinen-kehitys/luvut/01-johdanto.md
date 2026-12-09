@@ -33,7 +33,7 @@ milloin ei.
 ## Esitiedot ja rajaus
 
 Lukija osaa Pythonin ja pytestin perusteet (taito *Python
-työkaluohjelmointiin*: testifunktiot, fixturet ja parametrointi) ja
+työkaluohjelmointiin*: testifunktiot, fixturet ja parametrisointi) ja
 versionhallinnan (taito *Versionhallinta (Git)*). Esimerkit ovat Pythonia,
 mutta menetelmät eivät riipu kielestä: sama pätee JUnitilla, Jestillä
 tai Googletestillä.

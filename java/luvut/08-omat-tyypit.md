@@ -4,7 +4,7 @@ Luku 5 esitteli luokan, rajapinnan ja periytymisen. Tämä luku käsittelee
 välineet, joilla moderni Java mallintaa dataa ja vaihtoehtoja: `record`
 arvoille, `sealed`-hierarkia ja kuvioiden sovitus vaihtoehdoille,
 koostaminen periytymisen tilalle ja geneerisyys tyyppien
-parametrointiin. Luku tulee kokoelmien jälkeen, koska esimerkit
+parametrisointiin. Luku tulee kokoelmien jälkeen, koska esimerkit
 käyttävät listoja ja tauluja ja koska geneerisyys on helpointa
 ymmärtää, kun `List<T>` on jo tuttu.
 

@@ -17,7 +17,7 @@ pikaopas [rtl-suunnittelu-pikaopas.pdf](https://saperant.github.io/tutoriaalit/m
 5. Sekvenssilogiikka – `always_ff`, ei-estävä sijoitus, siirtorekisterit
 6. Tilakoneet – kelvollinen/valmis-kättely, kaksi- ja
    yksiprosessityyli, UART-lähetin, vaimennin
-7. Datapolut ja parametrointi – kellon sallinta, PWM, liukuhihna,
+7. Datapolut ja parametrisointi – kellon sallinta, PWM, liukuhihna,
    vastapaine ja skid-puskuri, `interface`, LFSR
 8. Muistit ja FIFOt – RAM- ja ROM-päättely, FIFO, rekisteripankki
 9. Kellot ja nollaukset – asynkroninen ja synkroninen nollaus,

@@ -1,4 +1,4 @@
-"""Raporttityökalun testit: parametrointi, fixturet, tmp_path,
+"""Raporttityökalun testit: parametrisointi, fixturet, tmp_path,
 monkeypatch ja tilannekuvatesti."""
 
 import json

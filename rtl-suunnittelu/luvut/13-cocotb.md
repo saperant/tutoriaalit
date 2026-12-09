@@ -51,7 +51,7 @@ mene huomaamatta läpi.
 
 Parametrit näkyvät testille porttien leveyksinä ja kahvoina
 (`dut.SYVYYS.value`). Sama testi toimii siksi jokaisella
-parametroinnilla:
+parametrisoinnilla:
 
 ```{.python tiedosto="esimerkit/cocotb-testit/test_laskuri.py" osa="ylivuoto"}
 ```
@@ -191,7 +191,7 @@ siemenen (`RANDOM_SEED`) ja tulostaa sen lokiin.
 |------------------------------|------------------------------------------|
 | pieni itsetarkistava testi | SystemVerilog: ei uutta työkalua |
 | viitemalli, data, raportit | cocotb: Pythonin kirjastot ja tietorakenteet |
-| sama testi monelle kokoonpanolle | cocotb tai parametroitu SV-testipenkki |
+| sama testi monelle kokoonpanolle | cocotb tai parametrisoitu SV-testipenkki |
 | väittämät moduulin sisällä | SystemVerilog Assertions (SVA) |
 | nopea pitkä simulaatio | Verilator ja C++- tai SV-testipenkki |
 | yhteinen testi VHDL:lle ja Verilogille | cocotb |
@@ -214,7 +214,7 @@ ulkoinen testi ei näe. Hyvä testiympäristö käyttää molempia.
   kaatuu. Testi, joka ei koskaan kaadu, ei testaa mitään.
 - Pidä simulaatio nopeana: pienennä jakajat ja syvyydet
   parametreilla. Sama RTL toimii pienillä ja suurilla arvoilla, jos
-  parametrointi on tehty oikein (luku 7).
+  parametrisointi on tehty oikein (luku 7).
 - Kirjaa siemen ja aja regressiossa useita siemeniä. Valmiita
   ajureita ja monitoreja on kirjastoissa, kuten cocotbext-axi
   (AXI-väylät) ja cocotbext-uart.

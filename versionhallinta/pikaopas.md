@@ -8,7 +8,7 @@ subtitle: Pikaopas · Git 2.43+
 | Käsite | Mitä se on |
 |--------|------------|
 | blob, tree, commit, tag | Oliot, nimenä sisällön tiiviste |
-| Haara | Siirtyvä viite commitiin (`.git/refs/heads/`) |
+| Haara | Siirtyvä viite committiin (`.git/refs/heads/`) |
 | `HEAD` | Nykyinen haara tai commit (irrallinen) |
 | Valmistelualue | Seuraavan commitin tilannekuva (`.git/index`) |
 | `HEAD~2`, `HEAD^2` | 2 sukupolvea taakse; yhdistämisen 2. vanhempi |

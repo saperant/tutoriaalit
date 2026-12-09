@@ -221,8 +221,8 @@ joka varmistaa, että
 (`yhteiset/oikoluku.py`). Aja se ennen kuin viet muutoksen
 versionhallintaan. Tarkistus ei kuulu `make testaa` -kohteeseen, koska
 se vaatii Voikon asennuksen. CI ajaa oikoluvun kaikille
-Markdown-tiedostoille jokaisella muutoksella, ja tuntematon sana kaataa
-ajon.
+Markdown-tiedostoille jokaisella muutoksella. Tuntematon sana kaataa
+ajon ja estää sivuston julkaisun.
 
 - Korjaa kirjoitusvirheet. Epävarmoissa tapauksissa ratkaisee
   Kielitoimiston sanakirja: jos sanalla on siellä vakiintunut asu,
@@ -240,10 +240,10 @@ ajon.
 | Käytä | Älä käytä | Peruste |
 |-------|-----------|---------|
 | netlista, netlistan, netlistassa | `netlisti`, `netlistissä` | suomen *lista* |
-| parametroida, parametrointi | `parametrisoida` | lyhyempi johdin, kuten *standardoida* |
+| parametrisoida, parametrisointi | `parametroida`, `parametrointi` | alalla vakiintunut asu |
 | instansioida | `instantioida` | suomen *instanssi* |
 | inlinoida, inlinointi | `inlinata` | vierasverbin johdin `-oida` |
-| commit, commitin, commitia, commitiin | `committia`, `committiin` | sitaattilaina: ei astevaihtelua |
+| commit, commitin, committia, committiin | `commitia`, `commitiin` | astevaihtelu kuten sanassa *bitti* |
 | soketti (myös TLM) | `socketin`, `socketit` | mukautettu laina |
 | binni (FFT) | `binin`, `binejä` | mukautettu laina, kuten *bitti* |
 | mock, mockata, mockaus | `mokki`, `mokata` | *mokata* tarkoittaa möhlimistä |

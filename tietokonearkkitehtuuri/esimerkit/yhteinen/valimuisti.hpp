@@ -1,4 +1,4 @@
-// Parametroitava välimuistimalli: koko, lohkon koko, assosiatiivisuus,
+// Parametrisoitava välimuistimalli: koko, lohkon koko, assosiatiivisuus,
 // korvauspolitiikka ja kirjoituspolitiikka. Malli laskee osumat ja hudit
 // sekä muistiin menevän liikenteen; dataa se ei tallenna.
 #pragma once

@@ -263,9 +263,9 @@ löytää tuntemattomia sanoja, korjaa kirjoitusvirheet ja lisää oikeat
 sanat listaan komennolla `python3 yhteiset/oikoluku.py --hyvaksy`.
 Epävarmoissa tapauksissa ratkaisee
 [Kielitoimiston sanakirja](https://www.kielitoimistonsanakirja.fi/). CI ajaa
-oikoluvun jokaisella muutoksella omana työnään, ja tuntematon sana
-kaataa ajon. Yhtenäistetyt kirjoitusasut (esimerkiksi *netlista*,
-*parametroida*, *commitia*) on lueteltu tiedostossa
+oikoluvun jokaisella muutoksella omana työnään. Tuntematon sana kaataa
+ajon ja estää sivuston julkaisun. Yhtenäistetyt kirjoitusasut (esimerkiksi *netlista*,
+*parametrisoida*, *committia*) on lueteltu tiedostossa
 [yhteiset/KIELIPAKETTI.md](yhteiset/KIELIPAKETTI.md).
 
 Taitopuukartan selaintestit tarvitsevat Playwrightin

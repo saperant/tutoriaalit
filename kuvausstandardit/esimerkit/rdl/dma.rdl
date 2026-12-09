@@ -1,4 +1,4 @@
-// DMA-ohjaimen rekisterit: parametroitu kanavien maara ja kanavakohtainen
+// DMA-ohjaimen rekisterit: parametrisoitu kanavien maara ja kanavakohtainen
 // rekisteriryhma taulukkona.
 
 `include "ominaisuudet.rdl"

@@ -24,7 +24,7 @@ Tyypit tarkistaa aina `tsc`. Rakennustyökalut (Vite, esbuild) ja Node
 vain poistavat tyypit tarkistamatta niitä, joten `tsc --noEmit` ajetaan
 CI:ssä erikseen. TypeScript 7:n natiivi kääntäjä tarkistaa suurenkin
 projektin sekunneissa, joten tarkistus kannattaa ajaa myös ennen
-commitia.
+committia.
 
 Koska Node poistaa tyypit korvaamalla ne välilyönneillä, rivit ja
 sarakkeet säilyvät: pinojälki ja debuggerin katkaisukohdat osuvat
@@ -103,7 +103,7 @@ Esimerkkien hakemiston `Makefile` tarkistaa kaikki esimerkit kerralla
 
 ## Käytännössä
 
-- **`tsc --noEmit` CI:hin ja ennen commitia.** Ajo ilman tarkistusta on
+- **`tsc --noEmit` CI:hin ja ennen committia.** Ajo ilman tarkistusta on
   JavaScriptiä; tyyppivirheet eivät estä ohjelmaa käynnistymästä.
 - **Testit TypeScriptillä, sama tsconfig.** Testikoodin tyyppivirheet
   ovat yhtä todellisia kuin tuotantokoodin.

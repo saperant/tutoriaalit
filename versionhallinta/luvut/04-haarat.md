@@ -17,9 +17,9 @@ Uudet commitit siirtävät vain nykyistä haaraa:
 
 Kun `main` ei ole liikkunut haaran luomisen jälkeen, yhdistäminen on
 *pikakelaus* (fast-forward): `main` vain siirretään osoittamaan samaan
-commitiin kuin `sanat`. Uutta commitia ei synny. `--ff-only` kieltäytyy,
+committiin kuin `sanat`. Uutta committia ei synny. `--ff-only` kieltäytyy,
 jos pikakelaus ei ole mahdollinen, joten se ei koskaan luo yllättävää
-yhdistämiscommitia:
+yhdistämiscommittia:
 
 ```{.bash tiedosto="esimerkit/04-haarat.sh" osa="pikakelaus"}
 ```
@@ -27,7 +27,7 @@ yhdistämiscommitia:
 ```{.tuloste tiedosto="esimerkit/04-haarat.odotettu"}
 ```
 
-```{.dot tiedosto="kaaviot/04-pikakelaus.dot" otsikko="Pikakelaus: uutta commitia ei synny, vaan viite main siirtyy samaan commitiin kuin sanat"}
+```{.dot tiedosto="kaaviot/04-pikakelaus.dot" otsikko="Pikakelaus: uutta committia ei synny, vaan viite main siirtyy samaan committiin kuin sanat"}
 ```
 
 `git branch -d` poistaa vain yhdistetyn haaran. `-D` poistaa
@@ -75,10 +75,10 @@ yhdistettiin (`HEAD^1`), ja toinen on yhdistetty haara (`HEAD^2`).
 ## Haarojen vertailu: revisiovälit
 
 Ennen yhdistämistä halutaan usein tietää, mitä haarassa on. Revisioväli
-`A..B` tarkoittaa commiteja, jotka ovat saavutettavissa B:stä mutta
-eivät A:sta. Kolmen pisteen väli `A...B` tarkoittaa commiteja, jotka
+`A..B` tarkoittaa committeja, jotka ovat saavutettavissa B:stä mutta
+eivät A:sta. Kolmen pisteen väli `A...B` tarkoittaa committeja, jotka
 ovat vain jommassakummassa. Esimerkissä haarassa `sanat` on kaksi omaa
-commitia ja `main` on edennyt yhdellä:
+committia ja `main` on edennyt yhdellä:
 
 ```{.bash tiedosto="esimerkit/04-valit.sh" osa="valit"}
 ```
@@ -92,7 +92,7 @@ lähtien, eli saman, minkä pull request näyttää. `git diff main sanat`
 (tai `main..sanat`) vertaa haarojen kärkiä, jolloin mukana ovat
 käänteisinä myös `main`in omat muutokset.
 
-## Yhdistää vai ei yhdistämiscommitia
+## Yhdistää vai ei yhdistämiscommittia
 
 Pikakelaus jättää historian suoraksi, mutta haaran olemassaolo katoaa.
 `git merge --no-ff` luo yhdistämiscommitin aina, jolloin näkyy, mitkä
@@ -104,7 +104,7 @@ näin.
 
 Valinta on tiimin sopimus, ei oikein tai väärin. Tärkeintä on, että
 päähaaran historia on luettavaa: `git log --first-parent main` näyttää
-päähaaran omat askeleet ilman haarojen sisäisiä commiteja (luku
+päähaaran omat askeleet ilman haarojen sisäisiä committeja (luku
 *Työnkulut ja repositorion rakenne*).
 
 ## Käytännössä

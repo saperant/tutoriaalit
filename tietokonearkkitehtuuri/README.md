@@ -44,7 +44,7 @@ pikaopas: [tietokonearkkitehtuuri-pikaopas.pdf](https://saperant.github.io/tutor
 Hakemistossa `esimerkit/` on 19 C++23-esimerkkiä. Ne rakentuvat
 yhteisen simulaattorin varaan (`esimerkit/yhteinen/`): RV32I-osajoukon
 kokoaja ja purkaja, käskytason simulaattori, jälkiohjattu
-liukuhihnamalli ennustimineen ja parametroitava välimuistimalli.
+liukuhihnamalli ennustimineen ja parametrisoitava välimuistimalli.
 Simulaattori on deterministinen, joten käskymäärät, jaksot, CPI:t ja
 osumasuhteet ovat joka ajolla samat. Testeissä jokainen esimerkki
 käännetään GCC 14:llä ja Clang 20:llä varoitukset virheinä ja

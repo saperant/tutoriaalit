@@ -1,4 +1,4 @@
-"""SQL-injektio: merkkijonoista koottu kysely ja parametroitu kysely."""
+"""SQL-injektio: merkkijonoista koottu kysely ja parametrisoitu kysely."""
 
 import hashlib
 import sqlite3
@@ -33,5 +33,5 @@ hyokkays = "aino' --"     # loppuosa kyselystä muuttuu kommentiksi
 print("haavoittuva, oikea salasana:", kirjaudu_haavoittuva("aino",
                                                             "salainen"))
 print("haavoittuva, hyökkäys:", kirjaudu_haavoittuva(hyokkays, "x"))
-print("parametroitu, oikea salasana:", kirjaudu("aino", "salainen"))
-print("parametroitu, hyökkäys:", kirjaudu(hyokkays, "x"))
+print("parametrisoitu, oikea salasana:", kirjaudu("aino", "salainen"))
+print("parametrisoitu, hyökkäys:", kirjaudu(hyokkays, "x"))

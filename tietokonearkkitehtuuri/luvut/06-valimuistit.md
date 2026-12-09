@@ -79,7 +79,7 @@ tie täsmää.
 | joukkoassosiatiivinen | 2–16 | rivit / tiet | tiet vertailijaa ja multiplekseri |
 | täysin assosiatiivinen | rivit | 1 | vertailija jokaiselle riville |
 
-Simulaattorin välimuisti on parametroitava. Se ei tallenna dataa, vain
+Simulaattorin välimuisti on parametrisoitava. Se ei tallenna dataa, vain
 tagit ja tilan, koska osumasuhde riippuu vain osoitteista:
 
 ```{.cpp tiedosto="esimerkit/yhteinen/valimuisti.hpp" osa="asetukset"}

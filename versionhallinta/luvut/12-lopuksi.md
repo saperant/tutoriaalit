@@ -5,7 +5,7 @@
 1. **Ajattele olioina ja viitteinä.** Commit on tilannekuva, haara on
    siirtyvä nimilappu ja `HEAD` kertoo, missä olet.
 2. **Pieni looginen commit, viesti kertoo miksi.**
-3. **`git diff --staged` ennen jokaista commitia.**
+3. **`git diff --staged` ennen jokaista committia.**
 4. **Lyhytikäiset haarat ja usein päivitetty päähaara.** Konfliktit
    pysyvät pieninä.
 5. **Siisti oma historia ennen jakamista, älä koskaan jaettua.**
@@ -25,7 +25,7 @@
 - *Käännösjärjestelmät, testaus ja CI* rakentaa tämän päälle: CI-putki
   ajaa testit jokaiselle pushille ja pull requestille.
 - *Tietoturva kehitystyössä* käsittelee salaisuusvuodot ja niiden
-  siivouksen historiasta, commitien ja julkaisujen allekirjoitukset sekä
+  siivouksen historiasta, committien ja julkaisujen allekirjoitukset sekä
   haarasuojaukset.
 - *Jatkuva integraatio ja toimitus* syventää runkopohjaista kehitystä
   ja toimitusputkea.

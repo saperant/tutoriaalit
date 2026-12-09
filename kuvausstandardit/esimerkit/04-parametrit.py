@@ -1,4 +1,4 @@
-"""Parametroitu kuvaus: DMA-ohjain eri kanavamäärillä.
+"""Parametrisoitu kuvaus: DMA-ohjain eri kanavamäärillä.
 
 Sama kuvaus käännetään kolmella parametrin arvolla. Kanavakohtainen
 rekisteriryhmä on taulukko, joten osoitteet lasketaan kuvauksesta

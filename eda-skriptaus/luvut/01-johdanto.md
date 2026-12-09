@@ -56,7 +56,7 @@ Kaikki esimerkit käyttävät samaa pientä projektia hakemistossa
 
 | Hakemisto | Sisältö |
 |------------|------------------------------------------------|
-| `rtl/` | parametroitu laskuri, pieni ALU (makrolla `VIKA` viallinen) ja lint-varoituksia sisältävä ohjainlohko |
+| `rtl/` | parametrisoitu laskuri, pieni ALU (makrolla `VIKA` viallinen) ja lint-varoituksia sisältävä ohjainlohko |
 | `tb/` | itsetarkistava ALU-testipenkki, joka käyttää omaa satunnaislukugeneraattoria ja tulostaa toiminnallisen kattavuuden |
 | `tcl/` | Yosysin Tcl-skriptit ja opetus-sta, pieni Tcl:llä kirjoitettu ajoitusanalysaattori, joka käyttäytyy kuten kaupalliset työkalut |
 | `vuo/` | Python-kirjasto: vaiheet, työkalujen ajo, jäsentimet, varoitukset, regressio, historia, rekisterit ja CI |

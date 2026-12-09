@@ -2,7 +2,7 @@
 
 Tässä luvussa edellisten lukujen keinot kootaan EDA-työkalujen
 skriptauksen tyypillisiksi malleiksi: raportin jäsentäminen,
-parametroitu kulku ja argumenttien käsittely. Oikeiden työkalujen
+parametrisoitu kulku ja argumenttien käsittely. Oikeiden työkalujen
 komennot vaihtelevat valmistajittain, ja ne ovat työkalun sisäisiä.
 Siksi esimerkit käyttävät simuloitua työkalua: tavallisia proseduureja,
 joilla on samanlainen rajapinta. Mallit siirtyvät sellaisinaan oikeisiin
@@ -114,7 +114,7 @@ käsittelee yhden rivityypin. Viimeinen haara hyväksyy kaiken muun
 näkyvästi. Jos tuntemattomat rivit halutaan hylätä, se haara heittää
 virheen.
 
-## Parametroitu kulku
+## Parametrisoitu kulku
 
 Kulkuskripti saa asetukset argumentteina, ajaa vaiheet järjestyksessä,
 kirjaa lokin, tarkistaa tulokset ja palauttaa CI:lle paluuarvon.

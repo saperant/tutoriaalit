@@ -146,7 +146,7 @@ virhe pääsee läpi, tarkistin kertoo, mitä testeistä puuttuu.
 ## Itsearviointi
 
 - Osaat kirjoittaa pytest-testin ja ajaa sen.
-- Osaat testata saman funktion usealla syötteellä parametroinnilla
+- Osaat testata saman funktion usealla syötteellä parametrisoinnilla
   ja tarkistaa, että virheellinen syöte nostaa poikkeuksen.
 - Osaat valita testitapaukset järjestelmällisesti: tunnetut
   tulokset, rajatapaukset ja virheelliset syötteet.

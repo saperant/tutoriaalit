@@ -1,4 +1,4 @@
-"""Parametroidut ajot omissa ajohakemistoissaan, kukin manifestin kanssa."""
+"""Parametrisoidut ajot omissa ajohakemistoissaan, kukin manifestin kanssa."""
 
 from __future__ import annotations
 

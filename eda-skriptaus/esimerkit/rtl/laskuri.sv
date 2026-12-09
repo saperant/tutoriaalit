@@ -1,4 +1,4 @@
-// Parametroitu laskuri: vuon synteesi- ja lint-kohde.
+// Parametrisoitu laskuri: vuon synteesi- ja lint-kohde.
 module laskuri #(
   parameter int LEVEYS = 8
 ) (

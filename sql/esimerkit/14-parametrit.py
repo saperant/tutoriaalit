@@ -69,7 +69,7 @@ JARJESTYS = {"nimi": "nimi", "kaupunki": "kaupunki, nimi"}
 
 
 def listaa(yhteys: sqlite3.Connection, jarjestys: str) -> list[str]:
-    # Tunnisteita ei voi parametroida: valitaan sallittujen joukosta.
+    # Tunnisteita ei voi parametrisoida: valitaan sallittujen joukosta.
     try:
         sarakkeet = JARJESTYS[jarjestys]
     except KeyError:

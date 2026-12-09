@@ -97,7 +97,7 @@ Standardit ja referenssitoteutus:
   esimerkit ja base protocol checker.
   <https://github.com/accellera-official/systemc>.
 - Accellera: *SystemC Configuration, Control and Inspection (CCI)*.
-  Mallien parametrointi ja tarkastelu.
+  Mallien parametrisointi ja tarkastelu.
   <https://www.accellera.org/downloads/standards/systemc>.
 - *The RISC-V Instruction Set Manual, Volume I: Unprivileged ISA* ja
   *Volume II: Privileged Architecture*. Käskymuodot ja RV32I sekä

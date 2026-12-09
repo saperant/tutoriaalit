@@ -28,7 +28,7 @@ automaattisesti hakemistorakenteen perusteella.
   `vscode/settings.json` → `~/.config/Code/User/settings.json`.
 - Älä commitoi salaisuuksia, historiaa tai konekohtaisia polkuja —
   käytä `.gitignore` ja template-tiedostoja (`.tmux.conf.example`).
-- Muutos tehdään aina commitina: "lisäsin hiiren tmux:ään" on
+- Muutos tehdään aina committina: "lisäsin hiiren tmux:ään" on
   historiassa.
 - Testaa asennus puhtaaseen kohteeseen (esim. toolbox-konttiin)
   ennen kuin luotat siihen.

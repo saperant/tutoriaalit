@@ -1,11 +1,11 @@
-# Datapolut ja parametrointi
+# Datapolut ja parametrisointi
 
 Datapolku on se osa suunnitelmaa, joka käsittelee dataa: laskurit,
 summaimet, kertojat, siirtorekisterit ja niiden väliset rekisterit.
 Tilakone ohjaa sitä. Tässä luvussa käsitellään kolmea toistuvaa
 kysymystä: miten hidas toiminta tehdään nopealla kellolla, miten
 laskenta jaetaan liukuhihnaksi ja miten moduulista tehdään
-parametroitava ja käännösaikana tarkistettu.
+parametrisoitava ja käännösaikana tarkistettu.
 
 ## Kellon sallinta
 
@@ -208,7 +208,7 @@ kierroksen omia, ja niihin viitataan hierarkkisella nimellä, kuten
 
 ## Parametrien tarkistus
 
-Parametroidun moduulin kaikki parametriyhdistelmät eivät ole järkeviä.
+Parametrisoidun moduulin kaikki parametriyhdistelmät eivät ole järkeviä.
 Elaboraatioaikainen `$error` ilmaisee virheen käännöksessä eikä vasta
 laboratoriossa. Seuraava baudijakaja hylkää kellotaajuuden, joka ei
 jakaudu riittävän tarkasti:

@@ -196,7 +196,7 @@ raportit, joten testit eivät tarvitse työkaluja ja ovat nopeita:
 ```{.python tiedosto="esimerkit/testit/test_raportit.py" osa="testit"}
 ```
 
-Parametroitu testi käy läpi simuloinnin tilat, myös hylkäävät:
+Parametrisoitu testi käy läpi simuloinnin tilat, myös hylkäävät:
 
 ```{.python tiedosto="esimerkit/testit/test_raportit.py" osa="testit2"}
 ```

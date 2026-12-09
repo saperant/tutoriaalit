@@ -62,7 +62,7 @@
 - **Matplotlibin dokumentaatio** (<https://matplotlib.org>): *Quick
   start guide* ja olio-rajapinta (`Figure`, `Axes`).
 - **pytestin dokumentaatio** (<https://docs.pytest.org>): fixturet,
-  parametrointi ja `monkeypatch`.
+  parametrisointi ja `monkeypatch`.
 - **mypy** (<https://mypy.readthedocs.io>) ja **ruff**
   (<https://docs.astral.sh/ruff/>): tarkistimien säännöt ja
   asetukset.

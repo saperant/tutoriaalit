@@ -1,6 +1,6 @@
 """Neljä mittaria kahden tiimin julkaisuhistoriasta.
 
-Historia luodaan Git-repositorioon: muutokset ovat commiteja, julkaisut
+Historia luodaan Git-repositorioon: muutokset ovat committeja, julkaisut
 tageja julkaisu-N ja epäonnistuneen julkaisun korjaus tagi korjaus-N.
 Mittarit lasketaan repositoriosta, ei käsin pidetystä taulukosta.
 """

@@ -204,7 +204,7 @@ Sen rajat kannattaa tuntea.
 - **Git ei ole koko totuus.** Repositorio kertoo halutun tilan, ei
   todellista. Onko käyttöönotto valmis, onnistuiko se ja milloin, on
   kysyttävä agentilta tai ympäristöstä. Putki, joka päättyy
-  commitiin, ei tiedä, mitä sen jälkeen tapahtui, ellei sitä
+  committiin, ei tiedä, mitä sen jälkeen tapahtui, ellei sitä
   rakenneta kysymään.
 - **Kaikki ei ole tilaa.** Tietokantamigraatio, kertaluonteinen
   tietojen korjaus tai varmuuskopion palautus on toimenpide, ei tila.

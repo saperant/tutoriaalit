@@ -16,9 +16,9 @@ raporteista, joissa kysely kootaan pala palalta:
 ```
 
 Syöte `x' OR '1'='1` sulkee merkkijonon ja lisää ehdon, joka on aina
-tosi. Korjaus on **parametroitu kysely**: tietokanta saa lauseen ja
+tosi. Korjaus on **parametrisoitu kysely**: tietokanta saa lauseen ja
 arvot erikseen, joten arvo ei voi muuttaa lauseen rakennetta. Kaikkea
-ei kuitenkaan voi parametroida. Sarakkeiden nimet, lajittelun suunta
+ei kuitenkaan voi parametrisoida. Sarakkeiden nimet, lajittelun suunta
 ja taulujen nimet ovat lauseen rakennetta, joten ne valitaan
 **sallittujen luettelosta**:
 
@@ -35,7 +35,7 @@ etsii asiakasta, jonka nimi on koko syöte:
 ```{.tuloste tiedosto="esimerkit/naytos/02-sql.odotettu"}
 ```
 
-ORM-kirjastot (Prisma, Drizzle, TypeORM) parametroivat tavalliset
+ORM-kirjastot (Prisma, Drizzle, TypeORM) parametrisoivat tavalliset
 kyselyt itse, mutta jokaisessa on myös raakakyselyn mahdollisuus
 (`$queryRawUnsafe`, `sql.raw`), joka palauttaa ongelman.
 
@@ -149,7 +149,7 @@ syöte päätyy tulkille, joka ei erota sitä koodista:
 |--------|----------|-------------------------|
 | XML-jäsennin | ulkoinen entiteetti lukee palvelimen tiedoston tai tekee pyynnön (XXE) | ulkoiset entiteetit ja DTD pois jäsentimen asetuksista |
 | mallipohjakieli | käyttäjän teksti käännetään mallipohjaksi (SSTI) | syöte on mallipohjan muuttuja, ei koskaan mallipohjan lähdettä |
-| LDAP-hakusuodatin, XPath | syöte muuttaa hakuehtoa | kirjaston parametrointi tai koodaus |
+| LDAP-hakusuodatin, XPath | syöte muuttaa hakuehtoa | kirjaston parametrisointi tai koodaus |
 | HTTP-jäsennin | kaksi palvelinta tulkitsee pyynnön rajat eri tavoin (pyyntöjen salakuljetus) | HTTP/2 päästä päähän, sama jäsennin, epäselvät pyynnöt hylätään |
 
 Pyyntöjen salakuljetus ja välimuistin myrkytys ovat välityspalvelimen
@@ -170,13 +170,13 @@ PortSwiggerin materiaali käy ne läpi.
 - **SSRF:ssä tarkista IP, älä tekstiä**, äläkä seuraa
   uudelleenohjauksia. Rajaa lisäksi palvelimen verkkoyhteydet: palvelu
   ilman pääsyä sisäverkkoon ei voi vuotaa sitä.
-- **Hinta on pieni.** Parametroitu kysely on yhtä nopea kuin
+- **Hinta on pieni.** Parametrisoitu kysely on yhtä nopea kuin
   merkkijonokysely (tietokanta voi jopa välimuistittaa suunnitelman),
   ja `execFile` on nopeampi kuin komentotulkin käynnistys.
 
 ## Itsearviointi
 
-- Osaat kirjoittaa parametroidun kyselyn ja valita dynaamisen
+- Osaat kirjoittaa parametrisoidun kyselyn ja valita dynaamisen
   lajittelun sallittujen luettelosta.
 - Osaat selittää NoSQL-operaattori-injektion ja torjua sen
   tyyppitarkistuksella reunalla.

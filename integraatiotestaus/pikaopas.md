@@ -58,7 +58,7 @@ Skeema samoilla migraatioilla kuin tuotannossa.
 | väärennös | toimiva kevyt toteutus |
 
 Väärennös + sama sopimustestisarja kuin oikealle toteutukselle:
-parametroitu fixture `params=["muisti", "postgres"]` ajaa jokaisen
+parametrisoitu fixture `params=["muisti", "postgres"]` ajaa jokaisen
 testin kummallekin.
 
 # Viat ja sopimukset

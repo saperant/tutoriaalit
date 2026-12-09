@@ -6,7 +6,7 @@ alimoduulit, jotka sitovat toisen repositorion tiettyyn versioon.
 
 ## Kevyet ja annotoidut tagit
 
-*Kevyt* tagi on pelkkä viite commitiin, kuten haara, joka ei liiku.
+*Kevyt* tagi on pelkkä viite committiin, kuten haara, joka ei liiku.
 *Annotoitu* tagi on oma olionsa: siinä on tekijä, aika ja viesti, ja sen
 voi allekirjoittaa. Julkaisuihin käytetään annotoituja tageja:
 
@@ -15,7 +15,7 @@ voi allekirjoittaa. Julkaisuihin käytetään annotoituja tageja:
 
 Tagit eivät siirry pushissa automaattisesti. `git push origin v1.0.0`
 lähettää yhden ja `git push --follow-tags` annotoidut tagit, jotka
-osoittavat pushattuihin commiteihin. Julkaistua tagia ei siirretä:
+osoittavat pushattuihin committeihin. Julkaistua tagia ei siirretä:
 jokainen, joka on jo hakenut sen, pitäisi vanhaa.
 
 ## Versionumerot ja describe
@@ -24,7 +24,7 @@ Semanttisessa versioinnissa (SemVer) numero on muotoa
 `PÄÄ.SIVU.KORJAUS`: rajapintaa rikkova muutos kasvattaa pääversiota,
 uusi yhteensopiva ominaisuus sivuversiota ja korjaus korjausversiota.
 `git describe` kertoo nykyisen version suhteessa lähimpään annotoituun
-tagiin. `v1.0.0-1-g544c816` tarkoittaa yhtä commitia tagin jälkeen
+tagiin. `v1.0.0-1-g544c816` tarkoittaa yhtä committia tagin jälkeen
 commitissa `544c816`, ja `-dirty` valmistelemattomia muutoksia. Tunnisteen
 voi upottaa käännökseen versiotiedoksi:
 
@@ -41,14 +41,14 @@ Aakkosjärjestyksessä `v1.10.0` tulisi ennen versiota `v1.2.0`.
 
 Alimoduuli on toisen repositorion tietty commit oman repositorion
 alihakemistona. Pääprojekti tallentaa vain osoittimen: puussa on
-*gitlink*-merkintä (tila `160000`), joka osoittaa alimoduulin commitiin.
+*gitlink*-merkintä (tila `160000`), joka osoittaa alimoduulin committiin.
 Tiedosto `.gitmodules` kertoo, mistä alimoduuli haetaan:
 
 ```{.bash tiedosto="esimerkit/09-alimodulit.sh" osa="lisays"}
 ```
 
 Alimoduuli ei seuraa lähteensä uusimpia muutoksia itsestään. Päivitys on
-oma, tietoinen commitinsa pääprojektissa:
+oma, tietoinen committinsa pääprojektissa:
 
 ```{.bash tiedosto="esimerkit/09-alimodulit.sh" osa="paivitys"}
 ```

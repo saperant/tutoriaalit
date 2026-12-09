@@ -12,7 +12,7 @@ ovat vain omassa repositoriossa, ja niitä voi muokata vapaasti.
 
 ## Rebase
 
-Haarassa `sanat` on kaksi commitia, ja `main` on edennyt yhdellä:
+Haarassa `sanat` on kaksi committia, ja `main` on edennyt yhdellä:
 
 ```{.bash tiedosto="esimerkit/06-rebase.sh" osa="ennen"}
 ```
@@ -23,7 +23,7 @@ ja toistaa ne yksi kerrallaan `main`in kärjen päälle:
 ```{.bash tiedosto="esimerkit/06-rebase.sh" osa="rebase"}
 ```
 
-Commitien sisältö ja viestit ovat samat, mutta tunnisteet muuttuivat.
+Committien sisältö ja viestit ovat samat, mutta tunnisteet muuttuivat.
 Vanhempi on eri, joten commit on eri olio (luku *Gitin tietomalli*).
 Vanhat commitit ovat yhä olemassa, ja ne löytyvät viitteistä `ORIG_HEAD`
 ja reflog.
@@ -56,7 +56,7 @@ kohtalon voi valita: `pick` (säilytä), `reword` (muuta viesti), `edit`
 uudelleen.
 
 Kun virhe huomataan vanhemmassa commitissa, korjaus tehdään omana
-commitinaan ja merkitään korjaukseksi:
+committinaan ja merkitään korjaukseksi:
 
 ```{.bash tiedosto="esimerkit/06-siistiminen.sh" osa="fixup"}
 ```
@@ -101,7 +101,7 @@ ylhäältä alas. Skriptissä sama muokkaus tehdään
 ```
 
 Neljästä paikallisesta commitista tuli kaksi siistiä, ja sanalaskurin
-commitissa on nyt oikea koodi. Viimeisimpään commitiin pääsee
+commitissa on nyt oikea koodi. Viimeisimpään committiin pääsee
 suoremmin: `git commit --amend` korvaa sen uudella. Pitkässä
 interaktiivisessa rebasessa kannattaa ensin tehdä varmuusviite
 (`git branch varmuus`) tai muistaa reflog.
@@ -110,7 +110,7 @@ interaktiivisessa rebasessa kannattaa ensin tehdä varmuusviite
 
 > Älä kirjoita uudelleen historiaa, jonka joku muu on jo saanut.
 
-Jos muut ovat rakentaneet työnsä haaran vanhojen commitien päälle,
+Jos muut ovat rakentaneet työnsä haaran vanhojen committien päälle,
 uudelleenkirjoitus pakottaa heidät selvittämään, mitkä commitit ovat
 "samoja". Omaa, vielä jakamatonta haaraa saa ja kannattaa siistiä.
 Jaettua päähaaraa ei koskaan kirjoiteta uudelleen. Oman ominaisuushaaran
@@ -138,7 +138,7 @@ ja yhdistäminen (tai squash) päähaaraan.
   `pull.rebase true` tekee siitä oletuksen.
 - **`--fixup` ja `--autosquash`** ovat helpoin tapa pitää ominaisuushaara
   siistinä katselmoinnin aikana: korjaukset ovat ensin näkyvissä
-  katselmoijalle omina commiteinaan ja yhdistetään lopuksi.
+  katselmoijalle omina committeinaan ja yhdistetään lopuksi.
   `rebase.autoSquash true` tekee `--autosquash`ista oletuksen.
 - **Testaa jokainen commit.** Rebase voi rikkoa välicommitin, vaikka
   lopputulos toimii. `git rebase --exec "make testaa" main` ajaa testit

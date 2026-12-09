@@ -52,7 +52,7 @@ korjaa tai poista. Uudelleenajo piilottaa myös oikeat viat.
 | rakenna kerran | sama tiedosto jokaiseen ympäristöön, tiiviste tarkistetaan |
 | muuttumaton | korjaus on uusi artefakti; ei liikkuvia tunnisteita |
 | toistettava | ei aikaleimoja, kiinteä järjestys, kiinnitetyt riippuvuudet |
-| versio sisällä | ohjelma kertoo versionsa; versiosta pääsee commitiin |
+| versio sisällä | ohjelma kertoo versionsa; versiosta pääsee committiin |
 | asetukset ulkoa | luetaan yhdessä paikassa, tarkistetaan käynnistyksessä |
 | peruminen | edellinen versio tallessa, vaihto atominen |
 

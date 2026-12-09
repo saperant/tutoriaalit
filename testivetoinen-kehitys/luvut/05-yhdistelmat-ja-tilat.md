@@ -118,7 +118,7 @@ tulevat pyynnöt toistuvat usein (taito *Hajautetut järjestelmät*:
 idempotenssi).
 
 Tässä testi kerää poikkeamat yhteen väitteeseen, jotta tulos mahtuu
-sivulle. Tavallisesti jokainen pari parametroidaan omaksi testikseen.
+sivulle. Tavallisesti jokainen pari parametrisoidaan omaksi testikseen.
 
 Kaikkien parien kokeilu kattaa yksittäiset siirtymät. Pidemmät polut,
 kuten "maksa, peru, maksa uudelleen", vaativat peräkkäisten siirtymien

@@ -31,7 +31,7 @@ esimerkkejä, ominaisuus ei ole valmis toteutettavaksi, ja se on
 hyödyllinen tieto ennen kuin riviäkään koodia on kirjoitettu.
 
 Esimerkit ovat samoja, joita luvun 4 tekniikat tuottavat: 49,99 ja
-50,00 euroa ovat raja-arvoja. Ero on yleisössä. Parametroidun
+50,00 euroa ovat raja-arvoja. Ero on yleisössä. Parametrisoidun
 pytest-taulukon lukee ohjelmoija, esimerkkitaulun kuka tahansa.
 
 ## Gherkin

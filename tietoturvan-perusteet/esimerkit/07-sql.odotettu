@@ -1,4 +1,4 @@
 haavoittuva, oikea salasana: True
 haavoittuva, hyökkäys: True
-parametroitu, oikea salasana: True
-parametroitu, hyökkäys: False
+parametrisoitu, oikea salasana: True
+parametrisoitu, hyökkäys: False

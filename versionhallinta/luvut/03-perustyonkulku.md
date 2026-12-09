@@ -7,8 +7,8 @@ hyvä commit.
 ## Valmistelualue
 
 Valmistelualue erottaa sen, mitä on muutettu, siitä, mitä seuraavaan
-commitiin tulee. Sen avulla yhdestä työsessiosta voi tehdä useita
-loogisia commiteja. Seuraavassa `laskuri.py` lisätään valmisteluun ja
+committiin tulee. Sen avulla yhdestä työsessiosta voi tehdä useita
+loogisia committeja. Seuraavassa `laskuri.py` lisätään valmisteluun ja
 sitä muokataan sen jälkeen vielä:
 
 ```{.bash tiedosto="esimerkit/03-tila.sh" osa="muutokset"}
@@ -17,7 +17,7 @@ sitä muokataan sen jälkeen vielä:
 `MM` kertoo, että tiedostossa on sekä valmisteltu että valmistelematon
 muutos. Kaksi diffiä erottaa ne: `git diff` vertaa työhakemistoa
 valmistelualueeseen ja `git diff --staged` valmistelualuetta viimeiseen
-commitiin.
+committiin.
 
 ```{.bash tiedosto="esimerkit/03-tila.sh" osa="diffit"}
 ```
@@ -36,7 +36,7 @@ valmistelusta, mutta muutos jää työhakemistoon:
 Osan tiedostosta voi valmistella komennolla `git add -p`, joka näyttää
 jokaisen muutoslohkon ja kysyy siitä erikseen. Se on paras työkalu
 siihen, että kaksi asiaa samassa tiedostossa päätyy kahteen eri
-commitiin. Interaktiivista komentoa ei voi ajaa esimerkkien testeissä,
+committiin. Interaktiivista komentoa ei voi ajaa esimerkkien testeissä,
 joten alla on mallituloste:
 
 ```text
@@ -74,7 +74,7 @@ seuraamattomat tiedostot Git jättää huomiotta:
 
 `.gitignore` on itse versioitava tiedosto, joten säännöt koskevat
 kaikkia repositorion käyttäjiä. Se kannattaa tehdä ennen ensimmäistä
-commitia, koska jo versioituun tiedostoon se ei vaikuta. Kuvioiden
+committia, koska jo versioituun tiedostoon se ei vaikuta. Kuvioiden
 tarkka kielioppi, poikkeukset ja vianetsintä käsitellään luvussa
 *Koukut, .gitignore ja .gitattributes*.
 
@@ -133,7 +133,7 @@ Erotin näkyviin, jotta käytös on selvä.          riveinä: miksi, ei mitä
 ## Keskeneräinen työ talteen: stash
 
 Kesken työn tulee usein tarve vaihtaa haaraa tai hakea muiden muutokset,
-mutta keskeneräisestä työstä ei vielä kannata tehdä commitia. `git stash`
+mutta keskeneräisestä työstä ei vielä kannata tehdä committia. `git stash`
 tallentaa työhakemiston ja valmistelualueen muutokset pinoon ja palauttaa
 työhakemiston viimeisen commitin tilaan:
 
@@ -151,7 +151,7 @@ Jos palautus osuu samoihin riveihin, joita on välillä muutettu, syntyy
 konflikti (luku *Konfliktit*), ja tallennus jää pinoon, kunnes se
 poistetaan komennolla `git stash drop`. Stash on tarkoitettu minuuttien
 tai tuntien säilytykseen. Pidempään säilytettävä työ kuuluu omaan
-haaraansa commitina.
+haaraansa committina.
 
 Seuraamattomat tiedostot poistaa `git clean`. Se on peruuttamaton,
 joten ensin katsotaan valitsimella `-n`, mitä poistettaisiin:
@@ -169,20 +169,20 @@ poistettava tiedosto nimetään. Koko työhakemiston siivoaa `git clean
 ## Käytännössä
 
 - **Katso ennen kuin tallennat.** `git diff --staged` ennen jokaista
-  commitia paljastaa vahingossa mukaan tulleet tiedostot, debug-tulosteet
+  committia paljastaa vahingossa mukaan tulleet tiedostot, debug-tulosteet
   ja salaisuudet. `git commit -a` (kaikki seuratut muutokset) on kätevä,
   mutta ohittaa tämän tarkistuksen.
-- **Pieniä commiteja usein.** Paikallinen commit on halpa ja helppo
+- **Pieniä committeja usein.** Paikallinen commit on halpa ja helppo
   muokata ennen jakamista (luku *Rebase ja historian siistiminen*).
   Pieni commit on helppo katselmoida ja perua.
-- **Ei muotoilua ja logiikkaa samaan commitiin.** Koko tiedoston
+- **Ei muotoilua ja logiikkaa samaan committiin.** Koko tiedoston
   uudelleenmuotoilu peittää todellisen muutoksen diffissä ja rikkoo
-  `git blame`n. Muotoilu tehdään omaan commitiinsa, jonka blame voi
+  `git blame`n. Muotoilu tehdään omaan committiinsa, jonka blame voi
   ohittaa (luku *Historian tutkiminen ja korjaaminen*).
 - **`git restore` on peruuttamaton** valmistelemattomille muutoksille:
   ne eivät ole koskaan olleet Gitin olioina. Epävarmassa tilanteessa
   `git stash` vie muutokset talteen hylkäämättä niitä.
-- **`.gitignore` ensimmäiseen commitiin.** Valmiita pohjia eri
+- **`.gitignore` ensimmäiseen committiin.** Valmiita pohjia eri
   kielille on osoitteessa <https://github.com/github/gitignore>.
 
 ## Itsearviointi

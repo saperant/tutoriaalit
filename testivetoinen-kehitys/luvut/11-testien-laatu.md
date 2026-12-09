@@ -68,7 +68,7 @@ Muita tavallisia hajuja:
 
 | Haju | Miksi se haittaa | Korjaus |
 |---------------------|------------------------------|----------------------------|
-| ehtolause tai silmukka testissä | testissä on logiikkaa, jota kukaan ei testaa | parametrointi; yksi polku testiä kohden |
+| ehtolause tai silmukka testissä | testissä on logiikkaa, jota kukaan ei testaa | parametrisointi; yksi polku testiä kohden |
 | pitkä alustus | olennainen hukkuu kohinaan | rakentajafunktio oletusarvoilla |
 | väite ilman sisältöä | `assert tulos` tai `is not None` hyväksyy lähes kaiken | täsmällinen odotusarvo |
 | liikaa mockeja | testi kuvaa toteutuksen, ei käytöstä | väärennös tai oikea olio (luku 3) |
@@ -161,7 +161,7 @@ merkki puuttuvasta tapauksesta kuin itse koodi.
 - **Kirjoita odotusarvo näkyviin.** Luku tai merkkijono, ei kaava. Jos
   johto ei ole ilmeinen, kommentti kertoo sen.
 - **Ei logiikkaa testiin.** Ehtolause testissä on kaksi testiä, silmukka
-  on parametrointi.
+  on parametrisointi.
 - **Jokainen testi luo oman tilansa.** Moduulitason muuttujat ja
   testien välinen järjestys ovat epävakauden lähteitä.
 - **Katso testin epäonnistuvan.** Riko koodi hetkeksi ja lue

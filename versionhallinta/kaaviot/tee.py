@@ -111,7 +111,7 @@ def verkko(t: Tila, e: str, head: bool = True) -> list[str]:
         for v in vanhemmat:
             tyyli = "" if tunniste in t.elavat else ', color="#9AA7AB"'
             r.append(f"  {e}{v} -> {e}{tunniste} [dir=back{tyyli}];")
-    # Samaan commitiin osoittavat viitteet kootaan yhteen lappuun.
+    # Samaan committiin osoittavat viitteet kootaan yhteen lappuun.
     laput: dict[str, list[str]] = {}
     for nimi, tunniste in t.viitteet:
         on_head = head and nimi == t.head

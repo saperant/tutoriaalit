@@ -14,7 +14,7 @@ from statistics import median
 @dataclass(frozen=True)
 class Julkaisu:
     hetki: datetime                      # käyttöönotto tuotantoon
-    muutokset: tuple[datetime, ...]      # julkaisun commitien hetket
+    muutokset: tuple[datetime, ...]      # julkaisun committien hetket
     korjattu: datetime | None = None     # None: julkaisu onnistui
 
 

@@ -9,7 +9,7 @@ optimointi*; tämä luku näyttää Pythonin välineet.
 
 ## pytest
 
-pytestin perusteet (testifunktio, `assert`, parametrointi ja
+pytestin perusteet (testifunktio, `assert`, parametrisointi ja
 `pytest.raises`) esitellään taidossa *Ohjelmoinnin perusteet
 (Python)*. Tässä ne kerrataan yhdellä esimerkillä ja lisätään
 kiintopisteet ja doctest.
@@ -75,7 +75,7 @@ dokumentaatiomerkkijonoista (Sphinx ja autodoc) on taidossa
 | ruff format | muotoilu (Black-yhteensopiva) | `ruff format .` |
 | mypy | tyyppitarkistus | `mypy --strict src` |
 | pytest | testit | `pytest -q` |
-| pre-commit | edellisten ajo ennen jokaista commitia | `pre-commit install` |
+| pre-commit | edellisten ajo ennen jokaista committia | `pre-commit install` |
 
 Ruffin sääntöryhmät valitaan `pyproject.toml`-tiedostossa. Tämän
 tutoriaalin esimerkit käyttävät ryhmiä E ja F (pycodestyle, pyflakes),
@@ -197,7 +197,7 @@ CPythonissa auttavat seuraavat keinot, suunnilleen hyödyn mukaan:
 ## Käytännössä
 
 - **pytest ja kiintopisteet.** Testit ovat pieniä funktioita;
-  parametrointi korvaa kopioidut testit ja kiintopisteet
+  parametrisointi korvaa kopioidut testit ja kiintopisteet
   valmistelukoodin. `tmp_path` ja `monkeypatch` pitävät testit
   eristettyinä ja rinnakkain ajettavina.
 - **Automaattiset portit.** `ruff check`, `ruff format --check`,
@@ -219,7 +219,7 @@ CPythonissa auttavat seuraavat keinot, suunnilleen hyödyn mukaan:
 
 ## Itsearviointi
 
-- Osaat kirjoittaa pytest-testejä parametroinnilla,
+- Osaat kirjoittaa pytest-testejä parametrisoinnilla,
   `pytest.raises`-tarkistuksella ja kiintopisteillä.
 - Osaat kirjoittaa dokumentaatiomerkkijonoon doctest-esimerkin, ajaa
   sen ja perustella, milloin doctest riittää ja milloin ei.

@@ -105,7 +105,7 @@ käyttää nimettyä liitosta: `laheta(x"00", lopetus => '0')`.
 | `ieee.std_logic_1164` | `std_ulogic`, `std_logic`, vektorit, loogiset operaattorit |
 | `ieee.numeric_std` | `signed`, `unsigned`, aritmetiikka, `resize`, `shift_left` |
 | `ieee.fixed_pkg` | VHDL-2008: kiinteän pilkun `sfixed`, `ufixed` (taito *Lukujen esitys ja kiinteän pilkun aritmetiikka*) |
-| `ieee.float_pkg` | VHDL-2008: parametroitu liukuluku |
+| `ieee.float_pkg` | VHDL-2008: parametrisoitu liukuluku |
 | `ieee.math_real` | `real`-funktiot: `sqrt`, `log2`, `ceil`, `uniform` |
 | `std.textio` | rivipohjainen tiedostojen ja tulosteen käsittely |
 | `std.env` | VHDL-2008: `stop`, `finish`, `resolution_limit` |
@@ -119,7 +119,7 @@ testipenkkien satunnaislukuihin.
 VHDL-2008:ssa myös paketilla voi olla generic-parametreja. `fixed_pkg`
 on itse tällainen paketti: `fixed_generic_pkg` instansioidaan
 pyöristys- ja ylivuotoasetuksilla. Omat geneeriset paketit sopivat
-esimerkiksi tyyppiparametroiduille jonoille ja tulostauluille
+esimerkiksi tyyppiparametrisoiduille jonoille ja tulostauluille
 testipenkeissä. Synteesityökalujen tuki niille on vielä
 vaihtelevaa, joten synteesikoodissa niitä käytetään harkiten.
 

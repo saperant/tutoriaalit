@@ -103,7 +103,7 @@ kenenkään aikomusta.
   muutos tehdään silloin yhteen paikkaan.
 - **Anna taulukon askel näkyvästi.** Kanavan laajentaminen ei silloin
   siirrä seuraavien kanavien osoitteita.
-- **Parametroi vain se, mikä vaihtelee.** Jokainen parametri on uusi
+- **Parametrisoi vain se, mikä vaihtelee.** Jokainen parametri on uusi
   kokoonpano verifioitavaksi.
 - **Omat ominaisuudet yhteen tiedostoon,** joka sisällytetään
   suojattuna. Näin kaikki kuvaukset käyttävät samoja määrittelyjä, ja
@@ -116,7 +116,7 @@ kenenkään aikomusta.
 
 - Osaat kuvata toistuvan rekisteriryhmän taulukkona osoitteineen ja
   askelineen.
-- Osaat parametroida kuvauksen ja antaa parametrin instansioinnissa,
+- Osaat parametrisoida kuvauksen ja antaa parametrin instansioinnissa,
   komentorivillä tai Pythonista.
 - Osaat määritellä oman ominaisuuden tyyppeineen ja käyttää sitä omassa
   generaattorissa.

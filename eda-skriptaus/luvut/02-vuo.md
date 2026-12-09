@@ -271,5 +271,5 @@ työhakemistossa commitoimattomia muutoksia.
   usean työkalun komentorivit.
 - Osaat tuottaa vuon riippuvuusverkosta kuvan samasta kuvauksesta,
   josta vuo ajetaan.
-- Osaat järjestää parametroidut ajot omiin hakemistoihinsa ja
+- Osaat järjestää parametrisoidut ajot omiin hakemistoihinsa ja
   kirjoittaa manifestin, josta ajon voi toistaa.

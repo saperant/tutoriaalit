@@ -3,7 +3,7 @@
 Luvun 8 manifestit kuvaavat yhden ympäristön. Kun sama sovellus
 ajetaan kehityksessä, testissä ja tuotannossa eri replikamäärin,
 osoittein ja asetuksin, manifestien kopiointi johtaa nopeasti eroihin,
-joita kukaan ei huomaa. Helm tekee manifesteista parametroitavan
+joita kukaan ei huomaa. Helm tekee manifesteista parametrisoitavan
 paketin, ja GitOps tuo paketin klusteriin versionhallinnasta.
 
 ## Helm-kaavio

@@ -80,7 +80,7 @@ malliin, joka laskee saman asian SystemVerilogin `+`-operaattorilla:
 
 Kattava testaus on mahdollista vain pienillä syöteavaruuksilla. Siksi
 testipenkki käyttää parametria `N = 4`, vaikka moduulin oletusleveys
-on 8: parametroitu moduuli testataan pienellä koolla ja käytetään
+on 8: parametrisoitu moduuli testataan pienellä koolla ja käytetään
 suuremmalla. Tässä esimerkissä testipenkki on omassa tiedostossaan.
 Käännöskomennossa luetellaan kaikki tiedostot, ja `--top-module`
 valitsee ylimmän tason.
@@ -113,7 +113,7 @@ käänny:
   `g_` generate-lohkoille ja jälkiliite `_n` aktiivisille
   nollasignaaleille (`rst_n`). Isot kirjaimet varataan parametreille ja
   vakioille. Johdonmukaisuus on tärkeämpää kuin yksittäinen sääntö.
-- **Parametroi vain tarvittava.** Jokainen parametri on uusi
+- **Parametrisoi vain tarvittava.** Jokainen parametri on uusi
   konfiguraatio, joka pitäisi testata. Leveys ja syvyys ovat
   luonnollisia parametreja, mutta parametri, jota kukaan ei muuta,
   vain monimutkaistaa koodia.

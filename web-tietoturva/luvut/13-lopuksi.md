@@ -28,7 +28,7 @@
 
 | Malli | Ongelma | Luku |
 |-------|---------|------|
-| Parametroitu kysely | injektio | 2 |
+| Parametrisoitu kysely | injektio | 2 |
 | Sallittujen luettelo | tunnisteet, tyypit, uudelleenohjaukset | 2, 11 |
 | Jäsennys reunalla | tyypitön syöte | 2 |
 | Tiukka CSP (nonce + strict-dynamic) | XSS | 3 |

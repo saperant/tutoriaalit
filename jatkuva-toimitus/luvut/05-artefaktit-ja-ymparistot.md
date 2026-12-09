@@ -222,7 +222,7 @@ putken ajo voi saada omansa.
 - Rakenna artefakti kerran ja vie sama tiedosto jokaiseen
   ympäristöön. Tarkista tiivisteestä, että näin tapahtuu.
 - Anna jokaiselle artefaktille yksikäsitteinen versio, josta pääsee
-  commitiin, ja tee ohjelmasta sellainen, että se kertoo versionsa.
+  committiin, ja tee ohjelmasta sellainen, että se kertoo versionsa.
 - Älä käytä liikkuvia tunnisteita käyttöönotossa.
 - Pidä ympäristökohtaiset asetukset artefaktin ulkopuolella ja
   tarkista ne käynnistyksessä.

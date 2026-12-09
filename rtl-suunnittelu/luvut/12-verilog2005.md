@@ -87,7 +87,7 @@ jossa sama oletus on yhä voimassa.
 SystemVerilogin synteesikelpoista osajoukkoa tukevat nykyään kaikki
 kaupalliset synteesityökalut (Vivado, Quartus, Design Compiler) ja
 Yosys. Tuki on silti epätasaista uusimmissa piirteissä, kuten
-rajapinnoissa (`interface`), paketeissa ja parametroiduissa tyypeissä.
+rajapinnoissa (`interface`), paketeissa ja parametrisoiduissa tyypeissä.
 Jos työkaluketjussa on vain Verilog-2005:tä ymmärtävä työkalu, kuten
 vanha simulaattori tai jokin avoin ASIC-vuo, on kaksi vaihtoehtoa:
 

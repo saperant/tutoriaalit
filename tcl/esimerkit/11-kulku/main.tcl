@@ -1,4 +1,4 @@
-# Parametroitu synteesikulku: argumenttien käsittely, vaiheet,
+# Parametrisoitu synteesikulku: argumenttien käsittely, vaiheet,
 # lokitus, raporttien tarkistus ja paluuarvo CI:lle.
 #
 # Käyttö: tclsh main.tcl -top NIMI -clock JAKSO_NS

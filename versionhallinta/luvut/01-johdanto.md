@@ -59,8 +59,8 @@ säilö: historiaan tallennettu salaisuus leviää jokaiseen kopioon
 ## Asennus ja asetukset
 
 Git asennetaan paketinhallinnasta (`apt install git`, `brew install git`,
-Windowsissa Git for Windows). Ennen ensimmäistä commitia asetetaan nimi
-ja sähköposti, jotka tallentuvat jokaiseen commitiin:
+Windowsissa Git for Windows). Ennen ensimmäistä committia asetetaan nimi
+ja sähköposti, jotka tallentuvat jokaiseen committiin:
 
 ```text
 git config --global user.name "Aino Kehittäjä"
@@ -70,7 +70,7 @@ git config --global pull.ff only
 ```
 
 Viimeinen asetus estää `git pull`ia tekemästä yllättäviä
-yhdistämiscommiteja; luku *Etärepositoriot ja yhteistyö* kertoo miksi.
+yhdistämiscommitteja; luku *Etärepositoriot ja yhteistyö* kertoo miksi.
 Asetukset ovat tasoittain: järjestelmä (`--system`), käyttäjä
 (`--global`, tiedosto `~/.gitconfig`) ja repositorio (`.git/config`).
 Tarkempi taso voittaa. `git config --list --show-origin` näyttää, mistä

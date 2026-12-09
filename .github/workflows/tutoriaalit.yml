@@ -200,7 +200,8 @@ jobs:
 
   # Oikoluku on oma nopea työnsä: se tarkistaa aina kaikki Markdown-
   # tiedostot eikä odota testejä. Sana, jota Voikko ei tunne ja joka ei
-  # ole sanalistassa yhteiset/oikoluku-sanat.txt, kaataa ajon.
+  # ole sanalistassa yhteiset/oikoluku-sanat.txt, kaataa ajon ja estää
+  # julkaisun.
   oikoluku:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -218,7 +219,7 @@ jobs:
         run: make oikoluku
 
   julkaise:
-    needs: testaa-ja-rakenna
+    needs: [testaa-ja-rakenna, oikoluku]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 10

@@ -144,7 +144,7 @@ tyhjennettävä välimuistit tai järjestelmän on oltava koherentti
   virhevastaus on parempi kuin hiljainen nolla.
 - **Generoi kytkin.** Kytkimen dekooderi, välittäjät ja
   rekisteriviipaleet generoidaan tavallisesti työkalulla tai
-  parametroidusta IP:stä (esimerkiksi OpenTitanin `tlgen`, PULPin AXI-
+  parametrisoidusta IP:stä (esimerkiksi OpenTitanin `tlgen`, PULPin AXI-
   kirjasto, valmistajien kytkin-IP:t). Käsin kirjoitettu kytkin on
   harvoin oikein ensimmäisellä kerralla.
 

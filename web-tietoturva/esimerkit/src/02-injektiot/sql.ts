@@ -29,7 +29,7 @@ const JARJESTYS = new Map([["summa", "summa DESC"], ["tuote", "tuote"]]);
 export function tilaukset(db: DatabaseSync, asiakas: string,
                           jarjestys = "tuote"): Tilaus[] {
   // Arvot parametreina; tunnisteita (sarakkeet, suunta) ei voi
-  // parametroida, joten ne valitaan sallittujen luettelosta.
+  // parametrisoida, joten ne valitaan sallittujen luettelosta.
   const ehto = JARJESTYS.get(jarjestys);
   if (ehto === undefined) throw new Error("tuntematon järjestys");
   return db.prepare(`SELECT id, tuote, summa FROM tilaus

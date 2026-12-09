@@ -166,7 +166,7 @@ tapauksessa.
 - Lue ulostulot ja aseta syötteet reunojen välissä (laskeva reuna).
   Muuten testi ja VHDL-prosessi kilpailevat samasta deltasyklistä.
 - Pienennä generic-arvoilla jakajia ja laskureita, jotta simulaatio
-  pysyy nopeana. Hyvin parametroitu lohko toimii samoin pienillä
+  pysyy nopeana. Hyvin parametrisoitu lohko toimii samoin pienillä
   ja suurilla arvoilla (luku 7).
 - Anna jokaiselle testille oma satunnaislukugeneraattori kiinteästä
   siemenestä ja kirjaa siemen raporttiin.

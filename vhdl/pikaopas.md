@@ -72,7 +72,7 @@ Ei `std_logic_arith`/`_unsigned`/`_signed`-paketteja.
 - Ei `clk_b <= clk`: deltaviive kelloon rikkoo simuloinnin.
 - Pulssi: oletus `'0'` prosessin alussa, `'1'` tapahtumassa.
 
-# Parametrointi
+# Parametrisointi
 
 | Rakenne | Esimerkki |
 |---------|-----------|

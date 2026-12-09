@@ -1,12 +1,12 @@
 # Generic-parametrit, generate ja muistit
 
-Uudelleenkäytettävä lohko on parametroitu: väylän leveys, puskurin
+Uudelleenkäytettävä lohko on parametrisoitu: väylän leveys, puskurin
 syvyys, kanavien määrä ja ajoitusvakiot annetaan instansioinnissa.
 VHDL:ssä tähän on kolme välinettä: *generic-parametrit*,
 *rajoittamattomat portit*, joiden leveys tulee liitetystä signaalista,
 ja `generate`-lauseet, jotka monistavat tai valitsevat rakenteita
 elaboroinnissa. Luvun lopussa välineet yhdistetään tavallisimpaan
-parametroituun lohkoon, muistiin: RAM, ROM ja FIFO kirjoitetaan niin,
+parametrisoituun lohkoon, muistiin: RAM, ROM ja FIFO kirjoitetaan niin,
 että synteesi tunnistaa ne.
 
 ## Generic-parametrit
@@ -18,7 +18,7 @@ testipenkeissä. Generic-parametrista johdetaan muut koot, kuten
 luvun 8 CRC-laskimessa, jonka pituuslaskurin leveys lasketaan
 funktiolla `bitit(MAKSIMI + 1)`.
 
-Parametroinnin perussääntö on, että käyttäjän antama tieto on yhdessä
+Parametrisoinnin perussääntö on, että käyttäjän antama tieto on yhdessä
 paikassa ja muu lasketaan siitä. Jos sama asia annetaan kahdesti, ne
 voivat olla ristiriidassa. Silloin entiteetin oma `assert` paljastaa
 ristiriidan ennen ensimmäistä kellojaksoa:
@@ -218,7 +218,7 @@ kuviot löytyvät työkalun synteesioppaasta.
 
 ## Itsearviointi
 
-- Osaat parametroida entiteetin generic-parametreilla tai
+- Osaat parametrisoida entiteetin generic-parametreilla tai
   rajoittamattomilla porteilla ja lukea leveydet attribuuteilla.
 - Osaat monistaa logiikkaa `for-generate`-lauseella ja valita
   rakenteen `if-generate`-lauseella.

@@ -7,7 +7,7 @@ kryptografisilla allekirjoituksilla ja buildeilla, jotka kuka tahansa
 voi toistaa. Allekirjoitusten toiminta opetetaan taidossa
 *Kryptografia*; tässä niitä käytetään.
 
-## Commitien allekirjoitus
+## Committien allekirjoitus
 
 Gitin `user.name` ja `user.email` ovat vapaasti kirjoitettavia, joten
 kuka tahansa voi tehdä commitin toisen nimissä. Allekirjoitettu commit
@@ -118,7 +118,7 @@ valmiilla työnkuluilla.
 ## Käytännössä
 
 - **Allekirjoita commitit ja julkaisut.** SSH- tai laiteavaimella
-  commiteihin, Sigstorella tai erillisellä avaimella julkaisuihin.
+  committeihin, Sigstorella tai erillisellä avaimella julkaisuihin.
 - **Tarkista, älä vain allekirjoita.** Haarasuojaus vaatii
   allekirjoitukset; käyttöönotto tarkistaa julkaisun ja kuvan
   allekirjoituksen ennen ajoa.
