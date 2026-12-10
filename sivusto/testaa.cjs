@@ -241,6 +241,26 @@ async function testaaRoolinakyma(selain, osoite, kuvat) {
     }
   }
 
+  // Esimerkkipaketissa on tutoriaalin oma devcontainer-määritys, joka
+  // käyttää tutoriaalin valmista konttikuvaa.
+  const zipit = data.taidot.filter((t) => t.materiaalit &&
+    t.materiaalit.esimerkit).map((t) => path.join(juuri, t.materiaalit.esimerkit));
+  const tarkastus = require("child_process").execFileSync("python3", ["-I", "-c", `
+import json, sys, zipfile
+for polku in sys.argv[1:]:
+    with zipfile.ZipFile(polku) as z:
+        nimi = [n for n in z.namelist() if n.count("/") == 2 and
+                n.endswith("/.devcontainer/devcontainer.json")]
+        asetukset = json.loads(z.read(nimi[0])) if nimi else {}
+        print(asetukset.get("image", "") if nimi else "PUUTTUU")
+`, ...zipit], { encoding: "utf-8" }).trim().split("\n");
+  zipit.forEach((zip, i) => {
+    const tutoriaali = path.basename(zip, "-esimerkit.zip");
+    const kuva = tarkastus[i];
+    tarkista(kuva.endsWith(`/tutoriaalit:${tutoriaali}`),
+      `${path.basename(zip)}: devcontainer.json, kuva ${kuva}`);
+  });
+
   // Puhelin.
   const puhelin = await uusiSivu(selain,
     { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }, virheet);

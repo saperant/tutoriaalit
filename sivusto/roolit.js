@@ -115,9 +115,10 @@
 
   // Sama järjestys ja nimet kuin valmiissa HTML:ssä (sivusto.py).
   const LINKIT = [
-    ["pdf", "PDF", "Koko tutoriaali"],
-    ["pikaopas", "Pikaopas", "Muutaman sivun tiivistelmä kokeneelle"],
-    ["esimerkit", "Esimerkit", "Testatut esimerkit ja kehityskontti (zip)"],
+    ["pdf", "Tutoriaali (PDF)", "Koko tutoriaali"],
+    ["pikaopas", "Pikaopas (PDF)", "Muutaman sivun tiivistelmä kokeneelle"],
+    ["esimerkit", "Esimerkit + kontti (zip)",
+      "Testatut esimerkit ja valmis devcontainer-määritys"],
     ["codespaces", "Codespaces", "Avaa esimerkit selaimessa"],
     ["lahde", "Lähdekoodi", "Tutoriaalin lähteet GitHubissa"],
   ];
