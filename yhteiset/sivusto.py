@@ -186,9 +186,10 @@ def rakenna_data(juuri: Path, kohde: Path) -> dict:
 
 def materiaalilinkit(m: dict) -> str:
     """Tutoriaalin materiaalilinkit; sama järjestys kuin roolit.js:ssä."""
-    linkit = [("pdf", "PDF", "Koko tutoriaali"),
-              ("pikaopas", "Pikaopas", "Muutaman sivun tiivistelmä kokeneelle"),
-              ("esimerkit", "Esimerkit", "Testatut esimerkit ja kehityskontti (zip)"),
+    linkit = [("pdf", "Tutoriaali (PDF)", "Koko tutoriaali"),
+              ("pikaopas", "Pikaopas (PDF)", "Muutaman sivun tiivistelmä kokeneelle"),
+              ("esimerkit", "Esimerkit + kontti (zip)",
+               "Testatut esimerkit ja valmis devcontainer-määritys"),
               ("codespaces", "Codespaces", "Avaa esimerkit selaimessa"),
               ("lahde", "Lähdekoodi", "Tutoriaalin lähteet GitHubissa")]
     osat = []
