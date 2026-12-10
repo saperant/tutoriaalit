@@ -1,12 +1,11 @@
 {
   "name": "Tietorakenteet: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {}
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:tietorakenteet",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/tietorakenteet/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {}
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools"

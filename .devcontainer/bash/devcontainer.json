@@ -1,14 +1,13 @@
 {
   "name": "Bash-skriptaus: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "shellcheck bats"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:bash",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/bash/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "shellcheck bats"
+      }
+    },
     "vscode": {
       "extensions": [
         "timonwong.shellcheck"

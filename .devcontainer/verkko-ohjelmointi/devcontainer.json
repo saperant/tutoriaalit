@@ -1,14 +1,13 @@
 {
   "name": "Verkko-ohjelmointi: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "strace netcat-openbsd tcpdump"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:verkko-ohjelmointi",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/verkko-ohjelmointi/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "strace netcat-openbsd tcpdump"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools"

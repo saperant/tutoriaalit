@@ -1,15 +1,14 @@
 {
   "name": "Korkean tason synteesi: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "yosys verilator shellcheck",
-      "PIP_PAKETIT": "ruff mypy"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:hls",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/hls/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "yosys verilator shellcheck",
+        "PIP_PAKETIT": "ruff mypy"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-python.python",

@@ -1,12 +1,11 @@
 {
   "name": "Rinnakkaisohjelmointi: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {}
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:rinnakkaisohjelmointi",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/rinnakkaisohjelmointi/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {}
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools"

@@ -1,15 +1,14 @@
 {
   "name": "FPGA-toteutus: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "yosys nextpnr-ice40 fpga-icestorm verilator iverilog graphviz fonts-inter fonts-dejavu-core",
-      "PIP_PAKETIT": "ruff mypy matplotlib"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:fpga-toteutus",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/fpga-toteutus/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "yosys nextpnr-ice40 fpga-icestorm verilator iverilog graphviz fonts-inter fonts-dejavu-core",
+        "PIP_PAKETIT": "ruff mypy matplotlib"
+      }
+    },
     "vscode": {
       "extensions": [
         "mshr-h.veriloghdl"

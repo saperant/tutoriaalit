@@ -2,7 +2,12 @@
 #
 # Peruskuva sisältää make-, C- ja C++-työkalut sekä Pythonin. Kunkin
 # tutoriaalin devcontainer.json lisää omat työkalunsa
-# rakennusargumenteilla:
+# rakennusargumenteilla (customizations.tutoriaalit.args). CI rakentaa
+# kuvat ja julkaisee ne GitHubin konttirekisteriin nimellä
+# ghcr.io/saperant/tutoriaalit:<tutoriaali>, johon devcontainer.json-
+# tiedoston image-kenttä viittaa (ks. yhteiset/testaa_kontti.py).
+#
+# Rakennusargumentit:
 #
 #   LISAPAKETIT     apt-paketit, esim. "verilator" tai "shellcheck bats"
 #   PIP_PAKETIT     Python-paketit, esim. "ruff mypy pytest"

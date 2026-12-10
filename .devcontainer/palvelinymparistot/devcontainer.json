@@ -1,15 +1,14 @@
 {
   "name": "Palvelinympäristöt: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "shellcheck rsync restic slapd ldap-utils e2fsprogs systemd",
-      "PIP_PAKETIT": "ansible-core==2.21.6 ruff mypy"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:palvelinymparistot",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/palvelinymparistot/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "shellcheck rsync restic slapd ldap-utils e2fsprogs systemd",
+        "PIP_PAKETIT": "ansible-core==2.21.6 ruff mypy"
+      }
+    },
     "vscode": {
       "extensions": [
         "redhat.ansible",

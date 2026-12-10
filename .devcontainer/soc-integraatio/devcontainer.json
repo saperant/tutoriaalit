@@ -1,15 +1,14 @@
 {
   "name": "SoC-integraatio: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "verilator iverilog gcc-riscv64-unknown-elf",
-      "PIP_PAKETIT": "cocotb==2.1.0 ruff mypy"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:soc-integraatio",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/soc-integraatio/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "verilator iverilog gcc-riscv64-unknown-elf",
+        "PIP_PAKETIT": "cocotb==2.1.0 ruff mypy"
+      }
+    },
     "vscode": {
       "extensions": [
         "mshr-h.veriloghdl",

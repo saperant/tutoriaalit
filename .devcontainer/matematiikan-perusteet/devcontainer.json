@@ -1,18 +1,17 @@
 {
   "name": "Matematiikan perusteet ohjelmallisesti: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "maxima maxima-share",
-      "PIP_PAKETIT": "sympy==1.14.0 numpy matplotlib ruff mypy pytest"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:matematiikan-perusteet",
   "runArgs": [
     "--security-opt=seccomp=unconfined"
   ],
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/matematiikan-perusteet/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "maxima maxima-share",
+        "PIP_PAKETIT": "sympy==1.14.0 numpy matplotlib ruff mypy pytest"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-python.python"

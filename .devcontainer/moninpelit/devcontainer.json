@@ -1,15 +1,14 @@
 {
   "name": "Reaaliaikaiset moninpelit: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "iproute2",
-      "PIP_PAKETIT": "matplotlib"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:moninpelit",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/moninpelit/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "iproute2",
+        "PIP_PAKETIT": "matplotlib"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools"

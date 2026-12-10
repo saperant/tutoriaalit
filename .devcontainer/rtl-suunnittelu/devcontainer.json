@@ -1,15 +1,14 @@
 {
   "name": "RTL-suunnittelu (SystemVerilog): esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "verilator iverilog",
-      "PIP_PAKETIT": "cocotb==2.1.0 ruff mypy"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:rtl-suunnittelu",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/rtl-suunnittelu/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "verilator iverilog",
+        "PIP_PAKETIT": "cocotb==2.1.0 ruff mypy"
+      }
+    },
     "vscode": {
       "extensions": [
         "mshr-h.veriloghdl"

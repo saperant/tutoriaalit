@@ -1,14 +1,13 @@
 {
   "name": "Tietoliikennetekniikka: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "PIP_PAKETIT": "numpy ruff mypy"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:tietoliikennetekniikka",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/tietoliikennetekniikka/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "PIP_PAKETIT": "numpy ruff mypy"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-python.python"

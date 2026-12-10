@@ -1,12 +1,11 @@
 {
   "name": "C-kieli: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {}
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:c-kieli",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/c-kieli/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {}
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools-extension-pack"

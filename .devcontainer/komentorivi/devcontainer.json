@@ -1,14 +1,13 @@
 {
   "name": "Komentorivi ja Linux: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "shellcheck"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:komentorivi",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/komentorivi/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "shellcheck"
+      }
+    },
     "vscode": {
       "extensions": [
         "timonwong.shellcheck"

@@ -1,14 +1,13 @@
 {
   "name": "Pelifysiikka: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "PIP_PAKETIT": "matplotlib numpy"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:pelifysiikka",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/pelifysiikka/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "PIP_PAKETIT": "matplotlib numpy"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools"

@@ -1,14 +1,13 @@
 {
   "name": "Linux-laiteajurit: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "gcc bzip2 linux-source-6.8.0 gcc-aarch64-linux-gnu libc6-dev-arm64-cross qemu-system-arm device-tree-compiler flex bison bc libssl-dev libelf-dev cpio kmod shellcheck"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:linux-ajurit",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/linux-ajurit/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "gcc bzip2 linux-source-6.8.0 gcc-aarch64-linux-gnu libc6-dev-arm64-cross qemu-system-arm device-tree-compiler flex bison bc libssl-dev libelf-dev cpio kmod shellcheck"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools",

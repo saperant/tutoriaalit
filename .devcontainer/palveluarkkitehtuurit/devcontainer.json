@@ -1,14 +1,13 @@
 {
   "name": "Palveluarkkitehtuurit: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "openjdk-21-jdk-headless"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:palveluarkkitehtuurit",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/palveluarkkitehtuurit/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "openjdk-21-jdk-headless"
+      }
+    },
     "vscode": {
       "extensions": [
         "vmware.vscode-boot-dev-pack",
