@@ -4,12 +4,17 @@
 Käyttö:  sivusto.py <repositorion juuri> <lähdehakemisto> <kohdehakemisto>
 
 Lukee taitopuun (opintopolut/taitopuu.toml) ja kirjoittaa
-kohdehakemistoon (kartan asettelu lasketaan selaimessa, asettelu.js):
+kohdehakemistoon:
 
-  index.html          kokonainen sivu (GitHub Pages)
-  artefakti.html      sama sivu ilman HTML-runkoa (esikatselu)
-  taitopuu.json       kartan data: taidot, alueet, roolit, materiaalit
-  kartta.css, kartta.js, asettelu.js
+  index.html          roolinäkymä (GitHub Pages): ensin valitaan rooli,
+                      sitten näytetään sen opintopolku ja materiaalit.
+                      Kaikkien materiaalien luettelo on valmiina HTML:nä,
+                      joten linkit toimivat ilman JavaScriptiä.
+  kartta.html         koko taitopuu kartalla (asettelu lasketaan
+                      selaimessa, asettelu.js)
+  artefakti.html      roolinäkymä ilman HTML-runkoa (esikatselu)
+  taitopuu.json       sivujen data: taidot, alueet, roolit, materiaalit
+  teema.css, roolit.css, roolit.js, kartta.css, kartta.js, asettelu.js
   materiaalit/        tutoriaalien PDF:t ja esimerkkipaketit (zip), joissa
                       on mukana devcontainer-konfiguraatio
 """
@@ -17,7 +22,9 @@ kohdehakemistoon (kartan asettelu lasketaan selaimessa, asettelu.js):
 from __future__ import annotations
 
 import datetime
+import html
 import json
+import re
 import shutil
 import sys
 import tomllib
@@ -40,7 +47,9 @@ def lukujen_otsikot(hakemisto: Path) -> list[str]:
     for md in sorted((hakemisto / "luvut").glob("*.md")):
         for rivi in md.read_text("utf-8").splitlines():
             if rivi.startswith("# "):
-                otsikot.append(rivi[2:].strip())
+                # Pandocin attribuutit, esim. {.runko-johdanto}, pois.
+                otsikot.append(re.sub(r"\s*\{[^}]*\}$", "",
+                                      rivi[2:].strip()))
                 break
     return otsikot
 
@@ -175,6 +184,68 @@ def rakenna_data(juuri: Path, kohde: Path) -> dict:
     }
 
 
+def materiaalilinkit(m: dict) -> str:
+    """Tutoriaalin materiaalilinkit; sama järjestys kuin roolit.js:ssä."""
+    linkit = [("pdf", "PDF", "Koko tutoriaali"),
+              ("pikaopas", "Pikaopas", "Muutaman sivun tiivistelmä kokeneelle"),
+              ("esimerkit", "Esimerkit", "Testatut esimerkit ja kehityskontti (zip)"),
+              ("codespaces", "Codespaces", "Avaa esimerkit selaimessa"),
+              ("lahde", "Lähdekoodi", "Tutoriaalin lähteet GitHubissa")]
+    osat = []
+    for avain, nimi, selite in linkit:
+        if m.get(avain):
+            ulkoinen = m[avain].startswith("http")
+            osat.append(
+                f'<a class="mlinkki mlinkki-{avain}" '
+                f'href="{html.escape(m[avain])}" title="{selite}"'
+                + (' target="_blank" rel="noopener"' if ulkoinen else "")
+                + f">{nimi}</a>")
+    return "".join(osat)
+
+
+def materiaaliluettelo(data: dict) -> str:
+    """Kaikki tutoriaalit alueittain valmiina HTML:nä (index.html)."""
+    e = html.escape
+    osat = ['<div class="luettelo" id="luettelo">']
+    for alue in data["alueet"]:
+        taidot = sorted((t for t in data["taidot"] if t["alue"] == alue["id"]),
+                        key=lambda t: (t["taso"], t["nimi"]))
+        osat.append(
+            f'<section class="alueryhma" data-alue="{e(alue["id"])}" '
+            f'style="--vari:var(--alue-{alue["indeksi"]})">'
+            f'<h2><span class="piste"></span>{e(alue["nimi"])}'
+            f' <span class="maara">{len(taidot)}</span></h2>'
+            f'<p class="alue-kuvaus">{e(alue["kuvaus"])}</p>'
+            '<ul class="aineistot">')
+        for t in taidot:
+            haku = " ".join([t["nimi"], t["kuvaus"], t["testaus"],
+                             *t["aiheet"]]).lower()
+            m = t["materiaalit"]
+            osat.append(
+                f'<li class="aineisto" id="taito-{e(t["id"])}" '
+                f'data-id="{e(t["id"])}" data-haku="{e(haku)}">'
+                '<div class="aineisto-paa">'
+                f'<h3><a href="#taito-{e(t["id"])}" class="tiedot-linkki">'
+                f'{e(t["nimi"])}</a></h3>'
+                f'<span class="data">{t["laajuus"]} op</span></div>'
+                f'<p>{e(t["kuvaus"])}</p>'
+                '<div class="linkkirivi">'
+                + (materiaalilinkit(m) if m else
+                   '<span class="merkki">Suunnitteilla</span>')
+                + "</div></li>")
+        osat.append("</ul></section>")
+    osat.append("</div>")
+    return "\n".join(osat)
+
+
+def kokonainen_sivu(sivu: str) -> str:
+    paa, merkki, runko = sivu.partition("<!-- runko -->")
+    if not merkki:
+        sys.exit("sivusta puuttuu merkintä <!-- runko -->")
+    return (RUNKO_ALKU + paa.strip() + "\n</head>\n<body>\n" + runko.strip()
+            + "\n</body>\n</html>\n")
+
+
 def main() -> int:
     if len(sys.argv) != 4:
         print(__doc__)
@@ -187,17 +258,18 @@ def main() -> int:
     data = rakenna_data(juuri, kohde)
     (kohde / "taitopuu.json").write_text(
         json.dumps(data, ensure_ascii=False, separators=(",", ":")), "utf-8")
-    for nimi in ("kartta.css", "kartta.js", "asettelu.js"):
+    for nimi in ("teema.css", "roolit.css", "roolit.js",
+                 "kartta.css", "kartta.js", "asettelu.js"):
         shutil.copy(lahde / nimi, kohde / nimi)
 
-    sivu = (lahde / "kartta.html").read_text("utf-8")
-    paa, merkki, runko = sivu.partition("<!-- runko -->")
-    if not merkki:
-        sys.exit("kartta.html: merkintä <!-- runko --> puuttuu")
-    (kohde / "artefakti.html").write_text(sivu, "utf-8")
-    (kohde / "index.html").write_text(
-        RUNKO_ALKU + paa.strip() + "\n</head>\n<body>\n" + runko.strip()
-        + "\n</body>\n</html>\n", "utf-8")
+    roolit = (lahde / "roolit.html").read_text("utf-8")
+    if "<!-- materiaalit -->" not in roolit:
+        sys.exit("roolit.html: merkintä <!-- materiaalit --> puuttuu")
+    roolit = roolit.replace("<!-- materiaalit -->", materiaaliluettelo(data))
+    (kohde / "artefakti.html").write_text(roolit, "utf-8")
+    (kohde / "index.html").write_text(kokonainen_sivu(roolit), "utf-8")
+    (kohde / "kartta.html").write_text(
+        kokonainen_sivu((lahde / "kartta.html").read_text("utf-8")), "utf-8")
 
     valmiit = sum(1 for t in data["taidot"] if t["materiaalit"])
     print(f"Sivusto: {kohde} ({len(data['taidot'])} taitoa, "

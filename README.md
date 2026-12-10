@@ -19,12 +19,21 @@ Taitopuu, roolipolut ja tutoriaalien tuotantojärjestys ovat hakemistossa
 [`opintopolut/`](opintopolut/)
 ([opintopolut.pdf](https://saperant.github.io/tutoriaalit/materiaalit/opintopolut.pdf)).
 
-**Taitopuukartta** ([`sivusto/`](sivusto/)) on interaktiivinen
-verkkosivu, jolla taitopuuta voi tutkia: roolipolun voi valita
-yläpalkista, taidon voi lisätä polulle kaikkine esitietoineen, ja
-valmiiden taitojen kohdalta avautuvat tutoriaalin PDF, esimerkit
-kehityskontteineen ja Codespaces. Polun voi jakaa linkkinä. Sivusto
-julkaistaan GitHub Pagesiin `main`-haarasta.
+**Taitopuusivusto** ([`sivusto/`](sivusto/),
+[saperant.github.io/tutoriaalit](https://saperant.github.io/tutoriaalit/))
+lähtee roolista: ensin valitaan rooli, ja sen jälkeen näytetään vain
+roolin opintopolku. Polun tutoriaalit ovat vaiheittain
+opiskelujärjestyksessä, ja jokaisesta on suora linkki PDF:ään,
+pikaoppaaseen, esimerkkeihin kehityskontteineen ja Codespacesiin.
+Suoritetut tutoriaalit voi merkitä, jolloin seuraavaksi avautuvat
+korostuvat. Sivulla on myös kaikkien materiaalien luettelo hakuineen;
+se on valmiina HTML:nä, joten linkit toimivat ilman JavaScriptiäkin.
+Roolin tai yksittäisen tutoriaalin voi jakaa linkkinä (`#rooli-<id>`,
+`#taito-<id>`). Sivusto julkaistaan GitHub Pagesiin `main`-haarasta.
+
+Koko taitopuuta voi tutkia **taitopuukartalla** (`kartta.html`): taidon
+voi lisätä omalle polulle kaikkine esitietoineen, ja polun voi jakaa
+linkkinä.
 
 Kartalla kunkin alueen taidot muodostavat *nipun*: ne ovat kiertoradalla
 nipun keskipisteen ympärillä, ja toisiaan edellyttävät taidot ovat

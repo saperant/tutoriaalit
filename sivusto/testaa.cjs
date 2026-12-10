@@ -1,12 +1,15 @@
-// Taitopuukartan selaintesti.
+// Taitopuusivuston selaintesti.
 //
 // Käyttö: node testaa.cjs <rakennushakemisto> [kuvakansio]
 //
-// Testi käynnistää paikallisen palvelimen, avaa sivun Chromiumissa ja
-// tarkistaa, että kartta piirtyy, roolin valinta ja taitojen lisäys
-// laskevat polun oikein, osoite säilyttää valinnan ja materiaalilinkit
-// osoittavat olemassa oleviin tiedostoihin. Odotetut arvot lasketaan
-// samasta taitopuu.json-tiedostosta, jota sivu käyttää.
+// Testi käynnistää paikallisen palvelimen ja avaa sivut Chromiumissa.
+// Roolinäkymästä (index.html) se tarkistaa, että jokaisen roolin polku
+// näytetään vaiheittain oikein, suoritetut tallentuvat, materiaaliluettelo
+// ja haku toimivat ja materiaalilinkit osoittavat olemassa oleviin
+// tiedostoihin. Kartalta (kartta.html) se tarkistaa, että kartta piirtyy,
+// roolin valinta ja taitojen lisäys laskevat polun oikein ja osoite
+// säilyttää valinnan. Odotetut arvot lasketaan samasta
+// taitopuu.json-tiedostosta, jota sivut käyttävät.
 
 const http = require("http");
 const fs = require("fs");
@@ -106,6 +109,157 @@ function tarkistaAsettelu(as, otsikko) {
     `(${lapikulkuja})`);
 }
 
+const tyhjaFontti = (r) => r.fulfill({ status: 200, body: "" });
+
+async function uusiSivu(selain, asetukset, virheet) {
+  const sivu = await selain.newPage(asetukset);
+  sivu.on("console", (v) => {
+    if (v.type() === "error") virheet.push(v.text());
+  });
+  sivu.on("pageerror", (v) => virheet.push(String(v)));
+  await sivu.route(/fonts\.(googleapis|gstatic)\.com/, tyhjaFontti);
+  return sivu;
+}
+
+async function testaaRoolinakyma(selain, osoite, kuvat) {
+  console.log("Roolinäkymä:");
+  const virheet = [];
+  const sivu = await uusiSivu(selain, { viewport: { width: 1400, height: 900 } },
+    virheet);
+  await sivu.goto(osoite);
+  await sivu.waitForSelector("html[data-valmis='true']");
+
+  // Ensimmäisellä käynnillä näytetään roolin valinta.
+  tarkista(await sivu.isVisible("#nakyma-roolit") &&
+    !(await sivu.isVisible("#nakyma-materiaalit")),
+  "etusivulla näkyy roolin valinta");
+  const kortteja = await sivu.locator(".roolikortti").count();
+  tarkista(kortteja === data.roolit.length,
+    `roolikortteja ${kortteja} (odotettu ${data.roolit.length})`);
+  if (kuvat) await sivu.screenshot({ path: path.join(kuvat, "roolit.png") });
+
+  // Roolikortti avaa roolin polun.
+  await sivu.click(`.roolikortti[data-id='${data.roolit[0].id}']`);
+  await sivu.waitForSelector("#nakyma-rooli:not([hidden]) .vaiheet");
+  tarkista(await sivu.evaluate(() => location.hash) ===
+    `#rooli-${data.roolit[0].id}`, "roolikortti avaa roolin");
+
+  // Jokainen rooli: polun tutoriaalit vaiheittain ja valinnaiset.
+  for (const rooli of data.roolit) {
+    await sivu.goto(`${osoite}#rooli-${rooli.id}`);
+    await sivu.waitForSelector("#nakyma-rooli:not([hidden]) .vaiheet");
+    const polku = roolinPolku(rooli);
+    const naytetyt = await sivu.$$eval(".vaiheet .kortti",
+      (ks) => ks.map((k) => k.dataset.id));
+    const tasot = new Set([...polku].map((id) => taidot.get(id).taso));
+    const vaiheita = await sivu.locator(".vaihe").count();
+    const vaiheissa = await sivu.$$eval(".vaihe", (vs) =>
+      vs.map((v) => [Number(v.querySelector(".vaihe-nro").textContent),
+        [...v.querySelectorAll(".kortti")].map((k) => k.dataset.id)]));
+    const jarjestyksessa = vaiheissa.every(([taso, ids]) =>
+      ids.every((id) => taidot.get(id).taso === taso));
+    const valinnaiset = await sivu.$$eval(".valinnaiset .kortti",
+      (ks) => ks.map((k) => k.dataset.id));
+    const pdfLinkit = await sivu.locator(".vaiheet .mlinkki-pdf").count();
+    const valmiita = [...polku].filter((id) =>
+      taidot.get(id).materiaalit && taidot.get(id).materiaalit.pdf).length;
+    tarkista(naytetyt.length === polku.size &&
+      naytetyt.every((id) => polku.has(id)) && vaiheita === tasot.size &&
+      jarjestyksessa &&
+      valinnaiset.length === rooli.valinnaiset.length &&
+      valinnaiset.every((id) => rooli.valinnaiset.includes(id)) &&
+      pdfLinkit === valmiita,
+    `rooli ${rooli.nimi}: ${naytetyt.length} tutoriaalia ${vaiheita} ` +
+      `vaiheessa, ${valinnaiset.length} valinnaista, ${pdfLinkit} PDF-linkkiä`);
+  }
+
+  // Suoritetuksi merkitseminen avaa seuraavat ja säilyy latauksen yli.
+  const rooli = data.roolit[0];
+  await sivu.goto(`${osoite}#rooli-${rooli.id}`);
+  await sivu.waitForSelector("#nakyma-rooli:not([hidden]) .vaiheet");
+  if (kuvat) {
+    await sivu.screenshot({ path: path.join(kuvat, "rooli.png"), fullPage: true });
+  }
+  const polku = roolinPolku(rooli);
+  const ekat = [...polku].filter((id) => taidot.get(id).taso === 1);
+  for (const id of ekat) await sivu.check(`#suoritettu-${id}`);
+  const avautuvat = [...polku].filter((id) => !ekat.includes(id) &&
+    taidot.get(id).edellyttaa.every((e) => ekat.includes(e)));
+  const merkityt = await sivu.$$eval(".vaiheet .avoin-merkki",
+    (ms) => ms.map((m) => m.closest(".kortti").dataset.id));
+  tarkista(merkityt.length === avautuvat.length &&
+    merkityt.every((id) => avautuvat.includes(id)),
+  `vaiheen 1 suorittaminen avaa ${merkityt.length} tutoriaalia ` +
+    `(odotettu ${avautuvat.length})`);
+  await sivu.reload();
+  await sivu.waitForSelector("#nakyma-rooli:not([hidden]) .vaiheet");
+  const teksti = await sivu.textContent(".rooli-toiminnot .edistyminen-teksti");
+  tarkista(teksti === `${ekat.length}/${polku.size} suoritettu`,
+    `suoritetut säilyvät (${teksti})`);
+  await sivu.goto(osoite);
+  await sivu.waitForSelector(".roolikortti");
+  tarkista(await sivu.locator(
+    `.roolikortti[data-id='${rooli.id}'] .edistyminen`).count() === 1,
+  "roolikortti näyttää edistymisen");
+
+  // Kaikki materiaalit ja haku.
+  await sivu.goto(`${osoite}#materiaalit`);
+  const rivit = await sivu.locator(".aineisto").count();
+  tarkista(rivit === data.taidot.length,
+    `luettelossa ${rivit} tutoriaalia (odotettu ${data.taidot.length})`);
+  await sivu.fill("#haku", "verilator");
+  const odotetut = data.taidot.filter((t) =>
+    [t.nimi, t.kuvaus, t.testaus, ...t.aiheet]
+      .join(" ").toLowerCase().includes("verilator")).length;
+  const osumat = await sivu.locator(".aineisto:visible").count();
+  tarkista(osumat === odotetut && osumat > 0, `haku "verilator": ${osumat} osumaa`);
+  await sivu.fill("#haku", "");
+
+  // Yksittäisen tutoriaalin osoite avaa sen tiedot.
+  const valmis = data.taidot.find((t) => t.materiaalit && t.edellyttaa.length);
+  await sivu.goto(`${osoite}#taito-${valmis.id}`);
+  await sivu.waitForSelector("#tietoikkuna[open]");
+  tarkista(await sivu.textContent("#tieto-otsikko") === valmis.nimi,
+    `#taito-${valmis.id} avaa tutoriaalin tiedot`);
+  if (kuvat) await sivu.screenshot({ path: path.join(kuvat, "tiedot.png") });
+  await sivu.keyboard.press("Escape");
+
+  // Vanhat karttapolkujen linkit ohjataan kartalle.
+  await sivu.goto(`${osoite}#polku-1`);
+  await sivu.waitForURL(/kartta\.html#polku-1$/);
+  tarkista(true, "vanha #polku-linkki ohjautuu kartalle");
+
+  // Materiaalilinkit ovat sivulla valmiina (toimivat ilman JavaScriptiä)
+  // ja osoittavat olemassa oleviin tiedostoihin.
+  const html = fs.readFileSync(path.join(juuri, "index.html"), "utf-8");
+  for (const t of data.taidot.filter((x) => x.materiaalit)) {
+    for (const avain of ["pdf", "esimerkit", "pikaopas"]) {
+      const polku = t.materiaalit[avain];
+      tarkista(polku && fs.existsSync(path.join(juuri, polku)) &&
+        html.includes(`href="${polku}"`),
+      `${t.nimi}: ${avain} ${polku}`);
+    }
+  }
+
+  // Puhelin.
+  const puhelin = await uusiSivu(selain,
+    { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }, virheet);
+  for (const hash of ["", `#rooli-${data.roolit[0].id}`, "#materiaalit"]) {
+    await puhelin.goto(osoite + hash);
+    await puhelin.waitForSelector("html[data-valmis='true']");
+    const leveys = await puhelin.evaluate(
+      () => document.documentElement.scrollWidth);
+    tarkista(leveys <= 390,
+      `puhelin ${hash || "#"}: ei vieritä sivusuunnassa (${leveys}px)`);
+  }
+  if (kuvat) await puhelin.screenshot({ path: path.join(kuvat, "puhelin.png") });
+
+  tarkista(virheet.length === 0,
+    `roolinäkymässä ei konsolivirheitä${virheet.length ? ": " + virheet.join("; ") : ""}`);
+  await sivu.close();
+  await puhelin.close();
+}
+
 async function main() {
   console.log("Asettelu:");
   const as1 = TaitopuuAsettelu.laske(data);
@@ -158,11 +312,12 @@ async function main() {
   });
   sivu.on("pageerror", (v) => konsolivirheet.push(String(v)));
   // Testi ei riipu ulkoisista fonteista.
-  const tyhjaFontti = (r) => r.fulfill({ status: 200, body: "" });
   await sivu.route(/fonts\.(googleapis|gstatic)\.com/, tyhjaFontti);
 
+  await testaaRoolinakyma(selain, osoite, kuvat);
+
   console.log("Taitopuukartta:");
-  await sivu.goto(osoite);
+  await sivu.goto(osoite + "kartta.html");
   await sivu.waitForSelector("html[data-valmis='true']");
 
   const solmuja = await sivu.locator(".solmu").count();
@@ -181,10 +336,10 @@ async function main() {
     `oletusrooli ${eka.nimi}: ${l && l.taitoja} taitoa, ${l && l.op} op`);
   if (kuvat) {
     await sivu.emulateMedia({ colorScheme: "dark" });
-    await sivu.screenshot({ path: path.join(kuvat, "tumma.png") });
+    await sivu.screenshot({ path: path.join(kuvat, "kartta-tumma.png") });
     await sivu.click("#lahenna");
     await sivu.click("#lahenna");
-    await sivu.screenshot({ path: path.join(kuvat, "tumma-lahi.png") });
+    await sivu.screenshot({ path: path.join(kuvat, "kartta-tumma-lahi.png") });
     await sivu.click("#sovita");
     await sivu.emulateMedia({ colorScheme: "light" });
   }
@@ -204,6 +359,9 @@ async function main() {
     const hash = await sivu.evaluate(() => location.hash);
     tarkista(hash === `#rooli-${rooli.id}`, `osoite ${hash}`);
   }
+  const paluu = await sivu.getAttribute("#roolinakyma", "href");
+  tarkista(paluu === `./#rooli-${data.roolit[data.roolit.length - 1].id}`,
+    `paluulinkki roolinäkymään avaa saman roolin (${paluu})`);
 
   // Tyhjennys ja yksittäisen taidon lisääminen paneelin napilla.
   await sivu.click("#tyhjenna");
@@ -295,29 +453,20 @@ async function main() {
     `haku "verilator": ${osumat} osumaa`);
   await sivu.fill("#haku", "");
 
-  // Valmiin taidon materiaalilinkit osoittavat olemassa oleviin tiedostoihin.
-  for (const t of data.taidot.filter((x) => x.materiaalit)) {
-    for (const avain of ["pdf", "esimerkit", "pikaopas"]) {
-      const polku = t.materiaalit[avain];
-      tarkista(polku && fs.existsSync(path.join(juuri, polku)),
-        `${t.nimi}: ${avain} ${polku}`);
-    }
-  }
-
   if (kuvat) {
-    await sivu.goto(osoite + "#rooli-" + data.roolit[1].id);
+    await sivu.goto(osoite + "kartta.html#rooli-" + data.roolit[1].id);
     await sivu.waitForSelector("html[data-valmis='true']");
     const valmis = data.taidot.find((x) => x.materiaalit);
     await sivu.locator(`.solmu[data-id='${valmis.id}']`).dispatchEvent("click");
     await sivu.emulateMedia({ colorScheme: "light" });
-    await sivu.screenshot({ path: path.join(kuvat, "vaalea.png") });
+    await sivu.screenshot({ path: path.join(kuvat, "kartta-vaalea.png") });
     const puhelin = await selain.newPage({
       viewport: { width: 390, height: 844 }, deviceScaleFactor: 1,
     });
     await puhelin.route(/fonts\.(googleapis|gstatic)\.com/, tyhjaFontti);
-    await puhelin.goto(osoite + "#rooli-" + data.roolit[0].id);
+    await puhelin.goto(osoite + "kartta.html#rooli-" + data.roolit[0].id);
     await puhelin.waitForSelector("html[data-valmis='true']");
-    await puhelin.screenshot({ path: path.join(kuvat, "puhelin.png") });
+    await puhelin.screenshot({ path: path.join(kuvat, "kartta-puhelin.png") });
     const leveys = await puhelin.evaluate(
       () => document.documentElement.scrollWidth);
     tarkista(leveys <= 390, `puhelinnäkymä ei vieritä sivusuunnassa (${leveys}px)`);
@@ -332,7 +481,7 @@ async function main() {
     console.log(`VIRHEITÄ: ${virheita}`);
     process.exit(1);
   }
-  console.log("OK: taitopuukartta toimii.");
+  console.log("OK: roolinäkymä ja taitopuukartta toimivat.");
 }
 
 main().catch((e) => {

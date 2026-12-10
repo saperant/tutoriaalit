@@ -1,4 +1,4 @@
-# Taitopuukartta (verkkosivu).
+# Taitopuusivusto: roolinäkymä (index.html) ja taitopuukartta (kartta.html).
 #
 #   make            rakentaa sivuston hakemistoon rakennus/
 #   make testaa     rakentaa ja testaa sivun selaimessa (Playwright)
@@ -19,7 +19,8 @@ RAKENNUS := rakennus
 
 kaikki: $(RAKENNUS)/index.html
 
-$(RAKENNUS)/index.html: kartta.html kartta.css kartta.js asettelu.js \
+$(RAKENNUS)/index.html: roolit.html roolit.css roolit.js teema.css \
+                        kartta.html kartta.css kartta.js asettelu.js \
                         $(wildcard $(YHTEISET)/*.py) \
                         ../opintopolut/taitopuu.toml \
                         $(wildcard ../*/*.pdf) \
