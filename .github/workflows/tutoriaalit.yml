@@ -276,6 +276,12 @@ jobs:
 
       # Tunniste <tutoriaali> on se, jota kehityskontit käyttävät;
       # <tutoriaali>-<commit> säilyttää aiemmat versiot.
+      #
+      # Kaikki kuvat ovat samassa paketissa ja jakavat yhteisen pohjan
+      # kerrokset, joten rinnakkaiset työt lähettävät samoja kerroksia
+      # yhtä aikaa. Rekisteri voi silloin hylätä manifestin virheellä
+      # "unknown blob", kun toisen työn kerros ei ole vielä valmis.
+      # Lähetys on toistettavissa, joten se yritetään uudelleen.
       - name: Julkaise kehityskontin kuva
         if: env.JULKAISE == 'true'
         env:
@@ -284,5 +290,10 @@ jobs:
           kuva="ghcr.io/${GITHUB_REPOSITORY,,}"
           for tunniste in "$TUTORIAALI" "$TUTORIAALI-${GITHUB_SHA::12}"; do
             docker tag "tutoriaalit-$TUTORIAALI" "$kuva:$tunniste"
-            docker push --quiet "$kuva:$tunniste"
+            for yritys in 1 2 3 4 5; do
+              docker push --quiet "$kuva:$tunniste" && break
+              if [ "$yritys" = 5 ]; then exit 1; fi
+              echo "Lähetys epäonnistui, uusi yritys ($yritys/4)"
+              sleep $((yritys * 15))
+            done
           done
