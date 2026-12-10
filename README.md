@@ -209,7 +209,12 @@ yhden ja `make virhe-03-etumerkki` näyttää tarkoituksella virheellisen
 esimerkin käännösvirheen.
 
 Konfiguraatiot ovat hakemistossa `.devcontainer/`: yhteinen `Dockerfile`
-sekä tutoriaalikohtaiset `devcontainer.json`-tiedostot. Konfiguraatio
+sekä tutoriaalikohtaiset `devcontainer.json`-tiedostot. Kontit käyttävät
+valmiita kuvia GitHubin konttirekisteristä
+(`ghcr.io/saperant/tutoriaalit:<tutoriaali>`), joten omalla koneella ei
+tarvitse rakentaa mitään. CI rakentaa kuvat yhteisestä Dockerfilesta
+tutoriaalin rakennusargumenteilla (`customizations.tutoriaalit.args`),
+testaa ne ja julkaisee main-haarasta. Konfiguraatio
 *Tutoriaalien kirjoittaminen* sisältää lisäksi pandocin, XeLaTeXin ja
 Graphvizin PDF:ien rakentamiseen sekä Voikon oikolukuun.
 

@@ -1,15 +1,14 @@
 {
   "name": "VHDL: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "ghdl",
-      "PIP_PAKETIT": "cocotb==2.1.0 ruff mypy"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:vhdl",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/vhdl/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "ghdl",
+        "PIP_PAKETIT": "cocotb==2.1.0 ruff mypy"
+      }
+    },
     "vscode": {
       "extensions": [
         "hbohlin.vhdl-ls"

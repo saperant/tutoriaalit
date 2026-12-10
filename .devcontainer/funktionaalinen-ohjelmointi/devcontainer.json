@@ -1,14 +1,13 @@
 {
   "name": "Funktionaalinen ohjelmointi: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "racket"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:funktionaalinen-ohjelmointi",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/funktionaalinen-ohjelmointi/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "racket"
+      }
+    },
     "vscode": {
       "extensions": [
         "evzen-wybitul.magic-racket"

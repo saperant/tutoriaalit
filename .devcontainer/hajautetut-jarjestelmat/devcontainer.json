@@ -1,14 +1,11 @@
 {
   "name": "Hajautetut järjestelmät: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:hajautetut-jarjestelmat",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/hajautetut-jarjestelmat/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {}
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools"

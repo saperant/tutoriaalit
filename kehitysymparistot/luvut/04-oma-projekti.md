@@ -112,6 +112,14 @@ rakennettaessa pysähdy tuntemattomaan rakennusargumenttiin, joten
 kirjoitusvirhe argumentin nimessä jättäisi työkalut asentamatta, ja
 virhe näkyisi vasta puuttuvana ohjelmana.
 
+Kuvaa ei myöskään rakenneta kehittäjän koneella. CI rakentaa sen
+Dockerfilesta, ajaa testit ja julkaisee testin läpäisseen kuvan
+konttirekisteriin, ja konfiguraation `image` viittaa siihen. Kehittäjä
+saa siis täsmälleen saman kuvan, jossa testit ajettiin, eikä odota
+rakennusta. Tunniste `<paketti>` seuraa uusinta kuvaa; jos ympäristön
+pitää pysyä paikallaan, kuvan voi lukita tunnisteeseen
+`<paketti>-<commit>` tai tiivisteeseen.
+
 ## Käytännössä
 
 - **Yhdet komennot kaikkialle.** `make testaa` (tai `just`, `npm test`,

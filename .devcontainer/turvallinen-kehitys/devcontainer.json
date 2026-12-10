@@ -1,15 +1,14 @@
 {
   "name": "Tietoturva kehitystyössä: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "shellcheck git",
-      "PIP_PAKETIT": "ruff mypy"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:turvallinen-kehitys",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/turvallinen-kehitys/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "shellcheck git",
+        "PIP_PAKETIT": "ruff mypy"
+      }
+    },
     "vscode": {
       "extensions": [
         "timonwong.shellcheck",

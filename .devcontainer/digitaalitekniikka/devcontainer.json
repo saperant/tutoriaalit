@@ -1,15 +1,14 @@
 {
   "name": "Digitaalitekniikka: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "verilator",
-      "PIP_PAKETIT": "ruff mypy"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:digitaalitekniikka",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/digitaalitekniikka/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "verilator",
+        "PIP_PAKETIT": "ruff mypy"
+      }
+    },
     "vscode": {
       "extensions": [
         "mshr-h.veriloghdl",

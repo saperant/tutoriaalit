@@ -1,14 +1,13 @@
 {
   "name": "Reaaliaikakäyttöjärjestelmät: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm gdb-multiarch"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:rtos",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/rtos/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm gdb-multiarch"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools",

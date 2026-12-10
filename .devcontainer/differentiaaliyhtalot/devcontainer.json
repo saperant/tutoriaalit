@@ -1,16 +1,15 @@
 {
   "name": "Differentiaaliyhtälöt ja Laplace-muunnos: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "maxima maxima-share octave",
-      "PIP_PAKETIT": "sympy==1.14.0 numpy scipy==1.18.1 scipy-stubs==1.18.1.1 matplotlib ruff mypy pytest"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:differentiaaliyhtalot",
   "runArgs": ["--security-opt=seccomp=unconfined"],
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/differentiaaliyhtalot/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "maxima maxima-share octave",
+        "PIP_PAKETIT": "sympy==1.14.0 numpy scipy==1.18.1 scipy-stubs==1.18.1.1 matplotlib ruff mypy pytest"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-python.python"

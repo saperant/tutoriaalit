@@ -1,12 +1,11 @@
 {
   "name": "Tietokonearkkitehtuuri: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {}
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:tietokonearkkitehtuuri",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/tietokonearkkitehtuuri/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {}
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools"

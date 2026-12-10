@@ -1,14 +1,13 @@
 {
   "name": "Säätötekniikka: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "PIP_PAKETIT": "numpy scipy==1.18.1 scipy-stubs==1.18.1.1 control==0.10.2 matplotlib ruff mypy pytest"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:saatotekniikka",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/saatotekniikka/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "PIP_PAKETIT": "numpy scipy==1.18.1 scipy-stubs==1.18.1.1 control==0.10.2 matplotlib ruff mypy pytest"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-python.python"

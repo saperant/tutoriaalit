@@ -1,12 +1,6 @@
 {
   "name": "Integraatiotestaus ja Testcontainers: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "PIP_PAKETIT": "testcontainers==4.15.0 psycopg==3.3.9 psycopg-binary==3.3.9 sqlalchemy==2.1.9 redis==8.2.0 jsonschema==4.26.0 check-jsonschema==0.39.0 yamllint==1.38.0 ruff mypy pytest"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:integraatiotestaus",
   "runArgs": [
     "-v=/var/run/docker.sock:/var/run/docker.sock",
     "--add-host=host.docker.internal:host-gateway",
@@ -16,6 +10,11 @@
   ],
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/integraatiotestaus/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "PIP_PAKETIT": "testcontainers==4.15.0 psycopg==3.3.9 psycopg-binary==3.3.9 sqlalchemy==2.1.9 redis==8.2.0 jsonschema==4.26.0 check-jsonschema==0.39.0 yamllint==1.38.0 ruff mypy pytest"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-python.python"

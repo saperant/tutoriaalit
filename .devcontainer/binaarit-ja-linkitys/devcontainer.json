@@ -1,14 +1,13 @@
 {
   "name": "Binaarit ja linkitys: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "binutils shellcheck"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:binaarit-ja-linkitys",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/binaarit-ja-linkitys/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "binutils shellcheck"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools"

@@ -1,14 +1,13 @@
 {
   "name": "GPU-ohjelmointi: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "libegl-dev libopengl-dev libgl1-mesa-dri libegl-mesa0 mesa-vulkan-drivers libvulkan-dev vulkan-validationlayers vulkan-tools glslc glslang-tools spirv-tools"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:gpu-ohjelmointi",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/gpu-ohjelmointi/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "libegl-dev libopengl-dev libgl1-mesa-dri libegl-mesa0 mesa-vulkan-drivers libvulkan-dev vulkan-validationlayers vulkan-tools glslc glslang-tools spirv-tools"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools"

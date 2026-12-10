@@ -1,14 +1,13 @@
 {
   "name": "Miten tietokone laskee: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "PIP_PAKETIT": "numpy matplotlib ruff mypy"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:tietokonearitmetiikka",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/tietokonearitmetiikka/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "PIP_PAKETIT": "numpy matplotlib ruff mypy"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools",

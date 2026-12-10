@@ -1,14 +1,13 @@
 {
   "name": "Fysikaalinen mallinnus ja simulointi: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "PIP_PAKETIT": "sympy==1.14.0 numpy scipy==1.18.1 scipy-stubs==1.18.1.1 scikit-fem==12.0.2 matplotlib ruff mypy pytest"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:fysikaalinen-mallinnus",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/fysikaalinen-mallinnus/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "PIP_PAKETIT": "sympy==1.14.0 numpy scipy==1.18.1 scipy-stubs==1.18.1.1 scikit-fem==12.0.2 matplotlib ruff mypy pytest"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-python.python"

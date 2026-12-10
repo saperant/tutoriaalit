@@ -1,14 +1,13 @@
 {
   "name": "Tutoriaalien kirjoittaminen",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "KIRJOITTAMINEN": "true"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:kirjoittaminen",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "KIRJOITTAMINEN": "true"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools-extension-pack",

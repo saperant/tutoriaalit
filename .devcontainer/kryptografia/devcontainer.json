@@ -1,15 +1,14 @@
 {
   "name": "Kryptografia: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "openssl shellcheck",
-      "PIP_PAKETIT": "cryptography==50.0.1 ruff mypy"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:kryptografia",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/kryptografia/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "openssl shellcheck",
+        "PIP_PAKETIT": "cryptography==50.0.1 ruff mypy"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-python.python"

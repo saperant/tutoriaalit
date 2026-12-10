@@ -48,25 +48,30 @@ laajennuksen *Dev Containers* (`ms-vscode-remote.remote-containers`).
    Containers: Reopen in Container*.
 3. Valitse luettelosta tutoriaalin konfiguraatio.
 
-VS Code rakentaa kuvan, käynnistää kontin, liittää repositorion sen
+VS Code lataa kuvan, käynnistää kontin, liittää repositorion sen
 sisään ja avaa suoraan tutoriaalin esimerkkihakemiston. Pääte, kääntäjä,
 debuggeri ja kielituki toimivat kontin sisällä; omalle koneelle ei
 asennu mitään. Toiseen tutoriaaliin vaihdetaan komennolla *Dev
 Containers: Switch Container*, ja komento *Reopen Folder Locally* palaa
 takaisin omalle koneelle.
 
-Kaikki konfiguraatiot rakennetaan samasta Dockerfilesta
+Konfiguraatioiden kuvat ovat valmiina GitHubin konttirekisterissä
+(`ghcr.io/saperant/tutoriaalit:<paketti>`), joten omalla koneella ei
+rakenneta mitään. Kuvat on rakennettu samasta Dockerfilesta
 (`.devcontainer/Dockerfile`), jolle tutoriaali antaa omat työkalunsa
-rakennusargumentteina. Yhteinen pohja ladataan ja rakennetaan vain
-kerran, joten toisen tutoriaalin kontti valmistuu ensimmäistä
-nopeammin.
+rakennusargumentteina. CI rakentaa ja testaa kuvan aina, kun tutoriaali
+tai sen konfiguraatio muuttuu, ja lisäksi viikoittain. Yhteinen pohja
+on kaikissa kuvissa sama kerros, joten se ladataan vain kerran, ja
+toisen tutoriaalin kontti valmistuu ensimmäistä nopeammin.
 
 ## Zip-paketti
 
 Taitopuukartalta saa kunkin tutoriaalin esimerkit tiedostona
 `<paketti>-esimerkit.zip`. Paketissa ovat esimerkit, niiden kehityskontti
 (`.devcontainer/devcontainer.json` ja `Dockerfile`) ja lyhyt ohje. Pura
-paketti, avaa kansio VS Codessa ja valitse *Reopen in Container*.
+paketti, avaa kansio VS Codessa ja valitse *Reopen in Container*. Kontti
+käyttää samaa valmista kuvaa kuin repositorio; ohjeessa kerrotaan, miten
+kuvan rakentaa itse mukana tulevasta Dockerfilesta.
 
 Paketissa ei ole repositorion yhteisiä testityökaluja, joten komento
 `make -C <paketti> testaa` ei ole käytössä. Jos esimerkkikansiossa on
@@ -76,7 +81,8 @@ Makefile, `make` rakentaa ja tarkistaa esimerkit.
 
 Kontti ei ole pakollinen. Tarvittavat työkalut näkee tutoriaalin
 konfiguraatiosta `.devcontainer/<paketti>/devcontainer.json`: kohdassa
-`build.args` on lueteltu, mitä yhteisen pohjan päälle asennetaan. Saman
+`customizations.tutoriaalit.args` on lueteltu, mitä yhteisen pohjan
+päälle asennetaan. Saman
 tiedon tulostaa tämän tutoriaalin apuohjelma:
 
 ```text

@@ -1,15 +1,14 @@
 {
   "name": "Android-sovellukset: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "openjdk-21-jdk-headless",
-      "ANDROID_SDK": "platforms;android-37.2 build-tools;36.0.0 platform-tools"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:android-sovellukset",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/android-sovellukset/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "openjdk-21-jdk-headless",
+        "ANDROID_SDK": "platforms;android-37.2 build-tools;36.0.0 platform-tools"
+      }
+    },
     "vscode": {
       "extensions": [
         "fwcd.kotlin",

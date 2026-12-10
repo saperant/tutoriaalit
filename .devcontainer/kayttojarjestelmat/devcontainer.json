@@ -1,14 +1,13 @@
 {
   "name": "Käyttöjärjestelmät: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "strace"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:kayttojarjestelmat",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/kayttojarjestelmat/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "strace"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools"

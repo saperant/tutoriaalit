@@ -233,11 +233,22 @@ jobs:
       - id: julkaisu
         uses: actions/deploy-pages@v4
 
+  # Jokainen muuttunut kehityskontti rakennetaan ja testataan. Main-
+  # haarassa testin läpäissyt kuva julkaistaan GitHubin konttirekisteriin
+  # nimellä ghcr.io/<omistaja>/tutoriaalit:<tutoriaali>, johon
+  # devcontainer.json-tiedostojen image-kenttä viittaa. Viikkoajo
+  # rakentaa ja julkaisee kaikki kuvat, joten pakettipäivitykset
+  # päätyvät kuviin.
   kehityskontti:
     needs: muutokset
     if: needs.muutokset.outputs.kontit != '[]'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    env:
+      JULKAISE: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     strategy:
       fail-fast: false
       matrix:
@@ -254,3 +265,24 @@ jobs:
         env:
           KONTTI_VALIMUISTI: gha
         run: python3 yhteiset/testaa_kontti.py ${{ matrix.tutoriaali }}
+
+      - name: Kirjaudu GitHubin konttirekisteriin
+        if: env.JULKAISE == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Tunniste <tutoriaali> on se, jota kehityskontit käyttävät;
+      # <tutoriaali>-<commit> säilyttää aiemmat versiot.
+      - name: Julkaise kehityskontin kuva
+        if: env.JULKAISE == 'true'
+        env:
+          TUTORIAALI: ${{ matrix.tutoriaali }}
+        run: |
+          kuva="ghcr.io/${GITHUB_REPOSITORY,,}"
+          for tunniste in "$TUTORIAALI" "$TUTORIAALI-${GITHUB_SHA::12}"; do
+            docker tag "tutoriaalit-$TUTORIAALI" "$kuva:$tunniste"
+            docker push --quiet "$kuva:$tunniste"
+          done

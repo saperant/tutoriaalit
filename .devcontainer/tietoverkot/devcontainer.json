@@ -1,18 +1,17 @@
 {
   "name": "Tietoverkot: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "iproute2 iputils-ping tcpdump dnsmasq-base bind9-dnsutils nftables openssl shellcheck",
-      "PIP_PAKETIT": "ruff mypy"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:tietoverkot",
   "runArgs": [
     "--privileged"
   ],
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/tietoverkot/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "iproute2 iputils-ping tcpdump dnsmasq-base bind9-dnsutils nftables openssl shellcheck",
+        "PIP_PAKETIT": "ruff mypy"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-python.python",

@@ -67,9 +67,9 @@ def esimerkkipaketti(juuri: Path, tutoriaali: str, kohde: Path) -> bool:
     if not esimerkit.is_dir() or not konfiguraatio.exists():
         return False
 
+    # Kontti käyttää samaa valmista kuvaa (image) kuin repositoriossa.
+    # Dockerfile tulee mukaan, jotta kuvan voi rakentaa myös itse.
     asetukset = json.loads(konfiguraatio.read_text("utf-8"))
-    asetukset["build"] = {"dockerfile": "Dockerfile", "context": ".",
-                          "args": asetukset.get("build", {}).get("args", {})}
     asetukset.pop("workspaceFolder", None)
 
     juurikansio = f"{tutoriaali}-esimerkit"
@@ -77,8 +77,15 @@ def esimerkkipaketti(juuri: Path, tutoriaali: str, kohde: Path) -> bool:
             "Tutoriaalin testatut esimerkkiohjelmat.\n\n"
             "## Käyttö kehityskontissa\n\n"
             "Avaa kansio Visual Studio Codessa ja valitse *Dev Containers: "
-            "Reopen in Container*. Kontissa on valmiina kääntäjät ja "
-            "debuggeri, ja esimerkit käännetään automaattisesti.\n\n"
+            "Reopen in Container*. Kontin kuva haetaan valmiina GitHubin "
+            "konttirekisteristä (`image` tiedostossa "
+            "`.devcontainer/devcontainer.json`). Kontissa on valmiina "
+            "kääntäjät ja debuggeri, ja esimerkit käännetään "
+            "automaattisesti.\n\n"
+            "Kuvan voi rakentaa myös itse mukana tulevasta "
+            "Dockerfilesta: korvaa kenttä `image` kentällä `build`, jonka "
+            "`dockerfile` on `Dockerfile` ja `args` kohdan "
+            "`customizations.tutoriaalit.args` arvo.\n\n"
             "## Käyttö ilman konttia\n\n"
             "Tarvittavat työkalut ja versiot on lueteltu tiedostossa "
             "`.devcontainer/devcontainer.json`. Jos kansiossa on "

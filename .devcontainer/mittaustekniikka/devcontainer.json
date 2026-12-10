@@ -1,15 +1,14 @@
 {
   "name": "Mittaustekniikka: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "ngspice",
-      "PIP_PAKETIT": "numpy scipy==1.18.1 scipy-stubs==1.18.1.1 matplotlib schemdraw==0.23 ruff mypy pytest"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:mittaustekniikka",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/mittaustekniikka/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "ngspice",
+        "PIP_PAKETIT": "numpy scipy==1.18.1 scipy-stubs==1.18.1.1 matplotlib schemdraw==0.23 ruff mypy pytest"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-python.python"

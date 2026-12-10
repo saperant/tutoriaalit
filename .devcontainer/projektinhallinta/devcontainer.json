@@ -1,15 +1,14 @@
 {
   "name": "Ohjelmistoprojektin hallinta: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "git",
-      "PIP_PAKETIT": "matplotlib ruff mypy"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:projektinhallinta",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/projektinhallinta/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "git",
+        "PIP_PAKETIT": "matplotlib ruff mypy"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-python.python"

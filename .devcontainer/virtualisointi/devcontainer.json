@@ -1,13 +1,6 @@
 {
   "name": "Virtualisointi: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "qemu-system-x86 qemu-utils libcap2-bin shellcheck",
-      "PIP_PAKETIT": "ruff mypy"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:virtualisointi",
   "runArgs": [
     "--cap-add=SYS_ADMIN",
     "--security-opt=seccomp=unconfined",
@@ -15,6 +8,12 @@
   ],
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/virtualisointi/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "qemu-system-x86 qemu-utils libcap2-bin shellcheck",
+        "PIP_PAKETIT": "ruff mypy"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools",

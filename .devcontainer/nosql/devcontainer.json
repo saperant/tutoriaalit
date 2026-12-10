@@ -1,12 +1,6 @@
 {
   "name": "NoSQL-tietokannat: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "PIP_PAKETIT": "testcontainers==4.15.0 redis==8.2.0 pymongo==4.20.1 cassandra-driver==3.30.1 neo4j==6.4.1 psycopg==3.3.9 psycopg-binary==3.3.9 ruff mypy pytest"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:nosql",
   "runArgs": [
     "-v=/var/run/docker.sock:/var/run/docker.sock",
     "--add-host=host.docker.internal:host-gateway",
@@ -16,6 +10,11 @@
   ],
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/nosql/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "PIP_PAKETIT": "testcontainers==4.15.0 redis==8.2.0 pymongo==4.20.1 cassandra-driver==3.30.1 neo4j==6.4.1 psycopg==3.3.9 psycopg-binary==3.3.9 ruff mypy pytest"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-python.python"
