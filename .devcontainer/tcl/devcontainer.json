@@ -1,14 +1,13 @@
 {
   "name": "Tcl: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "tcl8.6"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:tcl",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/tcl/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "tcl8.6"
+      }
+    },
     "vscode": {
       "extensions": [
         "bitwisecook.tcl"

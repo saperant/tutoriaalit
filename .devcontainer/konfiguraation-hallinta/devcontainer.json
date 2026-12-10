@@ -1,14 +1,13 @@
 {
   "name": "Konfiguraation hallinta: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "PIP_PAKETIT": "ruff mypy pytest"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:konfiguraation-hallinta",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/konfiguraation-hallinta/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "PIP_PAKETIT": "ruff mypy pytest"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-python.python",

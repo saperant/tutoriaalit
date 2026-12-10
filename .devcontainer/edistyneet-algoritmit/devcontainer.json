@@ -1,12 +1,11 @@
 {
   "name": "Edistyneet algoritmit ja tietorakenteet: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {}
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:edistyneet-algoritmit",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/edistyneet-algoritmit/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {}
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools"

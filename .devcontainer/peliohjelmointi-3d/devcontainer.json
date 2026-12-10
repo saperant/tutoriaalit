@@ -1,15 +1,14 @@
 {
   "name": "3D-peliohjelmointi: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "nlohmann-json3-dev",
-      "PIP_PAKETIT": "matplotlib numpy"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:peliohjelmointi-3d",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/peliohjelmointi-3d/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "nlohmann-json3-dev",
+        "PIP_PAKETIT": "matplotlib numpy"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools"

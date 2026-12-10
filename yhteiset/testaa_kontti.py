@@ -6,10 +6,16 @@ Käyttö:  python3 yhteiset/testaa_kontti.py <tutoriaali> [<tutoriaali> ...]
          python3 yhteiset/testaa_kontti.py --lista   (JSON-lista CI:lle)
 
 Lukee tiedoston .devcontainer/<tutoriaali>/devcontainer.json, rakentaa
-sen kuvaamasta Dockerfilesta kuvan samoilla rakennusargumenteilla ja
-ajaa kontissa `make -C <tutoriaali> testaa`. Näin varmistetaan, että
+yhteisestä Dockerfilesta (.devcontainer/Dockerfile) kuvan tutoriaalin
+rakennusargumenteilla (customizations.tutoriaalit.args) ja ajaa
+kontissa `make -C <tutoriaali> testaa`. Näin varmistetaan, että
 lukijalle tarjottu kehityskontti todella riittää esimerkkien
-kääntämiseen ja ajamiseen.
+kääntämiseen ja ajamiseen. Konfiguraation image-kenttä viittaa kuvaan,
+jonka CI julkaisee GitHubin konttirekisteriin (ghcr.io) vasta, kun
+tämä testi on mennyt läpi. Konfiguraatio, jonka tutoriaalilla ei ole
+Makefilea (esim. kirjoittaminen), vain rakennetaan.
+
+Rakennettu kuva saa paikallisen nimen tutoriaalit-<tutoriaali>.
 
 Jos ympäristömuuttuja SSL_CERT_FILE osoittaa järjestelmän oletuksesta
 poikkeavaan varmennetiedostoon (esim. yrityksen tai muun välityspalvelimen
@@ -77,9 +83,10 @@ def luottava_konteksti(dockerfile: Path, konteksti: Path, varmenne: Path,
 def testaa(tutoriaali: str) -> bool:
     konfiguraatio = JUURI / ".devcontainer" / tutoriaali / "devcontainer.json"
     asetukset = json.loads(konfiguraatio.read_text("utf-8"))
-    rakennus = asetukset["build"]
-    dockerfile = (konfiguraatio.parent / rakennus["dockerfile"]).resolve()
-    konteksti = (konfiguraatio.parent / rakennus.get("context", ".")).resolve()
+    rakennusargumentit = (asetukset.get("customizations", {})
+                          .get("tutoriaalit", {}).get("args", {}))
+    dockerfile = JUURI / ".devcontainer" / "Dockerfile"
+    konteksti = JUURI / ".devcontainer"
     kuva = f"tutoriaalit-{tutoriaali}"
 
     # Välityspalvelin annetaan sekä rakennukselle että testiajolle, jossa
@@ -121,7 +128,7 @@ def testaa(tutoriaali: str) -> bool:
                        "--cache-from", "type=gha,scope=kontti-yhteinen",
                        "--cache-to",
                        f"type=gha,mode=min,scope=kontti-{tutoriaali}"]
-        for avain, arvo in rakennus.get("args", {}).items():
+        for avain, arvo in rakennusargumentit.items():
             komento += ["--build-arg", f"{avain}={arvo}"]
         for avain in valitys:
             komento += ["--build-arg", f"{avain}={os.environ[avain]}"]
@@ -131,6 +138,10 @@ def testaa(tutoriaali: str) -> bool:
         if subprocess.run(komento, stdout=subprocess.DEVNULL).returncode:
             print(f"{tutoriaali}: kuvan rakentaminen epäonnistui")
             return False
+
+    if not (JUURI / tutoriaali / "Makefile").exists():
+        print(f"== {tutoriaali}: ei testejä, kuva rakennettiin", flush=True)
+        return True
 
     print(f"== {tutoriaali}: make testaa kontissa", flush=True)
     tulos = subprocess.run(
@@ -144,9 +155,7 @@ def testaa(tutoriaali: str) -> bool:
 def kaikki() -> list[str]:
     return sorted(
         p.parent.name for p in
-        (JUURI / ".devcontainer").glob("*/devcontainer.json")
-        if p.parent.name != "kirjoittaminen"
-        and (JUURI / p.parent.name / "Makefile").exists())
+        (JUURI / ".devcontainer").glob("*/devcontainer.json"))
 
 
 def main() -> int:

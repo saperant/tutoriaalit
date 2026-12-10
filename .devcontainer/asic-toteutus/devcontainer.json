@@ -1,15 +1,14 @@
 {
   "name": "ASIC-toteutus: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "yosys iverilog verilator",
-      "PIP_PAKETIT": "ruff mypy matplotlib"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:asic-toteutus",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/asic-toteutus/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "yosys iverilog verilator",
+        "PIP_PAKETIT": "ruff mypy matplotlib"
+      }
+    },
     "vscode": {
       "extensions": [
         "mshr-h.veriloghdl"

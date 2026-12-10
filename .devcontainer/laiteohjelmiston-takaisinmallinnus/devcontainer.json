@@ -1,15 +1,14 @@
 {
   "name": "Laiteohjelmiston takaisinmallinnus: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm gdb-multiarch radare2 binutils shellcheck",
-      "PIP_PAKETIT": "unicorn==2.1.4 capstone==5.0.9 ruff mypy"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:laiteohjelmiston-takaisinmallinnus",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/laiteohjelmiston-takaisinmallinnus/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm gdb-multiarch radare2 binutils shellcheck",
+        "PIP_PAKETIT": "unicorn==2.1.4 capstone==5.0.9 ruff mypy"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools",

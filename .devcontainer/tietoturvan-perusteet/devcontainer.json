@@ -1,14 +1,13 @@
 {
   "name": "Tietoturvan perusteet: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "PIP_PAKETIT": "ruff mypy"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:tietoturvan-perusteet",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/tietoturvan-perusteet/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "PIP_PAKETIT": "ruff mypy"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-python.python"

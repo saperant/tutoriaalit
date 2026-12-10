@@ -1,16 +1,15 @@
 {
   "name": "Web-sovellukset: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "fonts-dejavu-core",
-      "NODEJS": "24.22.3",
-      "PLAYWRIGHT": "1.63.0"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:web-sovellukset",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/web-sovellukset/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "fonts-dejavu-core",
+        "NODEJS": "24.22.3",
+        "PLAYWRIGHT": "1.63.0"
+      }
+    },
     "vscode": {
       "extensions": [
         "dbaeumer.vscode-eslint",

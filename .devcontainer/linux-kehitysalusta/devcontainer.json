@@ -1,14 +1,13 @@
 {
   "name": "Linux kehitysalustana: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "shellcheck bats"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:linux-kehitysalusta",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/linux-kehitysalusta/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "shellcheck bats"
+      }
+    },
     "vscode": {
       "extensions": [
         "timonwong.shellcheck"

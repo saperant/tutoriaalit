@@ -1,14 +1,13 @@
 {
   "name": "C++:n suorituskyky: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "valgrind"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:cpp-suorituskyky",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/cpp-suorituskyky/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "valgrind"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools"

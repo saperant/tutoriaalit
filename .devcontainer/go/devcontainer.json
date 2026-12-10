@@ -1,14 +1,13 @@
 {
   "name": "Go: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "golang-1.23-go"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:go",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/go/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "golang-1.23-go"
+      }
+    },
     "vscode": {
       "extensions": [
         "golang.go"

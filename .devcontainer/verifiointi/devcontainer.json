@@ -1,15 +1,14 @@
 {
   "name": "Laitteiston verifiointi: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "verilator iverilog yosys z3",
-      "PIP_PAKETIT": "cocotb==2.1.0 ruff mypy pytest matplotlib"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:verifiointi",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/verifiointi/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "verilator iverilog yosys z3",
+        "PIP_PAKETIT": "cocotb==2.1.0 ruff mypy pytest matplotlib"
+      }
+    },
     "vscode": {
       "extensions": [
         "mshr-h.veriloghdl",

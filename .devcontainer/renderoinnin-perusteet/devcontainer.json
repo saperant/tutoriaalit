@@ -1,12 +1,11 @@
 {
   "name": "Renderöinnin perusteet: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {}
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:renderoinnin-perusteet",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/renderoinnin-perusteet/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {}
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools"

@@ -1,14 +1,13 @@
 {
   "name": "Korkean tason mallinnus (SystemC/TLM): esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "libsystemc-dev pkgconf verilator shellcheck"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:hlm-mallinnus",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/hlm-mallinnus/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "libsystemc-dev pkgconf verilator shellcheck"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools"

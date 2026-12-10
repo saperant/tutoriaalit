@@ -33,18 +33,19 @@ def dockerfilen_argumentit(dockerfile: Path) -> set[str]:
 
 def saannot(juuri: Path, paketti: str, a: Asetukset) -> dict[str, bool]:
     """Säännöt, jotka pätevät kokoelman jokaiseen kehityskonttiin."""
-    rakennus = a.get("build", {})
+    argumentit = a.get("customizations", {}).get("tutoriaalit", {}) \
+        .get("args", {})
     juuressa = "/workspaces/${localWorkspaceFolderBasename}"
     esimerkeissa = f"{juuressa}/{paketti}/esimerkit"
     onko_esimerkit = (juuri / paketti / "esimerkit").is_dir()
     sallitut = dockerfilen_argumentit(juuri / ".devcontainer" / "Dockerfile")
     return {
         "nimi kertoo paketin (name)": bool(a.get("name")),
-        "yhteinen Dockerfile (build.dockerfile)":
-            rakennus.get("dockerfile") == "../Dockerfile"
-            and rakennus.get("context") == "..",
+        "valmis kuva GitHubin konttirekisteristä (image)":
+            a.get("image", "").startswith("ghcr.io/")
+            and a.get("image", "").endswith(f"/tutoriaalit:{paketti}"),
         "rakennusargumentit ovat Dockerfilen tuntemia":
-            set(rakennus.get("args", {})) <= sallitut,
+            set(argumentit) <= sallitut,
         "avautuu paketin esimerkkeihin (workspaceFolder)":
             a.get("workspaceFolder") == esimerkeissa
             or (not onko_esimerkit and a.get("workspaceFolder") == juuressa),
@@ -91,7 +92,8 @@ def tyokalut(juuri: Path, paketti: str) -> int:
         return 1
     asetukset = lue_jsonc(tiedosto.read_text("utf-8"))
     print(asetukset["name"])
-    argumentit = asetukset["build"].get("args", {})
+    argumentit = asetukset.get("customizations", {}) \
+        .get("tutoriaalit", {}).get("args", {})
     for nimi, selite in ARGUMENTIT.items():
         if nimi in argumentit:
             print(f"  {selite}: {argumentit[nimi]}")

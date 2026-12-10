@@ -1,14 +1,13 @@
 {
   "name": "Java: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "openjdk-21-jdk-headless"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:java",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/java/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "openjdk-21-jdk-headless"
+      }
+    },
     "vscode": {
       "extensions": [
         "redhat.java"

@@ -1,15 +1,14 @@
 {
   "name": "Kiinteän pilkun aritmetiikka: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "verilator",
-      "PIP_PAKETIT": "numpy matplotlib ruff mypy"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:kiintea-pilkku",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/kiintea-pilkku/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "verilator",
+        "PIP_PAKETIT": "numpy matplotlib ruff mypy"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools",

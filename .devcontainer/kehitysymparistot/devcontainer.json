@@ -1,14 +1,13 @@
 {
   "name": "Kehitysympäristöt ja Dev Containers: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "PIP_PAKETIT": "ruff mypy pytest"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:kehitysymparistot",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/kehitysymparistot/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "PIP_PAKETIT": "ruff mypy pytest"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-python.python"

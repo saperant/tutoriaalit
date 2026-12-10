@@ -1,14 +1,13 @@
 {
   "name": "Palveluarkkitehtuurin tietoturva: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "openjdk-21-jdk-headless openssl"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:palvelutietoturva",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/palvelutietoturva/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "openjdk-21-jdk-headless openssl"
+      }
+    },
     "vscode": {
       "extensions": [
         "vmware.vscode-boot-dev-pack",

@@ -1,15 +1,14 @@
 {
   "name": "Tiimit ja organisaatiomallit: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "git",
-      "PIP_PAKETIT": "matplotlib ruff mypy"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:tiimit-ja-organisaatiot",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/tiimit-ja-organisaatiot/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "git",
+        "PIP_PAKETIT": "matplotlib ruff mypy"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-python.python"

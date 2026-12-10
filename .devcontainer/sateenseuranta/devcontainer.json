@@ -1,12 +1,11 @@
 {
   "name": "Säteenseuranta ja fysikaalinen valaistus: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {}
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:sateenseuranta",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/sateenseuranta/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {}
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools"

@@ -1,14 +1,13 @@
 {
   "name": "Rust: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "rustc-1.80 cargo-1.80 rust-1.80-clippy"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:rust",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/rust/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "rustc-1.80 cargo-1.80 rust-1.80-clippy"
+      }
+    },
     "vscode": {
       "extensions": [
         "rust-lang.rust-analyzer"

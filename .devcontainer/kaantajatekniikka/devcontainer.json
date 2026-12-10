@@ -1,14 +1,13 @@
 {
   "name": "Kääntäjätekniikka: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "gcc-riscv64-linux-gnu libc6-dev-riscv64-cross qemu-user binutils"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:kaantajatekniikka",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/kaantajatekniikka/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "gcc-riscv64-linux-gnu libc6-dev-riscv64-cross qemu-user binutils"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools"

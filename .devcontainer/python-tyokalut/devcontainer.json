@@ -1,14 +1,13 @@
 {
   "name": "Pythonin työkalut: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "PIP_PAKETIT": "numpy matplotlib ruff mypy pytest"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:python-tyokalut",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/python-tyokalut/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "PIP_PAKETIT": "numpy matplotlib ruff mypy pytest"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-python.python",

@@ -1,15 +1,14 @@
 {
   "name": "Oheislaiteväylät: esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm gdb-multiarch",
-      "PIP_PAKETIT": "ruff mypy pytest"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:oheislaitevaylat",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/oheislaitevaylat/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm gdb-multiarch",
+        "PIP_PAKETIT": "ruff mypy pytest"
+      }
+    },
     "vscode": {
       "extensions": [
         "ms-vscode.cpptools",

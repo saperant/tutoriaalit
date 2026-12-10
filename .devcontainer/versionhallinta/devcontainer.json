@@ -1,14 +1,13 @@
 {
   "name": "Versionhallinta (Git): esimerkit",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": "..",
-    "args": {
-      "LISAPAKETIT": "git shellcheck"
-    }
-  },
+  "image": "ghcr.io/saperant/tutoriaalit:versionhallinta",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/versionhallinta/esimerkit",
   "customizations": {
+    "tutoriaalit": {
+      "args": {
+        "LISAPAKETIT": "git shellcheck"
+      }
+    },
     "vscode": {
       "extensions": [
         "timonwong.shellcheck"
