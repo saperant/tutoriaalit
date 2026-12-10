@@ -753,6 +753,8 @@
   }
 
   function paivita() {
+    // Paluulinkki roolinäkymään avaa saman roolin.
+    $("roolinakyma").href = tila.rooli ? "./#rooli-" + tila.rooli : "./";
     paivitaKartta();
     paivitaPaneeli();
     tallenna();

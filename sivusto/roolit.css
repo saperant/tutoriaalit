@@ -1,0 +1,630 @@
+/* Taitopuun roolinäkymä: roolin valinta, roolin opintopolku vaiheittain
+   ja kaikkien materiaalien luettelo. Värit ja perustyylit ovat
+   tiedostossa teema.css. */
+
+html, body { height: auto; }
+
+body { min-height: 100vh; }
+
+/* ---------------------------------------------------------------- */
+/* Yläpalkki                                                         */
+
+.ylapalkki {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  padding-block: 10px;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  background: var(--pinta);
+  border-bottom: 1px solid var(--raja);
+}
+
+.tunnus {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  text-decoration: none;
+}
+
+.tunnus-nimi { font: 600 1.35rem/1.1 var(--f-otsikko); letter-spacing: 0.02em; }
+
+.tunnus-ala {
+  font: 0.72rem/1.3 var(--f-data);
+  color: var(--silkki-3);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.valikko { display: flex; gap: 4px; flex-wrap: wrap; }
+
+.valikko a {
+  padding: 6px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  font: 500 0.9rem/1.3 var(--f-otsikko);
+  letter-spacing: 0.02em;
+  color: var(--silkki-2);
+}
+
+.valikko a:hover { color: var(--silkki); background: var(--pinta-2); }
+
+.valikko a[aria-current="page"] {
+  color: var(--silkki);
+  background: var(--pinta-2);
+  box-shadow: inset 0 -2px 0 var(--tina);
+}
+
+.haku { margin-left: auto; flex: 0 1 300px; min-width: 180px; }
+
+.haku input {
+  width: 100%;
+  padding: 7px 12px;
+  border: 1px solid var(--raja);
+  border-radius: 6px;
+  background: var(--alusta);
+}
+
+/* ---------------------------------------------------------------- */
+/* Sivu                                                              */
+
+.sivu {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px max(20px, env(safe-area-inset-right, 0px)) 64px
+    max(20px, env(safe-area-inset-left, 0px));
+}
+
+.johdanto { max-width: 720px; margin-bottom: 24px; }
+
+h1, h2, h3, h4 { font-family: var(--f-otsikko); font-weight: 600; margin: 0; }
+
+h1 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; }
+
+.johdanto h1 { margin-bottom: 10px; }
+
+.johdanto p, .ohje { color: var(--silkki-2); margin: 0 0 8px; }
+
+.ohje { font-size: 0.9rem; max-width: 760px; }
+
+.data {
+  font: 0.75rem/1.4 var(--f-data);
+  color: var(--silkki-3);
+  letter-spacing: 0.02em;
+}
+
+.nappi {
+  display: inline-block;
+  border: 1px solid var(--raja);
+  background: var(--pinta-2);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font: 500 0.85rem/1.3 var(--f-otsikko);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nappi:hover { border-color: var(--silkki-3); }
+
+.merkki {
+  display: inline-block;
+  border: 1px solid var(--raja);
+  border-radius: 4px;
+  padding: 1px 7px;
+  font: 0.72rem/1.5 var(--f-data);
+  color: var(--silkki-3);
+}
+
+/* ---------------------------------------------------------------- */
+/* Roolin valinta                                                    */
+
+.roolikortit {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 14px;
+}
+
+.roolikortti {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px 14px;
+  border: 1px solid var(--raja);
+  border-radius: 10px;
+  background: var(--pinta);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.roolikortti:hover, .roolikortti:focus-visible {
+  border-color: var(--tina);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--varjo);
+}
+
+.roolikortti h2 { font-size: 1.15rem; line-height: 1.25; }
+
+.roolikortti p {
+  margin: 0;
+  flex: 1;
+  color: var(--silkki-2);
+  font-size: 0.88rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.roolikortti-ala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.roolikortti .nuoli { color: var(--tina); font-size: 1.1rem; }
+
+.roolikortti .edistyminen { flex: 0 1 130px; }
+
+.koostumus {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.koostumus span { min-width: 3px; }
+
+.edistyminen { display: flex; align-items: center; gap: 10px; }
+
+.edistyminen-palkki {
+  flex: 1;
+  min-width: 60px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--alusta-syva);
+  overflow: hidden;
+}
+
+.edistyminen-palkki span {
+  display: block;
+  height: 100%;
+  background: var(--avoin);
+  transition: width 0.25s;
+}
+
+.edistyminen-teksti {
+  font: 0.75rem var(--f-data);
+  color: var(--silkki-3);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- */
+/* Roolin opintopolku                                                */
+
+.rooli-ylarivi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.paluu { color: var(--silkki-2); text-decoration: none; font-weight: 500; }
+
+.paluu:hover { color: var(--silkki); }
+
+.valitsin { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+
+.valitsin span { color: var(--silkki-3); }
+
+.valitsin select {
+  max-width: min(360px, 70vw);
+  padding: 6px 10px;
+  border: 1px solid var(--raja);
+  border-radius: 6px;
+  background: var(--pinta);
+  font: inherit;
+  color: inherit;
+}
+
+.rooli-otsake {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px 32px;
+  margin-bottom: 16px;
+}
+
+.rooli-otsake > div:first-child { flex: 1 1 420px; max-width: 720px; }
+
+.ylaotsake {
+  margin: 0 0 4px;
+  font: 0.75rem var(--f-data);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--silkki-3);
+}
+
+.rooli-kuvaus { margin: 8px 0 0; color: var(--silkki-2); }
+
+.mittarit { display: flex; gap: 10px; }
+
+.mittari {
+  min-width: 96px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--pinta);
+  border: 1px solid var(--raja);
+}
+
+.mittari b { display: block; font: 600 1.4rem/1.2 var(--f-otsikko); }
+
+.mittari span { font: 0.72rem var(--f-data); color: var(--silkki-3); }
+
+.rooli-otsake + .koostumus { height: 8px; margin-bottom: 14px; }
+
+.rooli-toiminnot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 14px;
+}
+
+.rooli-toiminnot .edistyminen { flex: 1 1 280px; max-width: 460px; }
+
+.napit { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Vaiheet: pystysuora aikajana, jonka jokaisella pysäkillä on vaiheen
+   tutoriaalit kortteina. */
+.vaiheet { list-style: none; margin: 22px 0 0; padding: 0; }
+
+.vaihe {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 0 16px;
+  padding-bottom: 26px;
+}
+
+.vaihe::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 40px;
+  bottom: 0;
+  width: 2px;
+  background: var(--raja);
+}
+
+.vaihe:last-child::before { display: none; }
+
+.vaihe-nro {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--pad);
+  background: var(--pinta);
+  font: 600 1.1rem var(--f-otsikko);
+}
+
+.vaihe-sisalto h3 {
+  font-size: 1.05rem;
+  line-height: 44px;
+  margin-bottom: 4px;
+}
+
+.vaihe-sisalto h3 .data { font-weight: 400; }
+
+.kortit {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.kortti {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px 10px 16px;
+  border: 1px solid var(--raja);
+  border-radius: 8px;
+  background: var(--pinta);
+  transition: opacity 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.kortti::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  bottom: -1px;
+  width: 5px;
+  border-radius: 8px 0 0 8px;
+  background: var(--vari);
+}
+
+.kortti.tavoite { border-color: var(--tina); box-shadow: 0 0 0 1px var(--tina); }
+
+.kortti.suoritettu { background: var(--pinta-2); }
+
+.kortti.suoritettu h4 .tiedot-nappi {
+  text-decoration: line-through;
+  text-decoration-color: var(--avoin);
+}
+
+.kortti-paa {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kortti-alue {
+  font: 0.72rem/1.4 var(--f-data);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--vari);
+}
+
+.kortti h4 { font-size: 1.05rem; line-height: 1.25; }
+
+.tiedot-nappi {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tiedot-nappi:hover { text-decoration: underline; }
+
+.merkit { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.merkit:empty { display: none; }
+
+.tavoite-merkki { border-color: var(--tina); color: var(--tina); }
+
+.avoin-merkki { border-color: var(--avoin); color: var(--avoin); }
+
+.kortti .kuvaus {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--silkki-2);
+  flex: 1;
+}
+
+.esitieto { margin: 0; font-size: 0.78rem; color: var(--silkki-3); }
+
+.esitieto.puuttuu { color: var(--poisto); }
+
+.linkkirivi { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+
+.mlinkki {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border: 1px solid var(--raja);
+  border-radius: 5px;
+  background: var(--pinta-2);
+  font: 500 0.8rem/1.4 var(--f-otsikko);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.mlinkki:hover { border-color: var(--avoin); color: var(--avoin); }
+
+.mlinkki-pdf {
+  background: var(--tina);
+  border-color: var(--tina);
+  color: var(--tina-teksti);
+}
+
+.mlinkki-pdf:hover { color: var(--tina-teksti); filter: brightness(1.1); }
+
+.linkkirivi.suuri .mlinkki { padding: 6px 12px; font-size: 0.9rem; }
+
+.suoritus {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--silkki-3);
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.suoritus input { accent-color: var(--avoin); margin: 0; }
+
+/* Kortin päällä: esitiedot vihreällä, jatko oranssilla, muut himmeinä. */
+.korostus .kortti { opacity: 0.35; }
+
+.korostus .kortti.k-itse,
+.korostus .kortti.k-esi,
+.korostus .kortti.k-jatko { opacity: 1; }
+
+.korostus .kortti.k-esi { border-color: var(--avoin); box-shadow: 0 0 0 1px var(--avoin); }
+
+.korostus .kortti.k-jatko { border-color: var(--tina); box-shadow: 0 0 0 1px var(--tina); }
+
+.valinnaiset {
+  margin-top: 18px;
+  padding-top: 22px;
+  border-top: 1px solid var(--raja);
+}
+
+.valinnaiset h2 { font-size: 1.3rem; margin-bottom: 6px; }
+
+.valinnaiset .kortit { margin-top: 12px; }
+
+/* ---------------------------------------------------------------- */
+/* Kaikki materiaalit                                                */
+
+.haku-tulos { font: 0.85rem var(--f-data); min-height: 1.3em; }
+
+.luettelo { display: grid; gap: 30px; }
+
+.alueryhma h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+}
+
+.alueryhma .piste {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--vari);
+}
+
+.alueryhma .maara { font: 0.8rem var(--f-data); color: var(--silkki-3); }
+
+.alue-kuvaus { margin: 4px 0 12px; color: var(--silkki-2); font-size: 0.9rem; }
+
+.aineistot {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 10px;
+}
+
+.aineisto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 14px;
+  border: 1px solid var(--raja);
+  border-left: 4px solid var(--vari);
+  border-radius: 8px;
+  background: var(--pinta);
+  scroll-margin-top: 90px;
+}
+
+.aineisto-paa { display: flex; justify-content: space-between; gap: 8px; }
+
+.aineisto h3 { font-size: 1rem; line-height: 1.3; }
+
+.aineisto h3 a { text-decoration: none; }
+
+.aineisto h3 a:hover { text-decoration: underline; }
+
+.aineisto p { margin: 0; font-size: 0.84rem; color: var(--silkki-2); flex: 1; }
+
+.aineisto[hidden], .alueryhma[hidden] { display: none; }
+
+/* ---------------------------------------------------------------- */
+/* Tutoriaalin tiedot                                                */
+
+.tietoikkuna {
+  width: min(640px, calc(100vw - 24px));
+  max-height: calc(100vh - 48px);
+  padding: 20px 24px 24px;
+  border: 1px solid var(--raja);
+  border-top: 5px solid var(--vari);
+  border-radius: 10px;
+  background: var(--pinta);
+  color: var(--silkki);
+  box-shadow: 0 20px 60px var(--varjo);
+}
+
+.tietoikkuna::backdrop { background: rgba(0, 0, 0, 0.45); }
+
+.tieto-paa { display: flex; justify-content: space-between; align-items: center; }
+
+.sulje {
+  border: 0;
+  background: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  padding: 0 4px;
+  cursor: pointer;
+  color: var(--silkki-3);
+}
+
+.sulje:hover { color: var(--silkki); }
+
+.tietoikkuna h2 { font-size: 1.5rem; margin: 4px 0 2px; }
+
+.tietoikkuna h3 {
+  margin: 18px 0 6px;
+  font: 500 0.75rem var(--f-data);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--silkki-3);
+}
+
+.tietoikkuna p { margin: 6px 0; }
+
+.lista { margin: 0; padding-left: 1.3em; color: var(--silkki-2); }
+
+.lista li { margin: 2px 0; }
+
+.sirut { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.siru {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--raja);
+  background: var(--pinta-2);
+  border-radius: 999px;
+  padding: 2px 10px 2px 8px;
+  font: 0.82rem/1.5 var(--f-teksti);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.siru:hover { border-color: var(--silkki-3); }
+
+.siru .piste { width: 8px; height: 8px; border-radius: 50%; }
+
+.tieto {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  margin: 18px 0 0;
+  font-size: 0.85rem;
+}
+
+.tieto dt { color: var(--silkki-3); }
+
+.tieto dd { margin: 0; color: var(--silkki-2); }
+
+/* ---------------------------------------------------------------- */
+/* Kapea näyttö                                                      */
+
+@media (max-width: 700px) {
+  .ylapalkki { gap: 8px 12px; }
+  .haku { flex: 1 1 100%; margin-left: 0; }
+  .sivu { padding-top: 20px; }
+  .mittarit { width: 100%; }
+  .mittari { flex: 1; min-width: 0; }
+  .vaihe { grid-template-columns: 32px minmax(0, 1fr); gap: 0 10px; }
+  .vaihe-nro { width: 32px; height: 32px; font-size: 0.95rem; }
+  .vaihe::before { left: 15px; top: 30px; }
+  .vaihe-sisalto h3 { line-height: 32px; }
+  .kortit, .aineistot, .roolikortit { grid-template-columns: minmax(0, 1fr); }
+  .tietoikkuna { padding: 16px 16px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .roolikortti:hover { transform: none; }
+}

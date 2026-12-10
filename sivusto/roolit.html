@@ -1,0 +1,53 @@
+<title>Taitopuu: tutoriaalit rooleittain</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Suomenkieliset tekniikan tutoriaalit rooleittain: valitse rooli ja näe opintopolku, PDF:t, esimerkit ja kehityskontit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="teema.css">
+<link rel="stylesheet" href="roolit.css">
+<!-- runko -->
+<header class="ylapalkki">
+  <a class="tunnus" href="#">
+    <span class="tunnus-nimi">Taitopuu</span>
+    <span class="tunnus-ala" id="tunnus-ala">Tutoriaalit</span>
+  </a>
+  <nav class="valikko" aria-label="Näkymät">
+    <a href="#" id="valikko-roolit" aria-current="page">Roolit</a>
+    <a href="#materiaalit" id="valikko-materiaalit">Kaikki materiaalit</a>
+    <a href="kartta.html" id="valikko-kartta">Koko kartta</a>
+  </nav>
+  <div class="haku">
+    <label for="haku" class="nakymaton">Hae materiaaleista</label>
+    <input id="haku" type="search" placeholder="Hae tutoriaalia tai aihetta" autocomplete="off">
+  </div>
+</header>
+
+<main class="sivu">
+  <section id="nakyma-roolit" class="nakyma" aria-labelledby="roolit-otsikko">
+    <div class="johdanto">
+      <h1 id="roolit-otsikko">Mihin rooliin haluat kasvaa?</h1>
+      <p>Valitse rooli, niin näet sen opintopolun: tutoriaalit
+      opiskelujärjestyksessä, kunkin PDF:n, esimerkit ja valmiin
+      kehityskontin. Jokainen polku alkaa perusteista, joten voit aloittaa
+      ylimmästä vaiheesta.</p>
+    </div>
+    <div class="roolikortit" id="roolikortit"></div>
+  </section>
+
+  <section id="nakyma-rooli" class="nakyma" hidden aria-live="polite"></section>
+
+  <section id="nakyma-materiaalit" class="nakyma" aria-labelledby="materiaalit-otsikko">
+    <div class="johdanto">
+      <h1 id="materiaalit-otsikko">Kaikki materiaalit</h1>
+      <p>Jokainen tutoriaali on PDF, jossa on testatut esimerkit. Esimerkit
+      saa ladattua kehityskontin kanssa tai avattua suoraan Codespacesissa.
+      Pikaopas on muutaman sivun tiivistelmä kokeneelle.</p>
+      <p class="haku-tulos" id="haku-tulos" aria-live="polite"></p>
+    </div>
+    <!-- materiaalit -->
+  </section>
+</main>
+
+<dialog class="tietoikkuna" id="tietoikkuna" aria-labelledby="tieto-otsikko"></dialog>
+<script src="roolit.js"></script>
